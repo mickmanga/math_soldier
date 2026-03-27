@@ -2366,21 +2366,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var initialState2 = {
     elements: [
       null,
-      { type: 2 /* character */, id: "07", name: 2 /* pike_man */ },
-      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
-        {
-          question: "combien fait 10X4",
-          answer: "40",
-          validated: false
-        },
-        {
-          question: "combien fait 20X3",
-          answer: "60",
-          validated: false
-        }
-      ] },
-      null,
-      null,
+      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
@@ -4210,9 +4196,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const elvesVillageContainer = document.createElement("div");
     elvesVillageContainer.classList.add("elves_village_container");
     elveMage.src = ASSETS_PATH_BASE + "/characters/neutral/elves/1/1.png";
-    elvesHouse.src = ASSETS_PATH_BASE + `/items/habitations/${habitationsIndex}.png`;
+    elvesHouse.src = ASSETS_PATH_BASE + `/items/habitations/myvillage${habitationsIndex}.png`;
     habitationsIndex++;
-    if (habitationsIndex > 6) {
+    if (habitationsIndex > 5) {
       habitationsIndex = 1;
     }
     elvesVillageContainer.append(elvesHouse);
@@ -5075,7 +5061,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           const startIndex = store.getState().persistedMap.startIndex;
           const firstMapDomElement = mapSet.maps[0];
           if (firstMapDomElement.getBoundingClientRect().left > 0 && firstMapDomElement.getBoundingClientRect().left <= window.innerWidth * 0.05) {
-            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */) {
+            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked) {
               if (startIndex === 0) {
                 interruptAnimation(5 /* hero_walk_left */);
                 stopCameraMovingToLeft();
@@ -5083,7 +5069,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               }
             }
             mapSet.maps.unshift(
-              index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */ ? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) : createMapBlock(
+              index === 4 && !store.getState().persistedMap.elementsCreationBlocked ? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) : createMapBlock(
                 firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth,
                 mapSet.imagePath,
                 `${index}`
@@ -5092,7 +5078,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           }
           const lastMapDomElement = mapSet.maps[mapSet.maps.length - 1];
           if (lastMapDomElement && lastMapDomElement.getBoundingClientRect().left > window.innerWidth * 1.5) {
-            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */) {
+            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked) {
               store.dispatch(decreaseEndIndex());
             }
             lastMapDomElement.remove();
@@ -5106,7 +5092,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         (mapSet, index) => {
           const firstMapDomElement = mapSet.maps[0];
           if (firstMapDomElement.getBoundingClientRect().left < -window.innerWidth) {
-            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */) {
+            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked) {
               store.dispatch(removeElementFromElementsOnScreen(store.getState().persistedMap.startIndex));
               store.dispatch(increaseStartIndex());
             }
@@ -5116,7 +5102,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           const lastMapDomElement = mapSet.maps[mapSet.maps.length - 1];
           const endIndex = store.getState().persistedMap.endIndex;
           const elements = store.getState().persistedMap.elements;
-          if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */ && lastMapDomElement && lastMapDomElement.getBoundingClientRect().left <= 0) {
+          if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && lastMapDomElement && lastMapDomElement.getBoundingClientRect().left <= 0) {
             if (endIndex >= elements.length - 1) {
               interruptAnimation(4 /* hero_walk_right */);
               stopCameraMovingToRight();
@@ -5124,7 +5110,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             }
           }
           if (lastMapDomElement && lastMapDomElement.getBoundingClientRect().left + lastMapDomElement.getBoundingClientRect().width <= window.innerWidth) {
-            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */) {
+            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked) {
               if (endIndex >= elements.length - 1) {
                 interruptAnimation(4 /* hero_walk_right */);
                 stopCameraMovingToRight();
@@ -5135,7 +5121,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               }
             }
             ;
-            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked && gameMode === 0 /* discovery */) {
+            if (index === 4 && !store.getState().persistedMap.elementsCreationBlocked) {
               mapSet.maps.push(createElementMapBlockEnd(lastMapDomElement.getBoundingClientRect().left + lastMapDomElement.getBoundingClientRect().width - 10, getMapBlockImage(), `${index}`));
             } else {
               mapSet.maps.push(createMapBlock(
@@ -6470,7 +6456,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var golemLaunched = false;
   var createPikeManCharacter = (pikeImage) => {
-    store.dispatch(setElementsCreationBlocked(true));
     enemyCurrentlyOnScreen = 1 /* RED_GOLEM */;
     const masterCharacter = new DefaultCharacter(pikeImage, 0 /* default */, pikeManAnimations);
     document.addEventListener("keyup", (event) => {

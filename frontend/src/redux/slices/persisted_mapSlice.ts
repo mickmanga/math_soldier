@@ -19,22 +19,8 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [
-    null, 
-    {type: ELEMENT_TYPE.character, id: "07", name: CHARACTER_ELEMENTS_NAMES.pike_man},
-        {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
-      {
-       question: "combien fait 10X4",
-       answer: "40",
-       validated: false
-     },
-     {
-      question: "combien fait 20X3",
-      answer: "60",
-      validated: false
-     },
-    ]},
     null,
-    null,
+    {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.pike_man},
     {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.elves_and_dragon},
     {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.elves_and_dragon},
     {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.elves_and_dragon},

@@ -2357,21 +2357,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var initialState2 = {
     elements: [
       null,
-      { type: 2 /* character */, id: "07", name: 2 /* pike_man */ },
-      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
-        {
-          question: "combien fait 10X4",
-          answer: "40",
-          validated: false
-        },
-        {
-          question: "combien fait 20X3",
-          answer: "60",
-          validated: false
-        }
-      ] },
-      null,
-      null,
+      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
