@@ -98,13 +98,13 @@ audio {
   width: 31%;
   */
   bottom: 15.5vh;
-  width: 30%;
+  width: 27.5%;
   left: 20vw;
   height: auto;
   z-index: 3011;
   display: flex;
   justify-content: flex-start;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /*
@@ -491,8 +491,8 @@ cinematic 2
 }
 
 #hero_container img {
-    height: auto;
-    width: 40%;
+    height: 200px;
+    width: 200px;
 }
 
 .hard_enemy_container img {

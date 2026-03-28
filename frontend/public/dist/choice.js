@@ -2367,6 +2367,51 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     elements: [
       null,
       { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
@@ -4168,7 +4213,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     return block;
   };
-  var moveCamera = (direction, previousFrameTimestamp, mapSetIndex, cameraSpeed) => {
+  var moveCamera = (direction, previousFrameTimestamp, mapSetIndex) => {
     const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 77 /* camera_left_to_right */ : 78 /* camera_right_to_left */;
     if (ANIMATION_RUNNING_VALUES[cameraAnimation] === 0 || ANIMATION_RUNNING_VALUES[cameraAnimation] > 1) {
       return;
@@ -4176,15 +4221,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const currentFrameTimeStamp = Date.now();
     const diff = currentFrameTimeStamp - previousFrameTimestamp;
     const mapSet = MAP_SETS[mapSetIndex];
-    let multiplicator = mapSetIndex * 6;
     for (let i = 0; i < mapSet.maps.length; i++) {
       const map = mapSet.maps[i];
-      const addedPixels = Math.floor(
-        (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * cameraSpeed * multiplicator * diff * (mapSet.velocity * (mapSetIndex === 4 && heroRunning ? 1.33 : 1) / (heroRunning ? 400 : 500)) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4
-      );
-      map.style.left = `${map.getBoundingClientRect().left + addedPixels}px`;
+      const addedPixelsPerFrame = (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * (mapSet.velocity * (mapSetIndex === 4 || mapSetIndex === 3 && heroRunning ? 1.33 : 1)) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4;
+      console.log(`mapset index: ${mapSetIndex} => added pixels : ${addedPixelsPerFrame}`);
+      map.style.left = `${map.getBoundingClientRect().left + diff * addedPixelsPerFrame}px`;
     }
-    requestAnimationFrame(() => moveCamera(direction, currentFrameTimeStamp, mapSetIndex, cameraSpeed));
+    requestAnimationFrame(() => moveCamera(direction, currentFrameTimeStamp, mapSetIndex));
   };
   var ALGEBRA_INTRO_2 = {
     title: "Algebra Basics",
@@ -6424,7 +6467,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (ANIMATION_RUNNING_VALUES[direction === 0 /* LEFT_TO_RIGHT */ ? 77 /* camera_left_to_right */ : 78 /* camera_right_to_left */] === 0) {
       startCamera(direction);
       for (let i = 0; i < 5; i++) {
-        moveCamera(direction, Date.now(), i, 1);
+        moveCamera(direction, Date.now(), i);
       }
     }
   };
@@ -6498,6 +6541,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     topScoreContainer.style.opacity = "0";
   };
   var launchChallenge = (challengeId) => {
+    store.dispatch(setElementsCreationBlocked(true));
     store.getState().persistedMap.elementsOnScreen.forEach(
       (element) => {
         if (element.id !== challengeId) {
@@ -6943,7 +6987,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var createMapSets = () => {
     for (let i = 1; i <= 5; i++) {
       const lastSet = i === 5 ? true : false;
-      const velocity = i <= 4 ? 0.01 : i * i;
+      const velocityList = [1, 2, 3, 1, 1];
+      const velocity = velocityList[i - 1];
       createMapSet(`assets/challenge/maps/snow/${i}.png`, velocity, `${i}`, lastSet);
     }
   };
