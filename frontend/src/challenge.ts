@@ -1777,7 +1777,7 @@ const moveCamera = (
     const addedPixelsPerFrame = 
       
     ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
-        (mapSet.velocity * (mapSetIndex === 4 || mapSetIndex === 3 && heroRunning ? 1.33 : 1))  *
+        (mapSet.velocity)  *
         (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4    
 
 
@@ -5892,7 +5892,7 @@ const animateLightning = () => {
 
       const lastSet = i === 5 ? true : false;
 
-      const velocityList = [1,2,3,1,1]
+      const velocityList = [0.8,0.85,0.9,0.97,1]
 
       const velocity = velocityList[i-1];
 
