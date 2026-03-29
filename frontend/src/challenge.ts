@@ -3096,6 +3096,13 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
 
   (mapSet, index) => {
 
+    if(index === 4 || index === 3 || index === 2 || index === 1){
+      mapSet.maps.forEach(
+        map => map.style.opacity = '0.9'
+
+      )
+    }
+
    const startIndex = store.getState().persistedMap.startIndex;
    const firstMapDomElement = mapSet.maps[0];
 
@@ -5892,7 +5899,7 @@ const animateLightning = () => {
 
       const lastSet = i === 5 ? true : false;
 
-      const velocityList = [0.8,0.85,0.9,0.97,1]
+      const velocityList = [0.89,0.92,0.95,0.97,1]
 
       const velocity = velocityList[i-1];
 
