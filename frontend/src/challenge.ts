@@ -3096,13 +3096,6 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
 
   (mapSet, index) => {
 
-    if(index === 4 || index === 3 || index === 2 || index === 1){
-      mapSet.maps.forEach(
-        map => map.style.opacity = '0.9'
-
-      )
-    }
-
    const startIndex = store.getState().persistedMap.startIndex;
    const firstMapDomElement = mapSet.maps[0];
 
