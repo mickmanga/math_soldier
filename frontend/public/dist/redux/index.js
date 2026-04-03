@@ -2356,7 +2356,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
-      null,
       { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
       null,
       null,

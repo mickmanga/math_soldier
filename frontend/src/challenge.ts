@@ -23,11 +23,35 @@ enum CINEMATIC_MODES {
   SECOND
 }
 
-let currentCinematicMode: CINEMATIC_MODES = CINEMATIC_MODES.NONE;
 
+
+const WORLDS = {
+    
+  elfesMountain : {
+     name:'elfes_mountain',
+     mapLayers : [0,0.2,0.7]
+  },
+  forest: {
+    name: 'forest',
+    mapLayers : [0.97,1]
+  },
+
+   cave: {
+    name: 'cave',
+    mapLayers : [0.97,1]
+  },
+}
+
+let currentWorld = WORLDS.elfesMountain;
+
+let lastMapSetIndex = 1;
+
+
+let currentCinematicMode: CINEMATIC_MODES = CINEMATIC_MODES.NONE;
 let currentFormIndex = 0;
 
 let mapBlockIndex = 1;
+
 
 let gateOpened = false;
 
@@ -691,7 +715,74 @@ let statsIntroAnswers: AnswersInterface = {
     { value: "L'étendue de 2, 4, 10 est 8", true: true }
   ]
 };
+
 let arithmeticAnswers = {
+  1: [
+    { value: "4 + 4 = 8", true: true },
+    { value: "5 * 4 = 20", true: true },
+    { value: "12 / 2 = 6", true: true },
+    { value: "3 + 7 = 11", true: false },
+    { value: "10 + 10 + 5 = 25", true: true }
+  ],
+  2: [
+    { value: "6 * 3 = 18", true: true },
+    { value: "9 + 5 = 14", true: true },
+    { value: "20 / 4 = 5", true: true },
+    { value: "8 * 0 = 8", true: false },
+    { value: "15 * 3 = 45", true: true }
+  ],
+  3: [
+    { value: "7 + 4 = 11", true: true },
+    { value: "2 * 8 = 16", true: true },
+    { value: "18 / 3 = 6", true: true },
+    { value: "5 * 5 = 30", true: false },
+    { value: "100 / 4 = 25", true: true }
+  ],
+  4: [
+    { value: "3 + 6 = 9", true: true },
+    { value: "4 * 4 = 16", true: true },
+    { value: "14 / 7 = 2", true: true },
+    { value: "8 + 8 = 15", true: false },
+    { value: "50 * 2 = 100", true: true }
+  ],
+  5: [
+    { value: "9 * 2 = 18", true: true },
+    { value: "6 + 6 = 12", true: true },
+    { value: "24 / 6 = 4", true: true },
+    { value: "3 * 7 = 20", true: false },
+    { value: "12 + 13 = 25", true: true }
+  ],
+  6: [
+    { value: "5 * 6 = 30", true: true },
+    { value: "10 + 8 = 18", true: true },
+    { value: "16 / 2 = 8", true: true },
+    { value: "4 * 9 = 35", true: false },
+    { value: "60 / 3 = 20", true: true }
+  ],
+  7: [
+    { value: "7 * 4 = 28", true: true },
+    { value: "5 + 9 = 14", true: true },
+    { value: "20 / 5 = 4", true: true },
+    { value: "6 * 6 = 32", true: false },
+    { value: "25 + 25 + 25 = 75", true: true }
+  ],
+  8: [
+    { value: "8 * 4 = 32", true: true },
+    { value: "7 + 7 = 14", true: true },
+    { value: "30 / 5 = 6", true: true },
+    { value: "9 * 3 = 28", true: false },
+    { value: "14 * 2 = 28", true: true }
+  ], 
+  9: [
+    { value: "10 + 15 = 25", true: true },
+    { value: "3 * 8 = 24", true: true },
+    { value: "40 / 8 = 5", true: true },
+    { value: "7 * 7 = 48", true: false },
+    { value: "4 * 3 * 2 = 24", true: true }
+  ]
+};
+
+let oldArithmeticAnswers = {
   1: [
     { value: "Naturels (ℕ) = Nombres positifs et zéro", true: true },
     { value: "Naturels (ℕ) = Nombres positifs et négatifs", true: false },
@@ -1546,10 +1637,12 @@ const createPikeCharacterAndPrepareAnimations = () => {
 
   const pikeContainer = document.createElement("div");
   pikeContainer.classList.add("pike_man_container");
-  pikeContainer.style.bottom = '-20.75vh';
 
   const pikeImg = document.createElement("img");
-  pikeImg.src= ASSETS_PATH_BASE + "/characters/neutral/pike_man/idle/1.png"; 
+  pikeImg.style.height = "200px";
+  pikeImg.style.width = "200px";
+
+  pikeImg.src= ASSETS_PATH_BASE + "/characters/enemies/orc/idle/1.png"; 
 
   pikeContainer.append(pikeImg);
 
@@ -1773,17 +1866,12 @@ const moveCamera = (
 
   for (let i = 0; i < mapSet.maps.length; i++) {
     const map = mapSet.maps[i];
-  
+
     const addedPixelsPerFrame = 
       
     ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
-        (mapSet.velocity)  *
+        (mapSet.velocity)  * (transformed ? 1.5 : 1) *
         (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4    
-
-
-        console.log(`mapset index: ${mapSetIndex} => added pixels : ${addedPixelsPerFrame}`);
-
-   
   
     /*
 
@@ -2005,7 +2093,7 @@ const launchCharacterAnimation = (
   ) {
     const diff = newExecutionTimeStamp - lastExecutionTimeStamp;
 
-    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 150 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 80 : animationId === ANIMATION_ID.hero_transformation_attack ? 14 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
+    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 110 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 150 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 40 : animationId === ANIMATION_ID.hero_transformation_attack ? 50 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
 
     if (diff < minimumTimeInMsBetweenFrames) {
 
@@ -2282,6 +2370,7 @@ const launchOpponent = (enemy: EnemyInterface) => {
   APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
 
   enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD ? getMountainGodAttackIndex() : 0;
+  
 
   if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD){
 
@@ -2808,7 +2897,7 @@ const killEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
        interruptAnimation(ANIMATION_ID.mountain_god_attack);
        interruptAnimation(ANIMATION_ID.hammer_opponent_idle);
 
-       enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/hard/attack/jump/death/1.png";
+       enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/death/teleport/1.png";
       
        setTimeout(
          () => {
@@ -3101,7 +3190,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
 
   if (firstMapDomElement.getBoundingClientRect().left > 0 && firstMapDomElement.getBoundingClientRect().left <= window.innerWidth * 0.05) {
 
-    if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+    if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
 
       if(startIndex === 0){
         interruptAnimation(ANIMATION_ID.hero_walk_left);
@@ -3111,7 +3200,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
     }
 
     mapSet.maps.unshift(
-      index === 4 && !store.getState().persistedMap.elementsCreationBlocked? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) :
+      index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) :
       createMapBlock(
         firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, mapSet.imagePath, `${index}`
        )
@@ -3125,7 +3214,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
       lastMapDomElement &&
       lastMapDomElement.getBoundingClientRect().left > window.innerWidth * 1.5
     ) {
-      if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked ){
+      if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked ){
         store.dispatch(decreaseEndIndex());
       }
          lastMapDomElement.remove();
@@ -3146,7 +3235,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
   
     if (firstMapDomElement.getBoundingClientRect().left < -window.innerWidth) {
   
-      if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+      if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
        store.dispatch(removeElementFromElementsOnScreen(store.getState().persistedMap.startIndex)) 
        store.dispatch(increaseStartIndex());
       }
@@ -3159,7 +3248,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
     const endIndex = store.getState().persistedMap.endIndex;
     const elements = store.getState().persistedMap.elements;
 
-    if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked && lastMapDomElement && lastMapDomElement.getBoundingClientRect().left <= 0){
+    if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked && lastMapDomElement && lastMapDomElement.getBoundingClientRect().left <= 0){
       if(endIndex >= (elements.length - 1)){
          interruptAnimation(ANIMATION_ID.hero_walk_right);
          stopCameraMovingToRight();
@@ -3173,7 +3262,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
       ) {
 
         
-        if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+        if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
           if(endIndex >= (elements.length - 1)){
             interruptAnimation(ANIMATION_ID.hero_walk_right);
             stopCameraMovingToRight();
@@ -3185,7 +3274,7 @@ const checkForScreenUpdateFromLeftToRight = (throttleNum: number): any => {
         }
        };
   
-       if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+       if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
           mapSet.maps.push(createElementMapBlockEnd(lastMapDomElement.getBoundingClientRect().left + lastMapDomElement.getBoundingClientRect().width - 10, getMapBlockImage(), `${index}`));
       } else {
         mapSet.maps.push(createMapBlock(
@@ -3228,12 +3317,16 @@ const createEndOfChallengeMapBlock = (left:number, imagePath: string, zIndex: st
 }
 
 const getMapBlockImage = () => {
+
+    let newImagePath = `assets/challenge/maps/${currentWorld.name}/${currentWorld.mapLayers.length}.png`;
     
-  let newImagePath = `assets/challenge/maps/snow/map_set1/${mapBlockIndex}.png`;
+  /*
    mapBlockIndex++;
    if(mapBlockIndex > 3){
     mapBlockIndex = 1;
    }
+
+   */
 
    return newImagePath;
 }
@@ -3253,7 +3346,7 @@ const checkForScreenUpdateFromRightToLeft = (throttleNum: number): any => {
 
   if (firstMapDomElement.getBoundingClientRect().left > 0 && firstMapDomElement.getBoundingClientRect().left <= window.innerWidth * 0.05) {
 
-    if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+    if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
 
       if(startIndex === 0){
         interruptAnimation(ANIMATION_ID.hero_walk_left);
@@ -3263,7 +3356,7 @@ const checkForScreenUpdateFromRightToLeft = (throttleNum: number): any => {
     }
 
     mapSet.maps.unshift(
-      index === 4 && !store.getState().persistedMap.elementsCreationBlocked ? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) :
+      index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked ? createElementMapBlockStart(firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, getMapBlockImage(), `${index}`) :
       createMapBlock(
         firstMapDomElement.offsetLeft - firstMapDomElement.offsetWidth, mapSet.imagePath, `${index}`
        )
@@ -3277,7 +3370,7 @@ const checkForScreenUpdateFromRightToLeft = (throttleNum: number): any => {
       lastMapDomElement &&
       lastMapDomElement.getBoundingClientRect().left > window.innerWidth * 1.5
     ) {
-      if(index === 4 && !store.getState().persistedMap.elementsCreationBlocked){
+      if(index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked){
         store.dispatch(decreaseEndIndex());
       }
          lastMapDomElement.remove();
@@ -3693,8 +3786,8 @@ const heroAnimations = [
       {
         id: ANIMATION_ID.hero_transformation_pre_run ,
         sprite:    {
-          path: ASSETS_PATH_BASE + "/characters/transformed_hero/pre_run/new",
-          length: 9
+          path: ASSETS_PATH_BASE + "/characters/transformed_hero/pre_run",
+          length: 8
       }
       }
      },
@@ -3735,8 +3828,8 @@ const heroAnimations = [
           animation: {
             id: ANIMATION_ID.hero_transformation_attack,
             sprite: {
-              path: ASSETS_PATH_BASE + "/characters/transformed_hero/attack/new/new",
-              length: 7
+              path: ASSETS_PATH_BASE + "/characters/transformed_hero/attack",
+              length: 6
             }
           },
 
@@ -3795,8 +3888,8 @@ const heroAnimations = [
           {
             id: ANIMATION_ID.hero_transformation_run,
             sprite:    {
-              path: ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
-              length: 6
+              path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
+              length: 9
           }
           }
          }
@@ -3810,8 +3903,8 @@ const heroAnimations = [
             animation: {
               id: ANIMATION_ID.hero_transformation_run,
               sprite: {
-                path: ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
-                length: 6
+                path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
+                length: 9
               }
             }
           }
@@ -3838,8 +3931,8 @@ const heroAnimations = [
             {
               id: ANIMATION_ID.hero_transformation_run,
               sprite:    {
-                path: ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
-                length: 6
+                path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
+                length: 9
             }
             }
            }
@@ -3865,8 +3958,8 @@ const heroAnimations = [
               {
                 id: ANIMATION_ID.hero_transformation_run,
                 sprite:    {
-                  path: ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
-                  length: 6
+                  path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
+                  length: 9
               }
               }
              }
@@ -3988,8 +4081,8 @@ const redHammerAnimations = [
       {
         id: ANIMATION_ID.hammer_opponent_idle,
         sprite:    {
-          path: ASSETS_PATH_BASE + "/characters/enemies/hard/idle/new/new",
-          length: 16
+          path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle",
+          length: 6
       }
       }
      }
@@ -4004,8 +4097,8 @@ const redHammerAnimations = [
         {
           id: ANIMATION_ID.hammer_opponent_attack,
           sprite:    {
-            path: ASSETS_PATH_BASE + "/characters/enemies/hard/attack",
-            length: 30
+            path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/attack/1",
+            length: 4
         }
         }
        }
@@ -4020,8 +4113,8 @@ const redHammerAnimations = [
           {
             id: ANIMATION_ID.hammer_opponent_special_attack,
             sprite:    {
-              path: ASSETS_PATH_BASE + "/characters/enemies/hard/attack/spin",
-              length: 30
+            path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/attack/2",
+              length: 5
           }
           }
          }
@@ -4052,8 +4145,8 @@ const redHammerAnimations = [
           {
             id: ANIMATION_ID.hammer_opponent_death,
             sprite:    {
-              path: ASSETS_PATH_BASE + "/characters/enemies/mountain_god/hurt",
-              length: 5
+            path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/death",
+            length: 4
           }
           }
          }
@@ -4075,7 +4168,6 @@ const redHammerAnimations = [
            }
          ]
       }, 
-
       {
         animationType: AnimationType.taunt,
         animationsStatesBlocks: [
@@ -4085,8 +4177,8 @@ const redHammerAnimations = [
             {
               id: ANIMATION_ID.hammer_opponent_taunt,
               sprite:  {
-                path: ASSETS_PATH_BASE + "/characters/enemies/hard/taunt/new/new",
-                length: 16
+              path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle",
+              length: 6
             }
             }
            }
@@ -4118,8 +4210,8 @@ const redHammerAnimations = [
             {
               id: ANIMATION_ID.hammer_opponent_run,
               sprite:    {
-                path: ASSETS_PATH_BASE + "/characters/enemies/hard/walk/new",
-                length: 16
+              path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/run",
+              length: 10
             }
             
             }
@@ -4135,7 +4227,7 @@ const redHammerAnimations = [
               {
                 id: ANIMATION_ID.mountain_god_teleportation,
                 sprite:  {
-                  path: "assets/challenge/items/teleportation_lightning/normal",
+                  path: "assets/challenge/items/teleportation_lightning",
                   length: 9
               }
               }
@@ -4520,7 +4612,7 @@ const pikeManAnimations = [
           {
             id: ANIMATION_ID.pike_man_open_gate,
             sprite:    {
-              path: ASSETS_PATH_BASE + "/characters/neutral/pike_man/open_gate",
+              path: ASSETS_PATH_BASE + "/characters/enemies/orc/attack",
               length: 5
           }
           }
@@ -4575,8 +4667,8 @@ const golemAnimations = [
       {
         id: ANIMATION_ID.golem_opponent_idle,
         sprite:    {
-          path: ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new",
-          length: 12
+          path: ASSETS_PATH_BASE + "/characters/enemies/orc/idle",
+          length: 7
       }
       }
      }
@@ -4591,8 +4683,8 @@ const golemAnimations = [
         {
           id: ANIMATION_ID.golem_opponent_attack,
           sprite:    {
-            path: ASSETS_PATH_BASE + "/characters/enemies/golem/attack/new",
-            length: 16
+            path: ASSETS_PATH_BASE + "/characters/enemies/orc/attack",
+            length: 5
         }
         }
        }
@@ -4607,8 +4699,8 @@ const golemAnimations = [
           {
             id: ANIMATION_ID.golem_opponent_death,
             sprite: {
-              path: ASSETS_PATH_BASE + "/characters/enemies/golem/death/new",
-              length: 28
+              path: ASSETS_PATH_BASE + "/characters/enemies/orc/death",
+              length: 5
           }
           }
          }
@@ -4655,8 +4747,8 @@ const golemAnimations = [
             {
               id: ANIMATION_ID.golem_opponent_run,
               sprite:    {
-                path: ASSETS_PATH_BASE + "/characters/enemies/golem/walk",
-                length: 7
+                path: ASSETS_PATH_BASE + "/characters/enemies/orc/run",
+                length: 8
             }
             }
            }
@@ -4961,8 +5053,6 @@ const createGolemCharacter = (): DefaultCharacter => {
   const newEnnemyImg = document.createElement("img") as HTMLImageElement;
   newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new/1.png";  
   newOpponentContainer.append(newEnnemyImg);
-  newOpponentContainer.style.bottom = "13vh";
-  newOpponentContainer.style.width = "77vw";
 
   document.getElementsByTagName("body")[0].append(newOpponentContainer);
 
@@ -5103,7 +5193,7 @@ const moveBackground = (direction: Direction) => {
 
   if (ANIMATION_RUNNING_VALUES[direction === Direction.LEFT_TO_RIGHT ? ANIMATION_ID.camera_left_to_right : ANIMATION_ID.camera_right_to_left] === 0) {
     startCamera(direction);
-    for(let i=0; i < 5 ; i++){
+    for(let i=0; i <= lastMapSetIndex ; i++){
       moveCamera(direction, Date.now(), i);
     }
   }
@@ -5581,9 +5671,9 @@ const launchTransformation = () => {
       heroImage,
       0,
       "png",
-      ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
+      ASSETS_PATH_BASE + "/characters/transformed_hero/run",
       1,
-      6,
+      9,
       1,
       true,
       ANIMATION_ID.hero_transformation_run
@@ -5610,9 +5700,9 @@ const launchTransformation = () => {
         heroImage,
         0,
         "png",
-        ASSETS_PATH_BASE + "/characters/transformed_hero/pre_run/new",
+        ASSETS_PATH_BASE + "/characters/transformed_hero/pre_run",
         1,
-        9,
+        8,
         1,
         true,
         ANIMATION_ID.hero_transformation_pre_run
@@ -5650,9 +5740,9 @@ const launchTransformation = () => {
             heroImage,
             0,
             "png",
-            ASSETS_PATH_BASE + "/characters/transformed_hero/run/new",
+            ASSETS_PATH_BASE + "/characters/transformed_hero/run",
             1,
-            6,
+            9,
             1,
             true,
             ANIMATION_ID.hero_transformation_run
@@ -5793,7 +5883,7 @@ const launchHeroHurtAnimation = () => {
       ? ASSETS_PATH_BASE + "/characters/transformed_hero/hurt"
       : ASSETS_PATH_BASE + "/characters/hero/hurt",
     1,
-    transformed ? 7 : 3,
+    transformed ? 2 : 3,
     1,
     false,
     transformed ? ANIMATION_ID.hero_transformation_hurt : ANIMATION_ID.hero_hurt
@@ -5886,18 +5976,20 @@ const animateLightning = () => {
     );
  }
 
+
  export const createMapSets = () => {
 
-    for(let i=1; i <= 5; i++){
+    lastMapSetIndex = currentWorld.mapLayers.length - 1;
 
-      const lastSet = i === 5 ? true : false;
-
-      const velocityList = [0.89,0.92,0.95,0.97,1]
-
-      const velocity = velocityList[i-1];
+    for(let i=1; i <= currentWorld.mapLayers.length; i++){
 
 
-      createMapSet(`assets/challenge/maps/snow/${i}.png` , velocity, `${i}`, lastSet);
+      const lastSet = i === currentWorld.mapLayers.length ? true : false;
+
+      const velocity = currentWorld.mapLayers[i-1];
+
+
+      createMapSet(`assets/challenge/maps/${currentWorld.name}/${i}.png` , velocity, `${i}`, lastSet);
 
     }
  }
@@ -5940,7 +6032,7 @@ window.onload = () => {
   animateLightning();
   //launchHeroTeleporationAnimation();
  // launchAnimation(heroCharacter, AnimationType.idle, false);
- launchDragon();
+ //launchDragon();
  // quitCinematic();
 };
 

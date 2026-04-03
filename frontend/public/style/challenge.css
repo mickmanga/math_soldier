@@ -97,7 +97,7 @@ audio {
   bottom: 15.5vh;
   width: 31%;
   */
-  bottom: 15.5vh;
+  bottom: 17.5vh;
   width: 27.5%;
   left: 20vw;
   height: auto;
@@ -134,7 +134,7 @@ cinematic 2
 
 .enemy_container {
   position: fixed;
-  bottom: 17.5vh;
+  bottom: 16vh;
   left: 120vw;
   height: 17vh;
   z-index: 11;
@@ -155,22 +155,20 @@ cinematic 2
 
 .hard_enemy_container {
   position: absolute;
-  height: auto;
-  bottom: 3vh;
+  bottom: 16vh;
   z-index: 2000;
   display: flex;
   justify-content: flex-start;
   align-items: flex-end;
   /*red hammer */
   top: 32.5vh;
-  width: 96vw;
 }
 
 .enemy_container_jump_attack {
   left: -15vw !important;
 }
 .enemy_container_normal {
-  left: 40vw;
+  left: 70vw;
 }
 .red_golem_container {
   left: 90vw;
@@ -206,14 +204,15 @@ cinematic 2
 
 .pike_man_container {
   position: absolute;
-  bottom: -2.5vh;
+  bottom: 2vh;
   right: 0vw;
   height: 50vh;
   width: 35vw;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
   z-index: 11000;
+  opacity: 1;
 }
 
 .mountain_obelisk_container {
@@ -493,11 +492,12 @@ cinematic 2
 #hero_container img {
     height: 200px;
     width: 200px;
+    opacity: 0.99;
 }
 
 .hard_enemy_container img {
-  height: auto;
-  width: 80%;
+  height: 250px;
+  width: 250px;
 }
 
 .enemy_container img {
