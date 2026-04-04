@@ -3337,14 +3337,15 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     },
     forest: {
       name: "forest",
-      mapLayers: [0.97, 1]
+      mapLayers: [1, 1.2]
     },
     cave: {
       name: "cave",
       mapLayers: [0.97, 1]
     }
   };
-  var currentWorld = WORLDS.elfesMountain;
+  var attackIndex = 0;
+  var currentWorld = WORLDS.forest;
   var lastMapSetIndex = 1;
   var currentCinematicMode = 0 /* NONE */;
   var currentFormIndex = 0;
@@ -3569,67 +3570,67 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   window.closeForm = closeForm;
   var arithmeticAnswers = {
     1: [
-      { value: "4 + 4 = 8", true: true },
-      { value: "5 * 4 = 20", true: true },
-      { value: "12 / 2 = 6", true: true },
-      { value: "3 + 7 = 11", true: false },
-      { value: "10 + 10 + 5 = 25", true: true }
+      { value: "8 + 3 = 11", true: true },
+      { value: "6 * 5 = 30", true: true },
+      { value: "18 / 2 = 9", true: true },
+      { value: "4 + 9 = 12", true: false },
+      { value: "15 + 5 + 10 = 30", true: true }
     ],
     2: [
-      { value: "6 * 3 = 18", true: true },
-      { value: "9 + 5 = 14", true: true },
-      { value: "20 / 4 = 5", true: true },
-      { value: "8 * 0 = 8", true: false },
-      { value: "15 * 3 = 45", true: true }
+      { value: "7 * 3 = 21", true: true },
+      { value: "12 + 6 = 18", true: true },
+      { value: "24 / 8 = 3", true: true },
+      { value: "5 * 0 = 5", true: false },
+      { value: "11 * 4 = 44", true: true }
     ],
     3: [
-      { value: "7 + 4 = 11", true: true },
-      { value: "2 * 8 = 16", true: true },
-      { value: "18 / 3 = 6", true: true },
-      { value: "5 * 5 = 30", true: false },
-      { value: "100 / 4 = 25", true: true }
+      { value: "9 + 8 = 17", true: true },
+      { value: "4 * 8 = 32", true: true },
+      { value: "27 / 3 = 9", true: true },
+      { value: "6 * 7 = 40", true: false },
+      { value: "150 / 3 = 50", true: true }
     ],
     4: [
-      { value: "3 + 6 = 9", true: true },
-      { value: "4 * 4 = 16", true: true },
-      { value: "14 / 7 = 2", true: true },
-      { value: "8 + 8 = 15", true: false },
-      { value: "50 * 2 = 100", true: true }
+      { value: "5 + 7 = 12", true: true },
+      { value: "9 * 9 = 81", true: true },
+      { value: "36 / 6 = 6", true: true },
+      { value: "12 + 12 = 25", true: false },
+      { value: "25 * 4 = 100", true: true }
     ],
     5: [
-      { value: "9 * 2 = 18", true: true },
-      { value: "6 + 6 = 12", true: true },
-      { value: "24 / 6 = 4", true: true },
-      { value: "3 * 7 = 20", true: false },
-      { value: "12 + 13 = 25", true: true }
+      { value: "8 * 6 = 48", true: true },
+      { value: "14 + 7 = 21", true: true },
+      { value: "45 / 5 = 9", true: true },
+      { value: "4 * 8 = 30", true: false },
+      { value: "16 + 14 = 30", true: true }
     ],
     6: [
-      { value: "5 * 6 = 30", true: true },
-      { value: "10 + 8 = 18", true: true },
-      { value: "16 / 2 = 8", true: true },
-      { value: "4 * 9 = 35", true: false },
-      { value: "60 / 3 = 20", true: true }
+      { value: "7 * 8 = 56", true: true },
+      { value: "15 + 9 = 24", true: true },
+      { value: "32 / 4 = 8", true: true },
+      { value: "6 * 9 = 52", true: false },
+      { value: "90 / 3 = 30", true: true }
     ],
     7: [
-      { value: "7 * 4 = 28", true: true },
-      { value: "5 + 9 = 14", true: true },
-      { value: "20 / 5 = 4", true: true },
-      { value: "6 * 6 = 32", true: false },
-      { value: "25 + 25 + 25 = 75", true: true }
+      { value: "3 * 12 = 36", true: true },
+      { value: "11 + 19 = 30", true: true },
+      { value: "50 / 10 = 5", true: true },
+      { value: "8 * 8 = 62", true: false },
+      { value: "20 + 30 + 40 = 90", true: true }
     ],
     8: [
-      { value: "8 * 4 = 32", true: true },
-      { value: "7 + 7 = 14", true: true },
-      { value: "30 / 5 = 6", true: true },
-      { value: "9 * 3 = 28", true: false },
-      { value: "14 * 2 = 28", true: true }
+      { value: "5 * 11 = 55", true: true },
+      { value: "13 + 8 = 21", true: true },
+      { value: "42 / 7 = 6", true: true },
+      { value: "7 * 6 = 40", true: false },
+      { value: "15 * 2 = 30", true: true }
     ],
     9: [
-      { value: "10 + 15 = 25", true: true },
-      { value: "3 * 8 = 24", true: true },
-      { value: "40 / 8 = 5", true: true },
-      { value: "7 * 7 = 48", true: false },
-      { value: "4 * 3 * 2 = 24", true: true }
+      { value: "18 + 12 = 30", true: true },
+      { value: "4 * 15 = 60", true: true },
+      { value: "64 / 8 = 8", true: true },
+      { value: "9 * 5 = 46", true: false },
+      { value: "5 * 4 * 2 = 40", true: true }
     ]
   };
   var findNextAnswer = () => {
@@ -3780,185 +3781,189 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var ANIMATION_ID = /* @__PURE__ */ ((ANIMATION_ID2) => {
     ANIMATION_ID2[ANIMATION_ID2["hero_attack"] = 0] = "hero_attack";
-    ANIMATION_ID2[ANIMATION_ID2["hero_run"] = 1] = "hero_run";
-    ANIMATION_ID2[ANIMATION_ID2["hero_run_right"] = 2] = "hero_run_right";
-    ANIMATION_ID2[ANIMATION_ID2["hero_run_left"] = 3] = "hero_run_left";
-    ANIMATION_ID2[ANIMATION_ID2["hero_walk_right"] = 4] = "hero_walk_right";
-    ANIMATION_ID2[ANIMATION_ID2["hero_walk_left"] = 5] = "hero_walk_left";
-    ANIMATION_ID2[ANIMATION_ID2["hero_hurt"] = 6] = "hero_hurt";
-    ANIMATION_ID2[ANIMATION_ID2["hero_death"] = 7] = "hero_death";
-    ANIMATION_ID2[ANIMATION_ID2["hero_idle"] = 8] = "hero_idle";
-    ANIMATION_ID2[ANIMATION_ID2["hero_second_idle"] = 9] = "hero_second_idle";
-    ANIMATION_ID2[ANIMATION_ID2["hero_special_attack"] = 10] = "hero_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["hero_teleportation"] = 11] = "hero_teleportation";
-    ANIMATION_ID2[ANIMATION_ID2["learning_god_walk_left"] = 12] = "learning_god_walk_left";
-    ANIMATION_ID2[ANIMATION_ID2["learning_god_idle"] = 13] = "learning_god_idle";
-    ANIMATION_ID2[ANIMATION_ID2["learning_god_open_course"] = 14] = "learning_god_open_course";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_attack"] = 15] = "mountain_god_attack";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_hurt"] = 16] = "mountain_god_hurt";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_hurt_from_special_attack"] = 17] = "mountain_god_hurt_from_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_teleportation"] = 18] = "mountain_god_teleportation";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_run"] = 19] = "mountain_god_run";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_idle"] = 20] = "mountain_god_idle";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_god_move"] = 21] = "mountain_god_move";
-    ANIMATION_ID2[ANIMATION_ID2["male_orc_idle"] = 22] = "male_orc_idle";
-    ANIMATION_ID2[ANIMATION_ID2["female_orc_idle"] = 23] = "female_orc_idle";
-    ANIMATION_ID2[ANIMATION_ID2["stop"] = 24] = "stop";
-    ANIMATION_ID2[ANIMATION_ID2["stop_time"] = 25] = "stop_time";
-    ANIMATION_ID2[ANIMATION_ID2["cancel_stop_time"] = 26] = "cancel_stop_time";
-    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_idle"] = 27] = "ghost_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_run"] = 28] = "ghost_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_attack"] = 29] = "ghost_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_death"] = 30] = "ghost_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_move"] = 31] = "ghost_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_idle"] = 32] = "hammer_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_run"] = 33] = "hammer_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_attack"] = 34] = "hammer_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_special_attack"] = 35] = "hammer_opponent_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_special_attack2"] = 36] = "hammer_opponent_special_attack2";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_death"] = 37] = "hammer_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_death_from_special_attack"] = 38] = "hammer_opponent_death_from_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_move"] = 39] = "hammer_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_taunt"] = 40] = "hammer_opponent_taunt";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_idle"] = 41] = "golem_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_run"] = 42] = "golem_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_attack"] = 43] = "golem_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_death"] = 44] = "golem_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_death_from_special_attack"] = 45] = "golem_opponent_death_from_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_move"] = 46] = "golem_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["golem_master_transformation"] = 47] = "golem_master_transformation";
-    ANIMATION_ID2[ANIMATION_ID2["golem_master_idle"] = 48] = "golem_master_idle";
-    ANIMATION_ID2[ANIMATION_ID2["pnj1_transformation"] = 49] = "pnj1_transformation";
-    ANIMATION_ID2[ANIMATION_ID2["pnj1_transformation2"] = 50] = "pnj1_transformation2";
-    ANIMATION_ID2[ANIMATION_ID2["pnj2_idle"] = 51] = "pnj2_idle";
-    ANIMATION_ID2[ANIMATION_ID2["king_opponent_idle"] = 52] = "king_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["king_opponent_run"] = 53] = "king_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["king_opponent_attack"] = 54] = "king_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["king_opponent_death"] = 55] = "king_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["king_opponent_move"] = 56] = "king_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_idle"] = 57] = "witch_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_run"] = 58] = "witch_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_attack"] = 59] = "witch_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_death"] = 60] = "witch_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_death_from_special_attack"] = 61] = "witch_opponent_death_from_special_attack";
-    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_move"] = 62] = "witch_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_idle"] = 63] = "orc_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_run"] = 64] = "orc_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_attack"] = 65] = "orc_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_death"] = 66] = "orc_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_move"] = 67] = "orc_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_idle"] = 68] = "dwarf_opponent_idle";
-    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_run"] = 69] = "dwarf_opponent_run";
-    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_attack"] = 70] = "dwarf_opponent_attack";
-    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_death"] = 71] = "dwarf_opponent_death";
-    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_move"] = 72] = "dwarf_opponent_move";
-    ANIMATION_ID2[ANIMATION_ID2["pike_man_idle"] = 73] = "pike_man_idle";
-    ANIMATION_ID2[ANIMATION_ID2["pike_man_open_gate"] = 74] = "pike_man_open_gate";
-    ANIMATION_ID2[ANIMATION_ID2["dragon_fly_right"] = 75] = "dragon_fly_right";
-    ANIMATION_ID2[ANIMATION_ID2["dragon_fly_left"] = 76] = "dragon_fly_left";
-    ANIMATION_ID2[ANIMATION_ID2["camera_left_to_right"] = 77] = "camera_left_to_right";
-    ANIMATION_ID2[ANIMATION_ID2["camera_right_to_left"] = 78] = "camera_right_to_left";
-    ANIMATION_ID2[ANIMATION_ID2["character_left_to_right_move"] = 79] = "character_left_to_right_move";
-    ANIMATION_ID2[ANIMATION_ID2["hero_sword_slash"] = 80] = "hero_sword_slash";
-    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_pre_run"] = 81] = "hero_transformation_pre_run";
-    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_run"] = 82] = "hero_transformation_run";
-    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_hurt"] = 83] = "hero_transformation_hurt";
-    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_attack"] = 84] = "hero_transformation_attack";
-    ANIMATION_ID2[ANIMATION_ID2["boss_idle"] = 85] = "boss_idle";
-    ANIMATION_ID2[ANIMATION_ID2["boss_attack"] = 86] = "boss_attack";
-    ANIMATION_ID2[ANIMATION_ID2["lightning"] = 87] = "lightning";
-    ANIMATION_ID2[ANIMATION_ID2["mountain_pillar_activated"] = 88] = "mountain_pillar_activated";
+    ANIMATION_ID2[ANIMATION_ID2["hero_attack_2"] = 1] = "hero_attack_2";
+    ANIMATION_ID2[ANIMATION_ID2["hero_attack_3"] = 2] = "hero_attack_3";
+    ANIMATION_ID2[ANIMATION_ID2["hero_run"] = 3] = "hero_run";
+    ANIMATION_ID2[ANIMATION_ID2["hero_run_right"] = 4] = "hero_run_right";
+    ANIMATION_ID2[ANIMATION_ID2["hero_run_left"] = 5] = "hero_run_left";
+    ANIMATION_ID2[ANIMATION_ID2["hero_walk_right"] = 6] = "hero_walk_right";
+    ANIMATION_ID2[ANIMATION_ID2["hero_walk_left"] = 7] = "hero_walk_left";
+    ANIMATION_ID2[ANIMATION_ID2["hero_hurt"] = 8] = "hero_hurt";
+    ANIMATION_ID2[ANIMATION_ID2["hero_death"] = 9] = "hero_death";
+    ANIMATION_ID2[ANIMATION_ID2["hero_idle"] = 10] = "hero_idle";
+    ANIMATION_ID2[ANIMATION_ID2["hero_second_idle"] = 11] = "hero_second_idle";
+    ANIMATION_ID2[ANIMATION_ID2["hero_special_attack"] = 12] = "hero_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["hero_teleportation"] = 13] = "hero_teleportation";
+    ANIMATION_ID2[ANIMATION_ID2["learning_god_walk_left"] = 14] = "learning_god_walk_left";
+    ANIMATION_ID2[ANIMATION_ID2["learning_god_idle"] = 15] = "learning_god_idle";
+    ANIMATION_ID2[ANIMATION_ID2["learning_god_open_course"] = 16] = "learning_god_open_course";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_attack"] = 17] = "mountain_god_attack";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_hurt"] = 18] = "mountain_god_hurt";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_hurt_from_special_attack"] = 19] = "mountain_god_hurt_from_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_teleportation"] = 20] = "mountain_god_teleportation";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_run"] = 21] = "mountain_god_run";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_idle"] = 22] = "mountain_god_idle";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_god_move"] = 23] = "mountain_god_move";
+    ANIMATION_ID2[ANIMATION_ID2["male_orc_idle"] = 24] = "male_orc_idle";
+    ANIMATION_ID2[ANIMATION_ID2["female_orc_idle"] = 25] = "female_orc_idle";
+    ANIMATION_ID2[ANIMATION_ID2["stop"] = 26] = "stop";
+    ANIMATION_ID2[ANIMATION_ID2["stop_time"] = 27] = "stop_time";
+    ANIMATION_ID2[ANIMATION_ID2["cancel_stop_time"] = 28] = "cancel_stop_time";
+    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_idle"] = 29] = "ghost_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_run"] = 30] = "ghost_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_attack"] = 31] = "ghost_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_death"] = 32] = "ghost_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["ghost_opponent_move"] = 33] = "ghost_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_idle"] = 34] = "hammer_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_run"] = 35] = "hammer_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_attack"] = 36] = "hammer_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_special_attack"] = 37] = "hammer_opponent_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_special_attack2"] = 38] = "hammer_opponent_special_attack2";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_death"] = 39] = "hammer_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_death_from_special_attack"] = 40] = "hammer_opponent_death_from_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_move"] = 41] = "hammer_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["hammer_opponent_taunt"] = 42] = "hammer_opponent_taunt";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_idle"] = 43] = "golem_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_run"] = 44] = "golem_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_attack"] = 45] = "golem_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_death"] = 46] = "golem_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_death_from_special_attack"] = 47] = "golem_opponent_death_from_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["golem_opponent_move"] = 48] = "golem_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["golem_master_transformation"] = 49] = "golem_master_transformation";
+    ANIMATION_ID2[ANIMATION_ID2["golem_master_idle"] = 50] = "golem_master_idle";
+    ANIMATION_ID2[ANIMATION_ID2["pnj1_transformation"] = 51] = "pnj1_transformation";
+    ANIMATION_ID2[ANIMATION_ID2["pnj1_transformation2"] = 52] = "pnj1_transformation2";
+    ANIMATION_ID2[ANIMATION_ID2["pnj2_idle"] = 53] = "pnj2_idle";
+    ANIMATION_ID2[ANIMATION_ID2["king_opponent_idle"] = 54] = "king_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["king_opponent_run"] = 55] = "king_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["king_opponent_attack"] = 56] = "king_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["king_opponent_death"] = 57] = "king_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["king_opponent_move"] = 58] = "king_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_idle"] = 59] = "witch_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_run"] = 60] = "witch_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_attack"] = 61] = "witch_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_death"] = 62] = "witch_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_death_from_special_attack"] = 63] = "witch_opponent_death_from_special_attack";
+    ANIMATION_ID2[ANIMATION_ID2["witch_opponent_move"] = 64] = "witch_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_idle"] = 65] = "orc_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_run"] = 66] = "orc_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_attack"] = 67] = "orc_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_death"] = 68] = "orc_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["orc_opponent_move"] = 69] = "orc_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_idle"] = 70] = "dwarf_opponent_idle";
+    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_run"] = 71] = "dwarf_opponent_run";
+    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_attack"] = 72] = "dwarf_opponent_attack";
+    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_death"] = 73] = "dwarf_opponent_death";
+    ANIMATION_ID2[ANIMATION_ID2["dwarf_opponent_move"] = 74] = "dwarf_opponent_move";
+    ANIMATION_ID2[ANIMATION_ID2["pike_man_idle"] = 75] = "pike_man_idle";
+    ANIMATION_ID2[ANIMATION_ID2["pike_man_open_gate"] = 76] = "pike_man_open_gate";
+    ANIMATION_ID2[ANIMATION_ID2["dragon_fly_right"] = 77] = "dragon_fly_right";
+    ANIMATION_ID2[ANIMATION_ID2["dragon_fly_left"] = 78] = "dragon_fly_left";
+    ANIMATION_ID2[ANIMATION_ID2["camera_left_to_right"] = 79] = "camera_left_to_right";
+    ANIMATION_ID2[ANIMATION_ID2["camera_right_to_left"] = 80] = "camera_right_to_left";
+    ANIMATION_ID2[ANIMATION_ID2["character_left_to_right_move"] = 81] = "character_left_to_right_move";
+    ANIMATION_ID2[ANIMATION_ID2["hero_sword_slash"] = 82] = "hero_sword_slash";
+    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_pre_run"] = 83] = "hero_transformation_pre_run";
+    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_run"] = 84] = "hero_transformation_run";
+    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_hurt"] = 85] = "hero_transformation_hurt";
+    ANIMATION_ID2[ANIMATION_ID2["hero_transformation_attack"] = 86] = "hero_transformation_attack";
+    ANIMATION_ID2[ANIMATION_ID2["boss_idle"] = 87] = "boss_idle";
+    ANIMATION_ID2[ANIMATION_ID2["boss_attack"] = 88] = "boss_attack";
+    ANIMATION_ID2[ANIMATION_ID2["lightning"] = 89] = "lightning";
+    ANIMATION_ID2[ANIMATION_ID2["mountain_pillar_activated"] = 90] = "mountain_pillar_activated";
     return ANIMATION_ID2;
   })(ANIMATION_ID || {});
   var ANIMATION_RUNNING_VALUES = {
     [0 /* hero_attack */]: 0,
-    [1 /* hero_run */]: 0,
-    [2 /* hero_run_right */]: 0,
-    [3 /* hero_run_left */]: 0,
-    [5 /* hero_walk_left */]: 0,
-    [4 /* hero_walk_right */]: 0,
-    [7 /* hero_death */]: 0,
-    [6 /* hero_hurt */]: 0,
-    [8 /* hero_idle */]: 0,
-    [11 /* hero_teleportation */]: 0,
-    [9 /* hero_second_idle */]: 0,
-    [10 /* hero_special_attack */]: 0,
-    [12 /* learning_god_walk_left */]: 0,
-    [13 /* learning_god_idle */]: 0,
-    [14 /* learning_god_open_course */]: 0,
-    [15 /* mountain_god_attack */]: 0,
-    [19 /* mountain_god_run */]: 0,
-    [20 /* mountain_god_idle */]: 0,
-    [16 /* mountain_god_hurt */]: 0,
-    [21 /* mountain_god_move */]: 0,
-    [22 /* male_orc_idle */]: 0,
-    [23 /* female_orc_idle */]: 0,
-    [17 /* mountain_god_hurt_from_special_attack */]: 0,
-    [18 /* mountain_god_teleportation */]: 0,
-    [25 /* stop_time */]: 0,
-    [24 /* stop */]: 0,
-    [26 /* cancel_stop_time */]: 0,
-    [27 /* ghost_opponent_idle */]: 0,
-    [28 /* ghost_opponent_run */]: 0,
-    [29 /* ghost_opponent_attack */]: 0,
-    [30 /* ghost_opponent_death */]: 0,
-    [31 /* ghost_opponent_move */]: 0,
-    [32 /* hammer_opponent_idle */]: 0,
-    [33 /* hammer_opponent_run */]: 0,
-    [34 /* hammer_opponent_attack */]: 0,
-    [35 /* hammer_opponent_special_attack */]: 0,
-    [36 /* hammer_opponent_special_attack2 */]: 0,
-    [37 /* hammer_opponent_death */]: 0,
-    [39 /* hammer_opponent_move */]: 0,
-    [40 /* hammer_opponent_taunt */]: 0,
-    [38 /* hammer_opponent_death_from_special_attack */]: 0,
-    [63 /* orc_opponent_idle */]: 0,
-    [64 /* orc_opponent_run */]: 0,
-    [65 /* orc_opponent_attack */]: 0,
-    [66 /* orc_opponent_death */]: 0,
-    [67 /* orc_opponent_move */]: 0,
-    [68 /* dwarf_opponent_idle */]: 0,
-    [69 /* dwarf_opponent_run */]: 0,
-    [70 /* dwarf_opponent_attack */]: 0,
-    [71 /* dwarf_opponent_death */]: 0,
-    [72 /* dwarf_opponent_move */]: 0,
-    [75 /* dragon_fly_right */]: 0,
-    [76 /* dragon_fly_left */]: 0,
-    [41 /* golem_opponent_idle */]: 0,
-    [42 /* golem_opponent_run */]: 0,
-    [43 /* golem_opponent_attack */]: 0,
-    [44 /* golem_opponent_death */]: 0,
-    [45 /* golem_opponent_death_from_special_attack */]: 0,
-    [46 /* golem_opponent_move */]: 0,
-    [47 /* golem_master_transformation */]: 0,
-    [48 /* golem_master_idle */]: 0,
-    [49 /* pnj1_transformation */]: 0,
-    [50 /* pnj1_transformation2 */]: 0,
-    [51 /* pnj2_idle */]: 0,
-    [52 /* king_opponent_idle */]: 0,
-    [53 /* king_opponent_run */]: 0,
-    [54 /* king_opponent_attack */]: 0,
-    [55 /* king_opponent_death */]: 0,
-    [56 /* king_opponent_move */]: 0,
-    [57 /* witch_opponent_idle */]: 0,
-    [58 /* witch_opponent_run */]: 0,
-    [59 /* witch_opponent_attack */]: 0,
-    [60 /* witch_opponent_death */]: 0,
-    [62 /* witch_opponent_move */]: 0,
-    [77 /* camera_left_to_right */]: 0,
-    [78 /* camera_right_to_left */]: 0,
-    [79 /* character_left_to_right_move */]: 0,
-    [80 /* hero_sword_slash */]: 0,
-    [81 /* hero_transformation_pre_run */]: 0,
-    [82 /* hero_transformation_run */]: 0,
-    [83 /* hero_transformation_hurt */]: 0,
-    [84 /* hero_transformation_attack */]: 0,
-    [74 /* pike_man_open_gate */]: 0,
-    [73 /* pike_man_idle */]: 0,
-    [85 /* boss_idle */]: 0,
-    [86 /* boss_attack */]: 0,
-    [87 /* lightning */]: 0,
-    [88 /* mountain_pillar_activated */]: 0
+    [1 /* hero_attack_2 */]: 0,
+    [2 /* hero_attack_3 */]: 0,
+    [3 /* hero_run */]: 0,
+    [4 /* hero_run_right */]: 0,
+    [5 /* hero_run_left */]: 0,
+    [7 /* hero_walk_left */]: 0,
+    [6 /* hero_walk_right */]: 0,
+    [9 /* hero_death */]: 0,
+    [8 /* hero_hurt */]: 0,
+    [10 /* hero_idle */]: 0,
+    [13 /* hero_teleportation */]: 0,
+    [11 /* hero_second_idle */]: 0,
+    [12 /* hero_special_attack */]: 0,
+    [14 /* learning_god_walk_left */]: 0,
+    [15 /* learning_god_idle */]: 0,
+    [16 /* learning_god_open_course */]: 0,
+    [17 /* mountain_god_attack */]: 0,
+    [21 /* mountain_god_run */]: 0,
+    [22 /* mountain_god_idle */]: 0,
+    [18 /* mountain_god_hurt */]: 0,
+    [23 /* mountain_god_move */]: 0,
+    [24 /* male_orc_idle */]: 0,
+    [25 /* female_orc_idle */]: 0,
+    [19 /* mountain_god_hurt_from_special_attack */]: 0,
+    [20 /* mountain_god_teleportation */]: 0,
+    [27 /* stop_time */]: 0,
+    [26 /* stop */]: 0,
+    [28 /* cancel_stop_time */]: 0,
+    [29 /* ghost_opponent_idle */]: 0,
+    [30 /* ghost_opponent_run */]: 0,
+    [31 /* ghost_opponent_attack */]: 0,
+    [32 /* ghost_opponent_death */]: 0,
+    [33 /* ghost_opponent_move */]: 0,
+    [34 /* hammer_opponent_idle */]: 0,
+    [35 /* hammer_opponent_run */]: 0,
+    [36 /* hammer_opponent_attack */]: 0,
+    [37 /* hammer_opponent_special_attack */]: 0,
+    [38 /* hammer_opponent_special_attack2 */]: 0,
+    [39 /* hammer_opponent_death */]: 0,
+    [41 /* hammer_opponent_move */]: 0,
+    [42 /* hammer_opponent_taunt */]: 0,
+    [40 /* hammer_opponent_death_from_special_attack */]: 0,
+    [65 /* orc_opponent_idle */]: 0,
+    [66 /* orc_opponent_run */]: 0,
+    [67 /* orc_opponent_attack */]: 0,
+    [68 /* orc_opponent_death */]: 0,
+    [69 /* orc_opponent_move */]: 0,
+    [70 /* dwarf_opponent_idle */]: 0,
+    [71 /* dwarf_opponent_run */]: 0,
+    [72 /* dwarf_opponent_attack */]: 0,
+    [73 /* dwarf_opponent_death */]: 0,
+    [74 /* dwarf_opponent_move */]: 0,
+    [77 /* dragon_fly_right */]: 0,
+    [78 /* dragon_fly_left */]: 0,
+    [43 /* golem_opponent_idle */]: 0,
+    [44 /* golem_opponent_run */]: 0,
+    [45 /* golem_opponent_attack */]: 0,
+    [46 /* golem_opponent_death */]: 0,
+    [47 /* golem_opponent_death_from_special_attack */]: 0,
+    [48 /* golem_opponent_move */]: 0,
+    [49 /* golem_master_transformation */]: 0,
+    [50 /* golem_master_idle */]: 0,
+    [51 /* pnj1_transformation */]: 0,
+    [52 /* pnj1_transformation2 */]: 0,
+    [53 /* pnj2_idle */]: 0,
+    [54 /* king_opponent_idle */]: 0,
+    [55 /* king_opponent_run */]: 0,
+    [56 /* king_opponent_attack */]: 0,
+    [57 /* king_opponent_death */]: 0,
+    [58 /* king_opponent_move */]: 0,
+    [59 /* witch_opponent_idle */]: 0,
+    [60 /* witch_opponent_run */]: 0,
+    [61 /* witch_opponent_attack */]: 0,
+    [62 /* witch_opponent_death */]: 0,
+    [64 /* witch_opponent_move */]: 0,
+    [79 /* camera_left_to_right */]: 0,
+    [80 /* camera_right_to_left */]: 0,
+    [81 /* character_left_to_right_move */]: 0,
+    [82 /* hero_sword_slash */]: 0,
+    [83 /* hero_transformation_pre_run */]: 0,
+    [84 /* hero_transformation_run */]: 0,
+    [85 /* hero_transformation_hurt */]: 0,
+    [86 /* hero_transformation_attack */]: 0,
+    [76 /* pike_man_open_gate */]: 0,
+    [75 /* pike_man_idle */]: 0,
+    [87 /* boss_idle */]: 0,
+    [88 /* boss_attack */]: 0,
+    [89 /* lightning */]: 0,
+    [90 /* mountain_pillar_activated */]: 0
   };
   var AnimationRequest = class {
     constructor(animation, callBack) {
@@ -3971,165 +3976,165 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        1 /* hero_run */,
-        5 /* hero_walk_left */,
-        4 /* hero_walk_right */,
-        1 /* hero_run */,
+        3 /* hero_run */,
+        7 /* hero_walk_left */,
+        6 /* hero_walk_right */,
+        3 /* hero_run */,
         0 /* hero_attack */,
-        6 /* hero_hurt */,
-        7 /* hero_death */,
-        10 /* hero_special_attack */,
-        8 /* hero_idle */,
-        11 /* hero_teleportation */,
-        24 /* stop */,
-        25 /* stop_time */,
-        83 /* hero_transformation_hurt */,
-        81 /* hero_transformation_pre_run */,
-        82 /* hero_transformation_run */,
-        84 /* hero_transformation_attack */
+        8 /* hero_hurt */,
+        9 /* hero_death */,
+        12 /* hero_special_attack */,
+        10 /* hero_idle */,
+        13 /* hero_teleportation */,
+        26 /* stop */,
+        27 /* stop_time */,
+        85 /* hero_transformation_hurt */,
+        83 /* hero_transformation_pre_run */,
+        84 /* hero_transformation_run */,
+        86 /* hero_transformation_attack */
       ]
     },
     enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        29 /* ghost_opponent_attack */,
-        28 /* ghost_opponent_run */,
-        30 /* ghost_opponent_death */,
-        31 /* ghost_opponent_move */
+        31 /* ghost_opponent_attack */,
+        30 /* ghost_opponent_run */,
+        32 /* ghost_opponent_death */,
+        33 /* ghost_opponent_move */
       ]
     },
     red_hammer_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        32 /* hammer_opponent_idle */,
-        40 /* hammer_opponent_taunt */,
-        33 /* hammer_opponent_run */,
-        34 /* hammer_opponent_attack */,
-        35 /* hammer_opponent_special_attack */,
-        36 /* hammer_opponent_special_attack2 */,
-        37 /* hammer_opponent_death */,
-        38 /* hammer_opponent_death_from_special_attack */,
-        18 /* mountain_god_teleportation */
+        34 /* hammer_opponent_idle */,
+        42 /* hammer_opponent_taunt */,
+        35 /* hammer_opponent_run */,
+        36 /* hammer_opponent_attack */,
+        37 /* hammer_opponent_special_attack */,
+        38 /* hammer_opponent_special_attack2 */,
+        39 /* hammer_opponent_death */,
+        40 /* hammer_opponent_death_from_special_attack */,
+        20 /* mountain_god_teleportation */
       ]
     },
     orc_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        63 /* orc_opponent_idle */,
-        64 /* orc_opponent_run */,
-        65 /* orc_opponent_attack */,
-        66 /* orc_opponent_death */
+        65 /* orc_opponent_idle */,
+        66 /* orc_opponent_run */,
+        67 /* orc_opponent_attack */,
+        68 /* orc_opponent_death */
       ]
     },
     dwarf_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        68 /* dwarf_opponent_idle */,
-        69 /* dwarf_opponent_run */,
-        70 /* dwarf_opponent_attack */,
-        71 /* dwarf_opponent_death */
+        70 /* dwarf_opponent_idle */,
+        71 /* dwarf_opponent_run */,
+        72 /* dwarf_opponent_attack */,
+        73 /* dwarf_opponent_death */
       ]
     },
     golem_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        41 /* golem_opponent_idle */,
-        42 /* golem_opponent_run */,
-        43 /* golem_opponent_attack */,
-        44 /* golem_opponent_death */,
-        45 /* golem_opponent_death_from_special_attack */
+        43 /* golem_opponent_idle */,
+        44 /* golem_opponent_run */,
+        45 /* golem_opponent_attack */,
+        46 /* golem_opponent_death */,
+        47 /* golem_opponent_death_from_special_attack */
       ]
     },
     king_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        52 /* king_opponent_idle */,
-        53 /* king_opponent_run */,
-        54 /* king_opponent_attack */,
-        55 /* king_opponent_death */
+        54 /* king_opponent_idle */,
+        55 /* king_opponent_run */,
+        56 /* king_opponent_attack */,
+        57 /* king_opponent_death */
       ]
     },
     witch_enemy: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        57 /* witch_opponent_idle */,
-        59 /* witch_opponent_attack */,
-        58 /* witch_opponent_run */,
-        60 /* witch_opponent_death */,
-        61 /* witch_opponent_death_from_special_attack */
+        59 /* witch_opponent_idle */,
+        61 /* witch_opponent_attack */,
+        60 /* witch_opponent_run */,
+        62 /* witch_opponent_death */,
+        63 /* witch_opponent_death_from_special_attack */
       ]
     },
     learning_god: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        13 /* learning_god_idle */,
-        12 /* learning_god_walk_left */,
-        14 /* learning_god_open_course */
+        15 /* learning_god_idle */,
+        14 /* learning_god_walk_left */,
+        16 /* learning_god_open_course */
       ]
     },
     master: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        48 /* golem_master_idle */,
-        47 /* golem_master_transformation */
+        50 /* golem_master_idle */,
+        49 /* golem_master_transformation */
       ]
     },
     mountainGod: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        20 /* mountain_god_idle */,
-        15 /* mountain_god_attack */,
-        20 /* mountain_god_idle */,
-        21 /* mountain_god_move */,
-        19 /* mountain_god_run */,
-        16 /* mountain_god_hurt */
+        22 /* mountain_god_idle */,
+        17 /* mountain_god_attack */,
+        22 /* mountain_god_idle */,
+        23 /* mountain_god_move */,
+        21 /* mountain_god_run */,
+        18 /* mountain_god_hurt */
       ]
     },
     pnj1: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        49 /* pnj1_transformation */,
-        50 /* pnj1_transformation2 */
+        51 /* pnj1_transformation */,
+        52 /* pnj1_transformation2 */
       ]
     },
     pnj2: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        51 /* pnj2_idle */
+        53 /* pnj2_idle */
       ]
     },
     pike_man: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        73 /* pike_man_idle */,
-        74 /* pike_man_open_gate */
+        75 /* pike_man_idle */,
+        76 /* pike_man_open_gate */
       ]
     },
     male_orc: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        22 /* male_orc_idle */
+        24 /* male_orc_idle */
       ]
     },
     female_orc: {
       request_queue: [],
       current_animation: null,
       associated_animations: [
-        23 /* female_orc_idle */
+        25 /* female_orc_idle */
       ]
     }
   };
@@ -4216,7 +4221,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       if (element.parentElement.getBoundingClientRect().left - getHeroLeft() < window.innerWidth * 0.01) {
         setTimeout(
           () => {
-            launchAnimation(pillarElement, 19 /* transformation */);
+            launchAnimation(pillarElement, 21 /* transformation */);
             setTimeout(
               launchMountainGodCinematic,
               5e3
@@ -4316,7 +4321,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return block;
   };
   var moveCamera = (direction, previousFrameTimestamp, mapSetIndex) => {
-    const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 77 /* camera_left_to_right */ : 78 /* camera_right_to_left */;
+    const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 79 /* camera_left_to_right */ : 80 /* camera_right_to_left */;
     if (ANIMATION_RUNNING_VALUES[cameraAnimation] === 0 || ANIMATION_RUNNING_VALUES[cameraAnimation] > 1) {
       return;
     }
@@ -4444,9 +4449,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       }
     }
     const newExecutionTimeStamp = Date.now();
-    if ((animationId === 1 /* hero_run */ || animationId === 5 /* hero_walk_left */ || animationId === 4 /* hero_walk_right */ || animationId === 8 /* hero_idle */ || animationId === 11 /* hero_teleportation */ || animationId === 10 /* hero_special_attack */ || animationId === 9 /* hero_second_idle */ || animationId === 7 /* hero_death */ || animationId === 87 /* lightning */ || animationId === 32 /* hammer_opponent_idle */ || animationId === 37 /* hammer_opponent_death */ || animationId === 60 /* witch_opponent_death */ || animationId === 61 /* witch_opponent_death_from_special_attack */ || animationId === 34 /* hammer_opponent_attack */ || animationId === 35 /* hammer_opponent_special_attack */ || animationId === 36 /* hammer_opponent_special_attack2 */ || animationId === 63 /* orc_opponent_idle */ || animationId === 65 /* orc_opponent_attack */ || animationId === 68 /* dwarf_opponent_idle */ || animationId === 70 /* dwarf_opponent_attack */ || animationId === 41 /* golem_opponent_idle */ || animationId === 43 /* golem_opponent_attack */ || animationId === 44 /* golem_opponent_death */ || animationId === 66 /* orc_opponent_death */ || animationId === 71 /* dwarf_opponent_death */ || animationId === 45 /* golem_opponent_death_from_special_attack */ || animationId === 42 /* golem_opponent_run */ || animationId === 58 /* witch_opponent_run */ || animationId === 33 /* hammer_opponent_run */ || animationId === 40 /* hammer_opponent_taunt */ || animationId === 38 /* hammer_opponent_death_from_special_attack */ || animationId === 52 /* king_opponent_idle */ || animationId === 54 /* king_opponent_attack */ || animationId === 57 /* witch_opponent_idle */ || animationId === 59 /* witch_opponent_attack */ || animationId === 75 /* dragon_fly_right */ || animationId === 76 /* dragon_fly_left */ || animationId === 13 /* learning_god_idle */ || animationId === 14 /* learning_god_open_course */ || animationId === 12 /* learning_god_walk_left */ || animationId === 15 /* mountain_god_attack */ || animationId === 20 /* mountain_god_idle */ || animationId === 18 /* mountain_god_teleportation */ || animationId === 19 /* mountain_god_run */ || animationId === 16 /* mountain_god_hurt */ || animationId === 17 /* mountain_god_hurt_from_special_attack */ || animationId === 47 /* golem_master_transformation */ || animationId === 48 /* golem_master_idle */ || animationId === 88 /* mountain_pillar_activated */ || animationId === 49 /* pnj1_transformation */ || animationId === 50 /* pnj1_transformation2 */ || animationId === 51 /* pnj2_idle */ || animationId === 73 /* pike_man_idle */ || animationId === 74 /* pike_man_open_gate */ || animationId === 81 /* hero_transformation_pre_run */ || animationId === 82 /* hero_transformation_run */ || animationId === 83 /* hero_transformation_hurt */ || animationId === 84 /* hero_transformation_attack */ || animationId === 22 /* male_orc_idle */ || animationId === 23 /* female_orc_idle */) && lastExecutionTimeStamp) {
+    if ((animationId === 3 /* hero_run */ || animationId === 7 /* hero_walk_left */ || animationId === 6 /* hero_walk_right */ || animationId === 10 /* hero_idle */ || animationId === 13 /* hero_teleportation */ || animationId === 12 /* hero_special_attack */ || animationId === 11 /* hero_second_idle */ || animationId === 9 /* hero_death */ || animationId === 89 /* lightning */ || animationId === 34 /* hammer_opponent_idle */ || animationId === 39 /* hammer_opponent_death */ || animationId === 62 /* witch_opponent_death */ || animationId === 63 /* witch_opponent_death_from_special_attack */ || animationId === 36 /* hammer_opponent_attack */ || animationId === 37 /* hammer_opponent_special_attack */ || animationId === 38 /* hammer_opponent_special_attack2 */ || animationId === 65 /* orc_opponent_idle */ || animationId === 67 /* orc_opponent_attack */ || animationId === 70 /* dwarf_opponent_idle */ || animationId === 72 /* dwarf_opponent_attack */ || animationId === 43 /* golem_opponent_idle */ || animationId === 45 /* golem_opponent_attack */ || animationId === 46 /* golem_opponent_death */ || animationId === 68 /* orc_opponent_death */ || animationId === 73 /* dwarf_opponent_death */ || animationId === 47 /* golem_opponent_death_from_special_attack */ || animationId === 44 /* golem_opponent_run */ || animationId === 60 /* witch_opponent_run */ || animationId === 35 /* hammer_opponent_run */ || animationId === 42 /* hammer_opponent_taunt */ || animationId === 40 /* hammer_opponent_death_from_special_attack */ || animationId === 54 /* king_opponent_idle */ || animationId === 56 /* king_opponent_attack */ || animationId === 59 /* witch_opponent_idle */ || animationId === 61 /* witch_opponent_attack */ || animationId === 77 /* dragon_fly_right */ || animationId === 78 /* dragon_fly_left */ || animationId === 15 /* learning_god_idle */ || animationId === 16 /* learning_god_open_course */ || animationId === 14 /* learning_god_walk_left */ || animationId === 17 /* mountain_god_attack */ || animationId === 22 /* mountain_god_idle */ || animationId === 20 /* mountain_god_teleportation */ || animationId === 21 /* mountain_god_run */ || animationId === 18 /* mountain_god_hurt */ || animationId === 19 /* mountain_god_hurt_from_special_attack */ || animationId === 49 /* golem_master_transformation */ || animationId === 50 /* golem_master_idle */ || animationId === 90 /* mountain_pillar_activated */ || animationId === 51 /* pnj1_transformation */ || animationId === 52 /* pnj1_transformation2 */ || animationId === 53 /* pnj2_idle */ || animationId === 75 /* pike_man_idle */ || animationId === 76 /* pike_man_open_gate */ || animationId === 83 /* hero_transformation_pre_run */ || animationId === 84 /* hero_transformation_run */ || animationId === 85 /* hero_transformation_hurt */ || animationId === 86 /* hero_transformation_attack */ || animationId === 24 /* male_orc_idle */ || animationId === 25 /* female_orc_idle */) && lastExecutionTimeStamp) {
       const diff = newExecutionTimeStamp - lastExecutionTimeStamp;
-      const minimumTimeInMsBetweenFrames = animationId === 1 /* hero_run */ && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === 5 /* hero_walk_left */ ? 150 : animationId === 87 /* lightning */ ? 125 : animationId === 4 /* hero_walk_right */ ? 150 : animationId === 8 /* hero_idle */ ? 225 : animationId === 11 /* hero_teleportation */ ? 120 : animationId === 7 /* hero_death */ ? 70 : animationId === 10 /* hero_special_attack */ ? 30 : animationId === 9 /* hero_second_idle */ ? 400 : animationId === 37 /* hammer_opponent_death */ ? 100 : animationId === 44 /* golem_opponent_death */ ? 80 : animationId === 60 /* witch_opponent_death */ ? 100 : animationId === 61 /* witch_opponent_death_from_special_attack */ ? 40 : animationId === 38 /* hammer_opponent_death_from_special_attack */ ? 40 : animationId === 45 /* golem_opponent_death_from_special_attack */ ? 40 : animationId === 32 /* hammer_opponent_idle */ ? 130 : animationId === 40 /* hammer_opponent_taunt */ ? 100 : animationId === 63 /* orc_opponent_idle */ ? 80 : animationId === 41 /* golem_opponent_idle */ ? 110 : animationId === 43 /* golem_opponent_attack */ ? 120 : animationId === 42 /* golem_opponent_run */ ? 150 : animationId === 58 /* witch_opponent_run */ ? 150 : animationId === 33 /* hammer_opponent_run */ ? 50 : animationId === 57 /* witch_opponent_idle */ ? 90 : animationId === 59 /* witch_opponent_attack */ ? 120 : animationId === 52 /* king_opponent_idle */ ? 115 : animationId === 54 /* king_opponent_attack */ ? 50 : animationId === 68 /* dwarf_opponent_idle */ ? 80 : animationId === 34 /* hammer_opponent_attack */ ? 100 / (enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) : animationId === 35 /* hammer_opponent_special_attack */ ? 100 : animationId === 36 /* hammer_opponent_special_attack2 */ ? 100 : animationId === 76 /* dragon_fly_left */ ? 150 : animationId === 75 /* dragon_fly_right */ ? 150 : animationId === 13 /* learning_god_idle */ ? 90 : animationId === 14 /* learning_god_open_course */ ? 100 : animationId === 12 /* learning_god_walk_left */ ? 100 : animationId === 19 /* mountain_god_run */ ? 70 : animationId === 15 /* mountain_god_attack */ ? 100 : animationId === 48 /* golem_master_idle */ ? 120 : animationId === 47 /* golem_master_transformation */ ? 120 : animationId === 88 /* mountain_pillar_activated */ ? 100 : animationId === 20 /* mountain_god_idle */ ? 140 : animationId === 16 /* mountain_god_hurt */ ? 100 : animationId === 17 /* mountain_god_hurt_from_special_attack */ ? 60 : animationId === 18 /* mountain_god_teleportation */ ? 60 : animationId === 49 /* pnj1_transformation */ ? 200 : animationId === 50 /* pnj1_transformation2 */ ? 250 : animationId === 51 /* pnj2_idle */ ? 130 : animationId === 73 /* pike_man_idle */ ? 100 : animationId === 74 /* pike_man_open_gate */ ? 100 : animationId === 81 /* hero_transformation_pre_run */ ? 100 : animationId === 82 /* hero_transformation_run */ ? 40 : animationId === 84 /* hero_transformation_attack */ ? 50 : animationId === 83 /* hero_transformation_hurt */ ? 30 : animationId === 22 /* male_orc_idle */ ? 80 : animationId === 23 /* female_orc_idle */ ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
+      const minimumTimeInMsBetweenFrames = animationId === 3 /* hero_run */ && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === 7 /* hero_walk_left */ ? 150 : animationId === 89 /* lightning */ ? 125 : animationId === 6 /* hero_walk_right */ ? 150 : animationId === 10 /* hero_idle */ ? 225 : animationId === 13 /* hero_teleportation */ ? 120 : animationId === 9 /* hero_death */ ? 70 : animationId === 12 /* hero_special_attack */ ? 30 : animationId === 11 /* hero_second_idle */ ? 400 : animationId === 39 /* hammer_opponent_death */ ? 100 : animationId === 46 /* golem_opponent_death */ ? 80 : animationId === 62 /* witch_opponent_death */ ? 100 : animationId === 63 /* witch_opponent_death_from_special_attack */ ? 40 : animationId === 40 /* hammer_opponent_death_from_special_attack */ ? 40 : animationId === 47 /* golem_opponent_death_from_special_attack */ ? 40 : animationId === 34 /* hammer_opponent_idle */ ? 130 : animationId === 42 /* hammer_opponent_taunt */ ? 100 : animationId === 65 /* orc_opponent_idle */ ? 80 : animationId === 43 /* golem_opponent_idle */ ? 110 : animationId === 45 /* golem_opponent_attack */ ? 120 : animationId === 44 /* golem_opponent_run */ ? 130 : animationId === 60 /* witch_opponent_run */ ? 150 : animationId === 35 /* hammer_opponent_run */ ? 50 : animationId === 59 /* witch_opponent_idle */ ? 90 : animationId === 61 /* witch_opponent_attack */ ? 120 : animationId === 54 /* king_opponent_idle */ ? 115 : animationId === 56 /* king_opponent_attack */ ? 50 : animationId === 70 /* dwarf_opponent_idle */ ? 80 : animationId === 36 /* hammer_opponent_attack */ ? 100 / (enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) : animationId === 37 /* hammer_opponent_special_attack */ ? 100 : animationId === 38 /* hammer_opponent_special_attack2 */ ? 100 : animationId === 78 /* dragon_fly_left */ ? 150 : animationId === 77 /* dragon_fly_right */ ? 150 : animationId === 15 /* learning_god_idle */ ? 90 : animationId === 16 /* learning_god_open_course */ ? 100 : animationId === 14 /* learning_god_walk_left */ ? 100 : animationId === 21 /* mountain_god_run */ ? 70 : animationId === 17 /* mountain_god_attack */ ? 100 : animationId === 50 /* golem_master_idle */ ? 120 : animationId === 49 /* golem_master_transformation */ ? 120 : animationId === 90 /* mountain_pillar_activated */ ? 100 : animationId === 22 /* mountain_god_idle */ ? 140 : animationId === 18 /* mountain_god_hurt */ ? 100 : animationId === 19 /* mountain_god_hurt_from_special_attack */ ? 60 : animationId === 20 /* mountain_god_teleportation */ ? 60 : animationId === 51 /* pnj1_transformation */ ? 200 : animationId === 52 /* pnj1_transformation2 */ ? 250 : animationId === 53 /* pnj2_idle */ ? 130 : animationId === 75 /* pike_man_idle */ ? 100 : animationId === 76 /* pike_man_open_gate */ ? 100 : animationId === 83 /* hero_transformation_pre_run */ ? 100 : animationId === 84 /* hero_transformation_run */ ? 40 : animationId === 86 /* hero_transformation_attack */ ? 50 : animationId === 85 /* hero_transformation_hurt */ ? 30 : animationId === 24 /* male_orc_idle */ ? 80 : animationId === 25 /* female_orc_idle */ ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
       if (diff < minimumTimeInMsBetweenFrames) {
         return requestAnimationFrame(
           () => launchCharacterAnimation(
@@ -4513,21 +4518,21 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var initAllAnimations = () => {
     ANIMATION_RUNNING_VALUES[0 /* hero_attack */] = 0;
-    ANIMATION_RUNNING_VALUES[1 /* hero_run */] = 0;
-    ANIMATION_RUNNING_VALUES[7 /* hero_death */] = 0;
-    ANIMATION_RUNNING_VALUES[6 /* hero_hurt */] = 0;
-    ANIMATION_RUNNING_VALUES[8 /* hero_idle */] = 0;
-    ANIMATION_RUNNING_VALUES[28 /* ghost_opponent_run */] = 0;
-    ANIMATION_RUNNING_VALUES[30 /* ghost_opponent_death */] = 0;
-    ANIMATION_RUNNING_VALUES[31 /* ghost_opponent_move */] = 0;
-    ANIMATION_RUNNING_VALUES[77 /* camera_left_to_right */] = 0;
-    ANIMATION_RUNNING_VALUES[78 /* camera_right_to_left */] = 0;
-    ANIMATION_RUNNING_VALUES[79 /* character_left_to_right_move */] = 0;
-    ANIMATION_RUNNING_VALUES[81 /* hero_transformation_pre_run */] = 0;
-    ANIMATION_RUNNING_VALUES[82 /* hero_transformation_run */] = 0;
-    ANIMATION_RUNNING_VALUES[83 /* hero_transformation_hurt */] = 0;
-    ANIMATION_RUNNING_VALUES[85 /* boss_idle */] = 0;
-    ANIMATION_RUNNING_VALUES[86 /* boss_attack */] = 0;
+    ANIMATION_RUNNING_VALUES[3 /* hero_run */] = 0;
+    ANIMATION_RUNNING_VALUES[9 /* hero_death */] = 0;
+    ANIMATION_RUNNING_VALUES[8 /* hero_hurt */] = 0;
+    ANIMATION_RUNNING_VALUES[10 /* hero_idle */] = 0;
+    ANIMATION_RUNNING_VALUES[30 /* ghost_opponent_run */] = 0;
+    ANIMATION_RUNNING_VALUES[32 /* ghost_opponent_death */] = 0;
+    ANIMATION_RUNNING_VALUES[33 /* ghost_opponent_move */] = 0;
+    ANIMATION_RUNNING_VALUES[79 /* camera_left_to_right */] = 0;
+    ANIMATION_RUNNING_VALUES[80 /* camera_right_to_left */] = 0;
+    ANIMATION_RUNNING_VALUES[81 /* character_left_to_right_move */] = 0;
+    ANIMATION_RUNNING_VALUES[83 /* hero_transformation_pre_run */] = 0;
+    ANIMATION_RUNNING_VALUES[84 /* hero_transformation_run */] = 0;
+    ANIMATION_RUNNING_VALUES[85 /* hero_transformation_hurt */] = 0;
+    ANIMATION_RUNNING_VALUES[87 /* boss_idle */] = 0;
+    ANIMATION_RUNNING_VALUES[88 /* boss_attack */] = 0;
   };
   var turnHeroTransformationOff = () => {
     transformed = false;
@@ -4545,6 +4550,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }, 4e3);
     launchHeroRunAnimation();
   };
+  var updateAttackIndex = () => {
+    attackIndex++;
+    if (attackIndex > 2) {
+      attackIndex = 0;
+    }
+  };
   var launchAttack = (special = false) => {
     if (invisible || !heroIsAlive || runStopped) {
       return;
@@ -4561,13 +4572,14 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (!special) {
       if (transformed) {
-        launchAnimation(heroCharacter, 3 /* transformed_attack */, false);
+        launchAnimation(heroCharacter, 5 /* transformed_attack */, false);
       } else {
         launchSwordSlash();
-        launchAnimation(heroCharacter, 0 /* attack */, false);
+        launchAnimation(heroCharacter, attackIndex === 0 ? 0 /* attack */ : attackIndex === 1 ? 1 /* attack_2 */ : 2 /* attack_3 */, false);
+        updateAttackIndex();
       }
     } else {
-      launchAnimation(heroCharacter, 1 /* specialAttack */, false);
+      launchAnimation(heroCharacter, 3 /* specialAttack */, false);
       specialMoveIndicator.style.display = "none";
       lightningImg.style.opacity = "0.6";
       setTimeout(
@@ -4621,7 +4633,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var enemyOnScreenAttackIndex = 0;
   var mountainGodApparitionAnimationIndex = 0;
   var getMountainGodApparitionAnimation = (character) => {
-    const mountainGodApparitions = [() => launchAnimation(character, 22 /* taunt */, false), () => launchAnimation(character, 15 /* idle */), () => launchAnimation(character, 22 /* taunt */, false), () => launchAnimation(character, 15 /* idle */), () => launchAnimation(character, 22 /* taunt */)];
+    const mountainGodApparitions = [() => launchAnimation(character, 24 /* taunt */, false), () => launchAnimation(character, 17 /* idle */), () => launchAnimation(character, 24 /* taunt */, false), () => launchAnimation(character, 17 /* idle */), () => launchAnimation(character, 24 /* taunt */)];
     const mountainGodApparitionAnimation = mountainGodApparitions[mountainGodApparitionAnimationIndex];
     mountainGodApparitionAnimationIndex++;
     if (mountainGodApparitionAnimationIndex > mountainGodApparitions.length - 1) {
@@ -4632,12 +4644,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var mountainGodAttackIndexesIndex = 0;
   var getMountainGodAttackIndex = () => {
     const mountainGodAttackIndexes = [0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1];
-    const attackIndex = mountainGodAttackIndexes[mountainGodAttackIndexesIndex];
+    const attackIndex2 = mountainGodAttackIndexes[mountainGodAttackIndexesIndex];
     mountainGodAttackIndexesIndex++;
     if (mountainGodAttackIndexesIndex > mountainGodAttackIndexes.length - 1) {
       mountainGodAttackIndexesIndex = 0;
     }
-    return attackIndex;
+    return attackIndex2;
   };
   var launchOpponent = (enemy) => {
     APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
@@ -4648,16 +4660,16 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       } else {
         enemy.character.element.parentElement.classList.add("enemy_container_normal");
       }
-      launchAnimation(enemy.character, 21 /* teleportation */, false);
+      launchAnimation(enemy.character, 23 /* teleportation */, false);
       setTimeout(
         () => {
           if (enemyOnScreenAttackIndex < 2) {
             const animation = getMountainGodApparitionAnimation(enemy.character);
             animation();
-            ANIMATION_RUNNING_VALUES[39 /* hammer_opponent_move */]++;
+            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
             moveEnemy(enemy, 0, Date.now());
           } else {
-            launchAnimation(enemy.character, 2 /* specialAttack2 */, false);
+            launchAnimation(enemy.character, 4 /* specialAttack2 */, false);
             setTimeout(
               () => {
                 handleHeroAndEnemyContact(enemy);
@@ -4666,7 +4678,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             );
             setTimeout(
               () => {
-                ANIMATION_RUNNING_VALUES[39 /* hammer_opponent_move */]++;
+                ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
                 moveEnemy(enemy, 0, Date.now());
               },
               600
@@ -4679,11 +4691,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       enemy.character.element.parentElement.classList.add("red_golem_container");
       enemyViewPoint.style.left = "70vw";
       if (!runStopped) {
-        interruptAnimation(46 /* golem_opponent_move */);
-        ANIMATION_RUNNING_VALUES[46 /* golem_opponent_move */]++;
+        interruptAnimation(48 /* golem_opponent_move */);
+        ANIMATION_RUNNING_VALUES[48 /* golem_opponent_move */]++;
         moveEnemy(enemy, 0, Date.now());
       }
-      launchAnimation(enemy.character, 15 /* idle */);
+      launchAnimation(enemy.character, 17 /* idle */);
     }
   };
   var createMountainGod = (cinematic = false) => {
@@ -4704,13 +4716,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const mountainGodCharacter = createMountainGod(true);
     setTimeout(
       () => {
-        launchAnimation(mountainGodCharacter, 21 /* teleportation */, false);
+        launchAnimation(mountainGodCharacter, 23 /* teleportation */, false);
         setTimeout(
           () => {
-            launchAnimation(mountainGodCharacter, 2 /* specialAttack2 */, false);
+            launchAnimation(mountainGodCharacter, 4 /* specialAttack2 */, false);
             setTimeout(
               () => {
-                launchAnimation(mountainGodCharacter, 15 /* idle */);
+                launchAnimation(mountainGodCharacter, 17 /* idle */);
               },
               1600
             );
@@ -4722,7 +4734,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
                     god.play();
                     setTimeout(
                       () => {
-                        launchAnimation(mountainGodCharacter, 21 /* teleportation */, false);
+                        launchAnimation(mountainGodCharacter, 23 /* teleportation */, false);
                         setTimeout(
                           () => {
                             document.getElementById("obelisk").style.left = `${document.getElementById("obelisk").getBoundingClientRect().left + window.innerWidth * 0.02}px`;
@@ -4760,7 +4772,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (!enemyOnScreen) {
       return;
     }
-    const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, 17 /* movement */);
+    const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
     if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
       return;
     }
@@ -4912,24 +4924,24 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       bombAudio.currentTime = 0;
       if (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */) {
         if (!fromSpecialAttack) {
-          interruptAnimation(19 /* mountain_god_run */);
-          interruptAnimation(15 /* mountain_god_attack */);
-          interruptAnimation(32 /* hammer_opponent_idle */);
+          interruptAnimation(21 /* mountain_god_run */);
+          interruptAnimation(17 /* mountain_god_attack */);
+          interruptAnimation(34 /* hammer_opponent_idle */);
           enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/death/teleport/1.png";
           setTimeout(
             () => {
-              launchAnimation(enemy.character, 21 /* teleportation */, false);
+              launchAnimation(enemy.character, 23 /* teleportation */, false);
             },
             200
           );
         } else {
           enemy.character.element.style.opacity = "0";
-          interruptAnimation(34 /* hammer_opponent_attack */);
-          interruptAnimation(32 /* hammer_opponent_idle */);
-          interruptAnimation(40 /* hammer_opponent_taunt */);
+          interruptAnimation(36 /* hammer_opponent_attack */);
+          interruptAnimation(34 /* hammer_opponent_idle */);
+          interruptAnimation(42 /* hammer_opponent_taunt */);
           setTimeout(
             () => {
-              launchAnimation(enemy.character, 21 /* teleportation */, false);
+              launchAnimation(enemy.character, 23 /* teleportation */, false);
               enemy.character.element.style.opacity = "1";
             },
             500
@@ -4944,7 +4956,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             12,
             1,
             false,
-            45 /* golem_opponent_death_from_special_attack */
+            47 /* golem_opponent_death_from_special_attack */
           );
         }
         mountainGodHurt = true;
@@ -4960,10 +4972,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           12,
           1,
           false,
-          45 /* golem_opponent_death_from_special_attack */
+          47 /* golem_opponent_death_from_special_attack */
         );
       } else {
-        launchAnimation(enemy.character, 13 /* death */, false);
+        launchAnimation(enemy.character, 15 /* death */, false);
       }
     };
     launchExplosion();
@@ -4978,8 +4990,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return enemyContainer.getBoundingClientRect().left * 1.3;
   };
   var clearEnemy = (enemy) => {
-    interruptAnimation(28 /* ghost_opponent_run */);
-    interruptAnimation(29 /* ghost_opponent_attack */);
+    interruptAnimation(30 /* ghost_opponent_run */);
+    interruptAnimation(31 /* ghost_opponent_attack */);
     destroyEnemy(enemy, false);
   };
   var destroyEnemy = (enemy, delay = true) => {
@@ -5075,7 +5087,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         enemyLaunchedAttack = true;
         if (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */) {
           if (enemyOnScreenAttackIndex < 2) {
-            launchAnimation(enemyOnScreen2.character, enemyOnScreenAttackIndex === 0 ? 0 /* attack */ : 1 /* specialAttack */);
+            launchAnimation(enemyOnScreen2.character, enemyOnScreenAttackIndex === 0 ? 0 /* attack */ : 3 /* specialAttack */);
           }
         } else {
           launchAnimation(enemyOnScreen2.character, 0 /* attack */, false);
@@ -5084,17 +5096,17 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               if (enemyOnScreen2.hurt) {
                 return;
               }
-              launchAnimation(enemyOnScreen2.character, 15 /* idle */);
+              launchAnimation(enemyOnScreen2.character, 17 /* idle */);
             },
             1920
           );
         }
       }
-      if (enemyCurrentlyOnScreen !== 0 /* MOUNTAIN_GOD */ && !heroInTheRedZone && enemyViewPoint.getBoundingClientRect().left + enemyViewPoint.getBoundingClientRect().width < getHeroLeft()) {
+      if (enemyCurrentlyOnScreen !== 0 /* MOUNTAIN_GOD */ && !heroInTheRedZone) {
         heroInTheRedZone = true;
         updateEnemyViewPointDisplay();
         runningPointReached = true;
-        launchAnimation(enemyOnScreen2.character, 6 /* run */);
+        launchAnimation(enemyOnScreen2.character, 8 /* run */);
       }
       if (getHeroLeft() > enemyLeft + enemyContainer.getBoundingClientRect().width * (enemyCurrentlyOnScreen === 1 /* RED_GOLEM */ ? 0.3 : 0) && enemyOnScreen2.collideable && enemyOnScreenAttackIndex < 2) {
         handleHeroAndEnemyContact(enemyOnScreen2);
@@ -5115,7 +5127,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           if (firstMapDomElement.getBoundingClientRect().left > 0 && firstMapDomElement.getBoundingClientRect().left <= window.innerWidth * 0.05) {
             if (index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked) {
               if (startIndex === 0) {
-                interruptAnimation(5 /* hero_walk_left */);
+                interruptAnimation(7 /* hero_walk_left */);
                 stopCameraMovingToLeft();
                 return;
               }
@@ -5156,7 +5168,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           const elements = store.getState().persistedMap.elements;
           if (index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked && lastMapDomElement && lastMapDomElement.getBoundingClientRect().left <= 0) {
             if (endIndex >= elements.length - 1) {
-              interruptAnimation(4 /* hero_walk_right */);
+              interruptAnimation(6 /* hero_walk_right */);
               stopCameraMovingToRight();
               return;
             }
@@ -5164,7 +5176,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           if (lastMapDomElement && lastMapDomElement.getBoundingClientRect().left + lastMapDomElement.getBoundingClientRect().width <= window.innerWidth) {
             if (index === lastMapSetIndex && !store.getState().persistedMap.elementsCreationBlocked) {
               if (endIndex >= elements.length - 1) {
-                interruptAnimation(4 /* hero_walk_right */);
+                interruptAnimation(6 /* hero_walk_right */);
                 stopCameraMovingToRight();
                 return;
               }
@@ -5237,40 +5249,42 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       return;
     }
     runAudio.volume = 0.7;
-    launchAnimation(heroCharacter, direction === 5 /* hero_walk_left */ ? 11 /* walk_left */ : 7 /* run_right */);
+    launchAnimation(heroCharacter, direction === 7 /* hero_walk_left */ ? 13 /* walk_left */ : 9 /* run_right */);
   };
   var launchHeroRunAnimation = (direction = 0 /* LEFT_TO_RIGHT */) => {
     if (!heroIsAlive) {
       return;
     }
     runAudio.volume = 0.7;
-    launchAnimation(heroCharacter, direction === 0 /* LEFT_TO_RIGHT */ ? transformed ? 5 /* transformed_run */ : 6 /* run */ : 11 /* walk_left */);
+    launchAnimation(heroCharacter, direction === 0 /* LEFT_TO_RIGHT */ ? transformed ? 7 /* transformed_run */ : 8 /* run */ : 13 /* walk_left */);
   };
   var AnimationType = /* @__PURE__ */ ((AnimationType2) => {
     AnimationType2[AnimationType2["attack"] = 0] = "attack";
-    AnimationType2[AnimationType2["specialAttack"] = 1] = "specialAttack";
-    AnimationType2[AnimationType2["specialAttack2"] = 2] = "specialAttack2";
-    AnimationType2[AnimationType2["transformed_attack"] = 3] = "transformed_attack";
-    AnimationType2[AnimationType2["transformed_hurt"] = 4] = "transformed_hurt";
-    AnimationType2[AnimationType2["transformed_run"] = 5] = "transformed_run";
-    AnimationType2[AnimationType2["run"] = 6] = "run";
-    AnimationType2[AnimationType2["run_right"] = 7] = "run_right";
-    AnimationType2[AnimationType2["run_left"] = 8] = "run_left";
-    AnimationType2[AnimationType2["walk"] = 9] = "walk";
-    AnimationType2[AnimationType2["walk_right"] = 10] = "walk_right";
-    AnimationType2[AnimationType2["walk_left"] = 11] = "walk_left";
-    AnimationType2[AnimationType2["hurt"] = 12] = "hurt";
-    AnimationType2[AnimationType2["death"] = 13] = "death";
-    AnimationType2[AnimationType2["death_from_special_attack"] = 14] = "death_from_special_attack";
-    AnimationType2[AnimationType2["idle"] = 15] = "idle";
-    AnimationType2[AnimationType2["secondIdle"] = 16] = "secondIdle";
-    AnimationType2[AnimationType2["movement"] = 17] = "movement";
-    AnimationType2[AnimationType2["open_course"] = 18] = "open_course";
-    AnimationType2[AnimationType2["transformation"] = 19] = "transformation";
-    AnimationType2[AnimationType2["transformation2"] = 20] = "transformation2";
-    AnimationType2[AnimationType2["teleportation"] = 21] = "teleportation";
-    AnimationType2[AnimationType2["taunt"] = 22] = "taunt";
-    AnimationType2[AnimationType2["open_gate"] = 23] = "open_gate";
+    AnimationType2[AnimationType2["attack_2"] = 1] = "attack_2";
+    AnimationType2[AnimationType2["attack_3"] = 2] = "attack_3";
+    AnimationType2[AnimationType2["specialAttack"] = 3] = "specialAttack";
+    AnimationType2[AnimationType2["specialAttack2"] = 4] = "specialAttack2";
+    AnimationType2[AnimationType2["transformed_attack"] = 5] = "transformed_attack";
+    AnimationType2[AnimationType2["transformed_hurt"] = 6] = "transformed_hurt";
+    AnimationType2[AnimationType2["transformed_run"] = 7] = "transformed_run";
+    AnimationType2[AnimationType2["run"] = 8] = "run";
+    AnimationType2[AnimationType2["run_right"] = 9] = "run_right";
+    AnimationType2[AnimationType2["run_left"] = 10] = "run_left";
+    AnimationType2[AnimationType2["walk"] = 11] = "walk";
+    AnimationType2[AnimationType2["walk_right"] = 12] = "walk_right";
+    AnimationType2[AnimationType2["walk_left"] = 13] = "walk_left";
+    AnimationType2[AnimationType2["hurt"] = 14] = "hurt";
+    AnimationType2[AnimationType2["death"] = 15] = "death";
+    AnimationType2[AnimationType2["death_from_special_attack"] = 16] = "death_from_special_attack";
+    AnimationType2[AnimationType2["idle"] = 17] = "idle";
+    AnimationType2[AnimationType2["secondIdle"] = 18] = "secondIdle";
+    AnimationType2[AnimationType2["movement"] = 19] = "movement";
+    AnimationType2[AnimationType2["open_course"] = 20] = "open_course";
+    AnimationType2[AnimationType2["transformation"] = 21] = "transformation";
+    AnimationType2[AnimationType2["transformation2"] = 22] = "transformation2";
+    AnimationType2[AnimationType2["teleportation"] = 23] = "teleportation";
+    AnimationType2[AnimationType2["taunt"] = 24] = "taunt";
+    AnimationType2[AnimationType2["open_gate"] = 25] = "open_gate";
     return AnimationType2;
   })(AnimationType || {});
   var DefaultCharacter = class {
@@ -5296,45 +5310,45 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var ALL_DEFAULT_STATES = [0 /* default */];
   var learningGodAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 13 /* learning_god_idle */,
+            id: 15 /* learning_god_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/idle",
-              length: 15
+              length: 1
             }
           }
         }
       ]
     },
     {
-      animationType: 11 /* walk_left */,
+      animationType: 13 /* walk_left */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 12 /* learning_god_walk_left */,
+            id: 14 /* learning_god_walk_left */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/walk",
-              length: 12
+              length: 1
             }
           }
         }
       ]
     },
     {
-      animationType: 18 /* open_course */,
+      animationType: 20 /* open_course */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 14 /* learning_god_open_course */,
+            id: 16 /* learning_god_open_course */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/open_course",
-              length: 17
+              length: 1
             }
           }
         }
@@ -5344,12 +5358,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var runningPointReached = false;
   var mountainPillarAnimations = [
     {
-      animationType: 19 /* transformation */,
+      animationType: 21 /* transformation */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 88 /* mountain_pillar_activated */,
+            id: 90 /* mountain_pillar_activated */,
             sprite: {
               path: ASSETS_PATH_BASE + "/items/god_obelisk",
               length: 14
@@ -5361,12 +5375,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var maleOrcAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 22 /* male_orc_idle */,
+            id: 24 /* male_orc_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/orc/male",
               length: 7
@@ -5378,12 +5392,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var femaleOrcAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 23 /* female_orc_idle */,
+            id: 25 /* female_orc_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/orc/female",
               length: 6
@@ -5395,12 +5409,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var heroAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_TRANSFORMED_HERO_STATES,
           animation: {
-            id: 81 /* hero_transformation_pre_run */,
+            id: 83 /* hero_transformation_pre_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/pre_run",
               length: 8
@@ -5410,7 +5424,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 8 /* hero_idle */,
+            id: 10 /* hero_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/idle",
               length: 7
@@ -5435,12 +5449,42 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 3 /* transformed_attack */,
+      animationType: 1 /* attack_2 */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 84 /* hero_transformation_attack */,
+            id: 0 /* hero_attack */,
+            sprite: {
+              path: ASSETS_PATH_BASE + "/characters/hero/attack_2",
+              length: 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      animationType: 2 /* attack_3 */,
+      animationsStatesBlocks: [
+        {
+          states: ALL_HERO_STATES,
+          animation: {
+            id: 0 /* hero_attack */,
+            sprite: {
+              path: ASSETS_PATH_BASE + "/characters/hero/attack_3",
+              length: 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      animationType: 5 /* transformed_attack */,
+      animationsStatesBlocks: [
+        {
+          states: ALL_HERO_STATES,
+          animation: {
+            id: 86 /* hero_transformation_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/attack",
               length: 6
@@ -5450,12 +5494,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 1 /* specialAttack */,
+      animationType: 3 /* specialAttack */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 10 /* hero_special_attack */,
+            id: 12 /* hero_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/flames",
               length: 14
@@ -5465,12 +5509,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 10 /* walk_right */,
+      animationType: 12 /* walk_right */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 4 /* hero_walk_right */,
+            id: 6 /* hero_walk_right */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/walk",
               length: 6
@@ -5480,12 +5524,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 6 /* run */,
+      animationType: 8 /* run */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 1 /* hero_run */,
+            id: 3 /* hero_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/run",
               length: 8
@@ -5495,7 +5539,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_TRANSFORMED_HERO_STATES,
           animation: {
-            id: 82 /* hero_transformation_run */,
+            id: 84 /* hero_transformation_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
               length: 9
@@ -5505,12 +5549,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 5 /* transformed_run */,
+      animationType: 7 /* transformed_run */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 82 /* hero_transformation_run */,
+            id: 84 /* hero_transformation_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
               length: 9
@@ -5520,12 +5564,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 11 /* walk_left */,
+      animationType: 13 /* walk_left */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 5 /* hero_walk_left */,
+            id: 7 /* hero_walk_left */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/walk_left",
               length: 6
@@ -5535,7 +5579,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_TRANSFORMED_HERO_STATES,
           animation: {
-            id: 82 /* hero_transformation_run */,
+            id: 84 /* hero_transformation_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
               length: 9
@@ -5545,12 +5589,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 8 /* run_left */,
+      animationType: 10 /* run_left */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 3 /* hero_run_left */,
+            id: 5 /* hero_run_left */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/walk_left",
               length: 6
@@ -5560,7 +5604,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_TRANSFORMED_HERO_STATES,
           animation: {
-            id: 82 /* hero_transformation_run */,
+            id: 84 /* hero_transformation_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/transformed_hero/run",
               length: 9
@@ -5570,12 +5614,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 16 /* secondIdle */,
+      animationType: 18 /* secondIdle */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 9 /* hero_second_idle */,
+            id: 11 /* hero_second_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/second_idle",
               length: 6
@@ -5585,12 +5629,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 7 /* hero_death */,
+            id: 9 /* hero_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/back_up",
               length: 4
@@ -5600,12 +5644,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 21 /* teleportation */,
+      animationType: 23 /* teleportation */,
       animationsStatesBlocks: [
         {
           states: ALL_HERO_STATES,
           animation: {
-            id: 11 /* hero_teleportation */,
+            id: 13 /* hero_teleportation */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/hero/teleportation",
               length: 12
@@ -5617,12 +5661,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var pnj1Animations = [
     {
-      animationType: 19 /* transformation */,
+      animationType: 21 /* transformation */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 49 /* pnj1_transformation */,
+            id: 51 /* pnj1_transformation */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/golem2/1",
               length: 14
@@ -5632,12 +5676,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 20 /* transformation2 */,
+      animationType: 22 /* transformation2 */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 50 /* pnj1_transformation2 */,
+            id: 52 /* pnj1_transformation2 */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/golem2/2",
               length: 12
@@ -5649,12 +5693,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var pnj2Animations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 51 /* pnj2_idle */,
+            id: 53 /* pnj2_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/guardian",
               length: 16
@@ -5666,12 +5710,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var redHammerAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 32 /* hammer_opponent_idle */,
+            id: 34 /* hammer_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle",
               length: 6
@@ -5686,7 +5730,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 34 /* hammer_opponent_attack */,
+            id: 36 /* hammer_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/attack/1",
               length: 4
@@ -5696,12 +5740,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 1 /* specialAttack */,
+      animationType: 3 /* specialAttack */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 35 /* hammer_opponent_special_attack */,
+            id: 37 /* hammer_opponent_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/attack/2",
               length: 5
@@ -5711,12 +5755,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 2 /* specialAttack2 */,
+      animationType: 4 /* specialAttack2 */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 35 /* hammer_opponent_special_attack */,
+            id: 37 /* hammer_opponent_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/hard/attack/jump/new",
               length: 20
@@ -5726,12 +5770,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 37 /* hammer_opponent_death */,
+            id: 39 /* hammer_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/death",
               length: 4
@@ -5741,12 +5785,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 14 /* death_from_special_attack */,
+      animationType: 16 /* death_from_special_attack */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 38 /* hammer_opponent_death_from_special_attack */,
+            id: 40 /* hammer_opponent_death_from_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/explosion",
               length: 12
@@ -5756,12 +5800,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 22 /* taunt */,
+      animationType: 24 /* taunt */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 40 /* hammer_opponent_taunt */,
+            id: 42 /* hammer_opponent_taunt */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle",
               length: 6
@@ -5771,12 +5815,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 39 /* hammer_opponent_move */,
+            id: 41 /* hammer_opponent_move */,
             sprite: {
               path: "",
               length: 0
@@ -5786,12 +5830,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 6 /* run */,
+      animationType: 8 /* run */,
       animationsStatesBlocks: [
         {
           states: ALL_RED_HAMMER_ENEMY_STATES,
           animation: {
-            id: 33 /* hammer_opponent_run */,
+            id: 35 /* hammer_opponent_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/run",
               length: 10
@@ -5801,12 +5845,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 21 /* teleportation */,
+      animationType: 23 /* teleportation */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 18 /* mountain_god_teleportation */,
+            id: 20 /* mountain_god_teleportation */,
             sprite: {
               path: "assets/challenge/items/teleportation_lightning",
               length: 9
@@ -5818,12 +5862,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var orcAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_ORC_ENEMY_STATES,
           animation: {
-            id: 63 /* orc_opponent_idle */,
+            id: 65 /* orc_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/idle",
               length: 42
@@ -5838,7 +5882,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_ORC_ENEMY_STATES,
           animation: {
-            id: 65 /* orc_opponent_attack */,
+            id: 67 /* orc_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/attack",
               length: 50
@@ -5848,12 +5892,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_ORC_ENEMY_STATES,
           animation: {
-            id: 66 /* orc_opponent_death */,
+            id: 68 /* orc_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/death",
               length: 36
@@ -5863,12 +5907,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_ORC_ENEMY_STATES,
           animation: {
-            id: 67 /* orc_opponent_move */,
+            id: 69 /* orc_opponent_move */,
             sprite: {
               path: "",
               length: 0
@@ -5880,12 +5924,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var dwarfAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_DWARF_ENEMY_STATES,
           animation: {
-            id: 68 /* dwarf_opponent_idle */,
+            id: 70 /* dwarf_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle",
               length: 57
@@ -5900,7 +5944,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_DWARF_ENEMY_STATES,
           animation: {
-            id: 70 /* dwarf_opponent_attack */,
+            id: 72 /* dwarf_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/attack",
               length: 38
@@ -5910,12 +5954,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_DWARF_ENEMY_STATES,
           animation: {
-            id: 71 /* dwarf_opponent_death */,
+            id: 73 /* dwarf_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/dwarf/death",
               length: 38
@@ -5925,12 +5969,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_DWARF_ENEMY_STATES,
           animation: {
-            id: 72 /* dwarf_opponent_move */,
+            id: 74 /* dwarf_opponent_move */,
             sprite: {
               path: "",
               length: 0
@@ -5942,12 +5986,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var witchAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 57 /* witch_opponent_idle */,
+            id: 59 /* witch_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/witch/idle",
               length: 7
@@ -5962,7 +6006,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 59 /* witch_opponent_attack */,
+            id: 61 /* witch_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/witch/attack",
               length: 18
@@ -5972,12 +6016,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 60 /* witch_opponent_death */,
+            id: 62 /* witch_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/witch/death",
               length: 12
@@ -5987,12 +6031,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 14 /* death_from_special_attack */,
+      animationType: 16 /* death_from_special_attack */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 61 /* witch_opponent_death_from_special_attack */,
+            id: 63 /* witch_opponent_death_from_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/explosion",
               length: 12
@@ -6002,12 +6046,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 59 /* witch_opponent_attack */,
+            id: 61 /* witch_opponent_attack */,
             sprite: {
               path: "",
               length: 0
@@ -6019,12 +6063,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var mountainGodAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 20 /* mountain_god_idle */,
+            id: 22 /* mountain_god_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/mountain_god/idle",
               length: 10
@@ -6039,7 +6083,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: [0 /* default */],
           animation: {
-            id: 15 /* mountain_god_attack */,
+            id: 17 /* mountain_god_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/mountain_god/attack",
               length: 7
@@ -6049,12 +6093,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 16 /* mountain_god_hurt */,
+            id: 18 /* mountain_god_hurt */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/mountain_god/hurt",
               length: 5
@@ -6064,12 +6108,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 14 /* death_from_special_attack */,
+      animationType: 16 /* death_from_special_attack */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 17 /* mountain_god_hurt_from_special_attack */,
+            id: 19 /* mountain_god_hurt_from_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/explosion",
               length: 12
@@ -6079,12 +6123,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 21 /* mountain_god_move */,
+            id: 23 /* mountain_god_move */,
             sprite: {
               path: "",
               length: 0
@@ -6094,12 +6138,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 6 /* run */,
+      animationType: 8 /* run */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 19 /* mountain_god_run */,
+            id: 21 /* mountain_god_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/mountain_god/run",
               length: 16
@@ -6109,12 +6153,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 14 /* death_from_special_attack */,
+      animationType: 16 /* death_from_special_attack */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 17 /* mountain_god_hurt_from_special_attack */,
+            id: 19 /* mountain_god_hurt_from_special_attack */,
             sprite: {
               path: "assets/challenge/items/teleportation_lightning",
               length: 12
@@ -6124,12 +6168,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 21 /* teleportation */,
+      animationType: 23 /* teleportation */,
       animationsStatesBlocks: [
         {
           states: [0 /* default */],
           animation: {
-            id: 18 /* mountain_god_teleportation */,
+            id: 20 /* mountain_god_teleportation */,
             sprite: {
               path: "assets/challenge/items/teleportation_lightning",
               length: 9
@@ -6141,12 +6185,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var pikeManAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 47 /* golem_master_transformation */,
+            id: 49 /* golem_master_transformation */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/pike_man/idle",
               length: 9
@@ -6156,12 +6200,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 23 /* open_gate */,
+      animationType: 25 /* open_gate */,
       animationsStatesBlocks: [
         {
           states: ALL_DEFAULT_STATES,
           animation: {
-            id: 74 /* pike_man_open_gate */,
+            id: 76 /* pike_man_open_gate */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/attack",
               length: 5
@@ -6173,12 +6217,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var golemMasterAnimations = [
     {
-      animationType: 19 /* transformation */,
+      animationType: 21 /* transformation */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 47 /* golem_master_transformation */,
+            id: 49 /* golem_master_transformation */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/master/transformation",
               length: 45
@@ -6188,12 +6232,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 41 /* golem_opponent_idle */,
+            id: 43 /* golem_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/neutral/master/idle",
               length: 8
@@ -6205,12 +6249,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var golemAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 41 /* golem_opponent_idle */,
+            id: 43 /* golem_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/idle",
               length: 7
@@ -6225,7 +6269,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 43 /* golem_opponent_attack */,
+            id: 45 /* golem_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/attack",
               length: 5
@@ -6235,12 +6279,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 44 /* golem_opponent_death */,
+            id: 46 /* golem_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/death",
               length: 5
@@ -6250,12 +6294,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 14 /* death_from_special_attack */,
+      animationType: 16 /* death_from_special_attack */,
       animationsStatesBlocks: [
         {
           states: ALL_WITCH_ENEMY_STATES,
           animation: {
-            id: 45 /* golem_opponent_death_from_special_attack */,
+            id: 47 /* golem_opponent_death_from_special_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/explosion",
               length: 12
@@ -6265,12 +6309,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 46 /* golem_opponent_move */,
+            id: 48 /* golem_opponent_move */,
             sprite: {
               path: "",
               length: 0
@@ -6280,12 +6324,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 6 /* run */,
+      animationType: 8 /* run */,
       animationsStatesBlocks: [
         {
           states: ALL_GOLEM_ENEMY_STATES,
           animation: {
-            id: 42 /* golem_opponent_run */,
+            id: 44 /* golem_opponent_run */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/orc/run",
               length: 8
@@ -6297,12 +6341,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   ];
   var kingAnimations = [
     {
-      animationType: 15 /* idle */,
+      animationType: 17 /* idle */,
       animationsStatesBlocks: [
         {
           states: ALL_KING_ENEMY_STATES,
           animation: {
-            id: 52 /* king_opponent_idle */,
+            id: 54 /* king_opponent_idle */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/king/idle",
               length: 18
@@ -6317,7 +6361,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         {
           states: ALL_KING_ENEMY_STATES,
           animation: {
-            id: 54 /* king_opponent_attack */,
+            id: 56 /* king_opponent_attack */,
             sprite: {
               path: ASSETS_PATH_BASE + "/characters/enemies/king/attack",
               length: 58
@@ -6327,12 +6371,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 13 /* death */,
+      animationType: 15 /* death */,
       animationsStatesBlocks: [
         {
           states: ALL_KING_ENEMY_STATES,
           animation: {
-            id: 55 /* king_opponent_death */,
+            id: 57 /* king_opponent_death */,
             sprite: {
               path: ASSETS_PATH_BASE + "/explosion",
               length: 11
@@ -6342,12 +6386,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     },
     {
-      animationType: 17 /* movement */,
+      animationType: 19 /* movement */,
       animationsStatesBlocks: [
         {
           states: ALL_KING_ENEMY_STATES,
           animation: {
-            id: 56 /* king_opponent_move */,
+            id: 58 /* king_opponent_move */,
             sprite: {
               path: "",
               length: 0
@@ -6477,13 +6521,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       const pnjCharacter = new DefaultCharacter(golemImg, 0 /* default */, pnj1Animations);
       setTimeout(
         () => {
-          launchAnimation(pnjCharacter, 19 /* transformation */, false);
+          launchAnimation(pnjCharacter, 21 /* transformation */, false);
         },
         1e4
       );
     } else {
       const pnjCharacter = new DefaultCharacter(golemImg, 0 /* default */, pnj2Animations);
-      launchAnimation(pnjCharacter, 15 /* idle */);
+      launchAnimation(pnjCharacter, 17 /* idle */);
     }
     formBackgroundContainer.append(golemContainer);
     lastGolemVal = lastGolemVal === 0 ? 1 : 0;
@@ -6506,18 +6550,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const masterCharacter = new DefaultCharacter(pikeImage, 0 /* default */, pikeManAnimations);
     document.addEventListener("keyup", (event) => {
       if (event.key === "b") {
-        launchAnimation(masterCharacter, 23 /* open_gate */, false);
+        launchAnimation(masterCharacter, 25 /* open_gate */, false);
         setTimeout(
           () => {
             launchChallenge("677e814577322467895fd17e");
             gateOpened = true;
-            setTimeout(
-              () => {
-              },
-              2e3
-            );
           },
-          5e3
+          1e3
         );
       }
     });
@@ -6525,12 +6564,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var createMasterCharacter = (masterImage) => {
     const masterCharacter = new DefaultCharacter(masterImage, 0 /* idle */, golemMasterAnimations);
     const animateMaster = () => {
-      launchAnimation(masterCharacter, 19 /* transformation */, false);
+      launchAnimation(masterCharacter, 21 /* transformation */, false);
       const transformationAudio = document.getElementById("transformation_audio");
       transformationAudio.play();
       setTimeout(
         () => {
-          launchAnimation(masterCharacter, 15 /* idle */);
+          launchAnimation(masterCharacter, 17 /* idle */);
           const talnurAudio = document.getElementById("talnur_audio");
           talnurAudio.play();
           setTimeout(
@@ -6591,7 +6630,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return masterElement;
   };
   var moveBackground = (direction) => {
-    if (ANIMATION_RUNNING_VALUES[direction === 0 /* LEFT_TO_RIGHT */ ? 77 /* camera_left_to_right */ : 78 /* camera_right_to_left */] === 0) {
+    if (ANIMATION_RUNNING_VALUES[direction === 0 /* LEFT_TO_RIGHT */ ? 79 /* camera_left_to_right */ : 80 /* camera_right_to_left */] === 0) {
       startCamera(direction);
       for (let i = 0; i <= lastMapSetIndex; i++) {
         moveCamera(direction, Date.now(), i);
@@ -6600,7 +6639,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchHeroWalk = (direction = 0 /* LEFT_TO_RIGHT */) => {
     moveBackground(direction);
-    launchHeroWalkAnimation(5 /* hero_walk_left */);
+    launchHeroWalkAnimation(7 /* hero_walk_left */);
     if (gameMode === 0 /* discovery */) {
       stepsInSwow.play();
     }
@@ -6619,17 +6658,17 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var stopHeroMove = (direction = 0 /* LEFT_TO_RIGHT */) => {
     heroMoving = false;
     stepsInSwow.pause();
-    interruptAnimation(1 /* hero_run */);
+    interruptAnimation(3 /* hero_run */);
     if (direction === 0 /* LEFT_TO_RIGHT */) {
-      interruptAnimation(4 /* hero_walk_right */);
+      interruptAnimation(6 /* hero_walk_right */);
       stopCameraMovingToRight();
     } else {
-      interruptAnimation(5 /* hero_walk_left */);
+      interruptAnimation(7 /* hero_walk_left */);
       stopCameraMovingToLeft();
     }
   };
   var moveHero = (type, direction) => {
-    launchAnimation(heroCharacter, 10 /* walk_right */);
+    launchAnimation(heroCharacter, 12 /* walk_right */);
   };
   var executeSuperSpeedToggle = () => {
     superSpeedOn = !superSpeedOn;
@@ -6645,7 +6684,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (event.key === "Shift") {
       heroRunning = false;
       if (heroMoving) {
-        launchAnimation(heroCharacter, currentHeroDirection === 0 /* LEFT_TO_RIGHT */ ? 10 /* walk_right */ : 11 /* walk_left */);
+        launchAnimation(heroCharacter, currentHeroDirection === 0 /* LEFT_TO_RIGHT */ ? 12 /* walk_right */ : 13 /* walk_left */);
       }
     }
     if (event.key === "d" && gameMode === 0 /* discovery */) {
@@ -6703,7 +6742,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (!gameLaunched) {
       launchGame();
-    } else if (ANIMATION_RUNNING_VALUES[1 /* hero_run */] === 0) {
+    } else if (ANIMATION_RUNNING_VALUES[3 /* hero_run */] === 0) {
       resumeRun();
     }
   };
@@ -6715,7 +6754,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (event.key === "Shift") {
       heroRunning = true;
       if (heroMoving) {
-        launchAnimation(heroCharacter, currentHeroDirection === 0 /* LEFT_TO_RIGHT */ ? 10 /* walk_right */ : 11 /* walk_left */);
+        launchAnimation(heroCharacter, currentHeroDirection === 0 /* LEFT_TO_RIGHT */ ? 12 /* walk_right */ : 13 /* walk_left */);
       }
     }
     if (event.key === "b") {
@@ -6747,11 +6786,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       executeSuperSpeedToggle();
     }
     if (event.key === "m") {
+      launchAttack();
+      return;
       if (getHeroMode() === 1 /* special */) {
         launchAttack(true);
         return;
       }
-      launchAttack();
     }
     if (event.key === "y") {
       launchTransformation();
@@ -6787,7 +6827,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       return;
     }
     runStopped = true;
-    launchAnimation(heroCharacter, 15 /* idle */, false);
+    launchAnimation(heroCharacter, 17 /* idle */, false);
     if (!definitiveStop) {
       launchIdleTimeout();
     }
@@ -6800,13 +6840,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     ennemiesOnScreen.forEach(
       (enemy) => {
-        ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, 17 /* movement */).id] = 0;
+        ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */).id] = 0;
       }
     );
-    interruptAnimation(77 /* camera_left_to_right */);
-    interruptAnimation(78 /* camera_right_to_left */);
+    interruptAnimation(79 /* camera_left_to_right */);
+    interruptAnimation(80 /* camera_right_to_left */);
     heroImage.src = ASSETS_PATH_BASE + "/characters/hero/idle/1.png";
-    addAnimationCallbackToQueue(24 /* stop */, launchIdleLoop);
+    addAnimationCallbackToQueue(26 /* stop */, launchIdleLoop);
   };
   var addAnimationCallbackToQueue = (animation, callBack) => {
     const appElementId = getAppIdByAnimationId(animation);
@@ -6835,7 +6875,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     runAudio.play();
     launchHeroRun();
     ennemiesOnScreen.forEach((enemy) => {
-      const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 17 /* movement */);
+      const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
       ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
       moveEnemy(enemy, 0, Date.now());
     });
@@ -6912,7 +6952,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         9,
         1,
         true,
-        82 /* hero_transformation_run */
+        84 /* hero_transformation_run */
       );
       setTimeout(turnHeroTransformationOff, 15e3);
       return;
@@ -6934,7 +6974,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           8,
           1,
           true,
-          81 /* hero_transformation_pre_run */
+          83 /* hero_transformation_pre_run */
         );
         if (enemiesComingTimeout) {
           clearTimeout(enemiesComingTimeout);
@@ -6961,7 +7001,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               9,
               1,
               true,
-              82 /* hero_transformation_run */
+              84 /* hero_transformation_run */
             );
             setTimeout(turnHeroTransformationOff, 15e3);
           }, 5e3)
@@ -6973,7 +7013,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     ennemiesOnScreen.forEach((enemy, index) => {
       enemy.character.element.remove();
       ennemiesOnScreen.splice(index, 1);
-      interruptAnimation(31 /* ghost_opponent_move */);
+      interruptAnimation(33 /* ghost_opponent_move */);
     });
   };
   var lightUpAnswerDataContainer = () => {
@@ -6983,15 +7023,15 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     answerDataValue.style.opacity = "0";
   };
   var launchSwordSlash = () => {
-    ANIMATION_RUNNING_VALUES[80 /* hero_sword_slash */]++;
-    if (ANIMATION_RUNNING_VALUES[80 /* hero_sword_slash */] !== 1 || transformed) {
+    ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */]++;
+    if (ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */] !== 1 || transformed) {
       return;
     }
-    ANIMATION_RUNNING_VALUES[80 /* hero_sword_slash */]++;
+    ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */]++;
     swordSlashImg.style.display = "flex";
     setTimeout(() => {
       swordSlashImg.style.display = "none";
-      ANIMATION_RUNNING_VALUES[80 /* hero_sword_slash */] = 0;
+      ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */] = 0;
     }, 75);
   };
   var updateIdleTimerInterface = () => {
@@ -7023,7 +7063,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchDeathAnimation = () => {
     initHeroAnimations();
-    ANIMATION_RUNNING_VALUES[77 /* camera_left_to_right */] = 0;
+    ANIMATION_RUNNING_VALUES[79 /* camera_left_to_right */] = 0;
     APP_ELEMENTS_ANIMATION_QUEUE.hero.current_animation = null;
     APP_ELEMENTS_ANIMATION_QUEUE.hero.request_queue = [];
     const killHero2 = () => {
@@ -7036,7 +7076,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         6,
         1,
         false,
-        7 /* hero_death */
+        9 /* hero_death */
       );
       clearGameTimeouts();
       if (enemiesComingTimeout) {
@@ -7045,7 +7085,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       }
       ennemiesOnScreen.forEach(
         (enemy) => {
-          ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, 17 /* movement */).id] = 0;
+          ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */).id] = 0;
         }
       );
       setTimeout(
@@ -7059,23 +7099,23 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     setTimeout(killHero2, 1e3);
   };
   var stopCameraMovingToRight = () => {
-    ANIMATION_RUNNING_VALUES[77 /* camera_left_to_right */] = 0;
+    ANIMATION_RUNNING_VALUES[79 /* camera_left_to_right */] = 0;
   };
   var stopCameraMovingToLeft = () => {
-    ANIMATION_RUNNING_VALUES[78 /* camera_right_to_left */] = 0;
+    ANIMATION_RUNNING_VALUES[80 /* camera_right_to_left */] = 0;
   };
   var startCamera = (direction) => {
-    const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 77 /* camera_left_to_right */ : 78 /* camera_right_to_left */;
+    const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 79 /* camera_left_to_right */ : 80 /* camera_right_to_left */;
     if (ANIMATION_RUNNING_VALUES[cameraAnimation] > 0) {
       return;
     }
     ANIMATION_RUNNING_VALUES[cameraAnimation]++;
   };
   var initHeroAnimations = () => {
-    ANIMATION_RUNNING_VALUES[1 /* hero_run */] = 0;
-    ANIMATION_RUNNING_VALUES[81 /* hero_transformation_pre_run */] = 0;
-    ANIMATION_RUNNING_VALUES[82 /* hero_transformation_run */] = 0;
-    ANIMATION_RUNNING_VALUES[6 /* hero_hurt */] = 0;
+    ANIMATION_RUNNING_VALUES[3 /* hero_run */] = 0;
+    ANIMATION_RUNNING_VALUES[83 /* hero_transformation_pre_run */] = 0;
+    ANIMATION_RUNNING_VALUES[84 /* hero_transformation_run */] = 0;
+    ANIMATION_RUNNING_VALUES[8 /* hero_hurt */] = 0;
   };
   var animateLightning = () => {
     lightningImg.style.display = "block";
@@ -7088,7 +7128,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       17,
       1,
       true,
-      87 /* lightning */,
+      89 /* lightning */,
       () => {
         lightningImg.style.display = "none";
       }
@@ -7096,14 +7136,14 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchIdleLoop = (loopIndex = 0) => {
     const MAX_LOOP = 0;
-    if (ANIMATION_RUNNING_VALUES[1 /* hero_run */] !== 0) {
+    if (ANIMATION_RUNNING_VALUES[3 /* hero_run */] !== 0) {
       return;
     }
     if (loopIndex > MAX_LOOP) {
       loopIndex = 0;
     }
     const loops = [
-      () => launchAnimation(heroCharacter, 15 /* idle */, false)
+      () => launchAnimation(heroCharacter, 17 /* idle */, false)
     ];
     loops[loopIndex]();
     setTimeout(

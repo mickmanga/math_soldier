@@ -23,8 +23,6 @@ enum CINEMATIC_MODES {
   SECOND
 }
 
-
-
 const WORLDS = {
     
   elfesMountain : {
@@ -33,7 +31,7 @@ const WORLDS = {
   },
   forest: {
     name: 'forest',
-    mapLayers : [0.97,1]
+    mapLayers : [1,1.2]
   },
 
    cave: {
@@ -42,7 +40,10 @@ const WORLDS = {
   },
 }
 
-let currentWorld = WORLDS.elfesMountain;
+
+let attackIndex = 0;
+
+let currentWorld = WORLDS.forest;
 
 let lastMapSetIndex = 1;
 
@@ -715,70 +716,69 @@ let statsIntroAnswers: AnswersInterface = {
     { value: "L'étendue de 2, 4, 10 est 8", true: true }
   ]
 };
-
 let arithmeticAnswers = {
   1: [
-    { value: "4 + 4 = 8", true: true },
-    { value: "5 * 4 = 20", true: true },
-    { value: "12 / 2 = 6", true: true },
-    { value: "3 + 7 = 11", true: false },
-    { value: "10 + 10 + 5 = 25", true: true }
+    { value: "8 + 3 = 11", true: true },
+    { value: "6 * 5 = 30", true: true },
+    { value: "18 / 2 = 9", true: true },
+    { value: "4 + 9 = 12", true: false },
+    { value: "15 + 5 + 10 = 30", true: true }
   ],
   2: [
-    { value: "6 * 3 = 18", true: true },
-    { value: "9 + 5 = 14", true: true },
-    { value: "20 / 4 = 5", true: true },
-    { value: "8 * 0 = 8", true: false },
-    { value: "15 * 3 = 45", true: true }
+    { value: "7 * 3 = 21", true: true },
+    { value: "12 + 6 = 18", true: true },
+    { value: "24 / 8 = 3", true: true },
+    { value: "5 * 0 = 5", true: false },
+    { value: "11 * 4 = 44", true: true }
   ],
   3: [
-    { value: "7 + 4 = 11", true: true },
-    { value: "2 * 8 = 16", true: true },
-    { value: "18 / 3 = 6", true: true },
-    { value: "5 * 5 = 30", true: false },
-    { value: "100 / 4 = 25", true: true }
+    { value: "9 + 8 = 17", true: true },
+    { value: "4 * 8 = 32", true: true },
+    { value: "27 / 3 = 9", true: true },
+    { value: "6 * 7 = 40", true: false },
+    { value: "150 / 3 = 50", true: true }
   ],
   4: [
-    { value: "3 + 6 = 9", true: true },
-    { value: "4 * 4 = 16", true: true },
-    { value: "14 / 7 = 2", true: true },
-    { value: "8 + 8 = 15", true: false },
-    { value: "50 * 2 = 100", true: true }
+    { value: "5 + 7 = 12", true: true },
+    { value: "9 * 9 = 81", true: true },
+    { value: "36 / 6 = 6", true: true },
+    { value: "12 + 12 = 25", true: false },
+    { value: "25 * 4 = 100", true: true }
   ],
   5: [
-    { value: "9 * 2 = 18", true: true },
-    { value: "6 + 6 = 12", true: true },
-    { value: "24 / 6 = 4", true: true },
-    { value: "3 * 7 = 20", true: false },
-    { value: "12 + 13 = 25", true: true }
+    { value: "8 * 6 = 48", true: true },
+    { value: "14 + 7 = 21", true: true },
+    { value: "45 / 5 = 9", true: true },
+    { value: "4 * 8 = 30", true: false },
+    { value: "16 + 14 = 30", true: true }
   ],
   6: [
-    { value: "5 * 6 = 30", true: true },
-    { value: "10 + 8 = 18", true: true },
-    { value: "16 / 2 = 8", true: true },
-    { value: "4 * 9 = 35", true: false },
-    { value: "60 / 3 = 20", true: true }
+    { value: "7 * 8 = 56", true: true },
+    { value: "15 + 9 = 24", true: true },
+    { value: "32 / 4 = 8", true: true },
+    { value: "6 * 9 = 52", true: false },
+    { value: "90 / 3 = 30", true: true }
   ],
   7: [
-    { value: "7 * 4 = 28", true: true },
-    { value: "5 + 9 = 14", true: true },
-    { value: "20 / 5 = 4", true: true },
-    { value: "6 * 6 = 32", true: false },
-    { value: "25 + 25 + 25 = 75", true: true }
+    { value: "3 * 12 = 36", true: true },
+    { value: "11 + 19 = 30", true: true },
+    { value: "50 / 10 = 5", true: true },
+    { value: "8 * 8 = 62", true: false },
+    { value: "20 + 30 + 40 = 90", true: true }
   ],
   8: [
-    { value: "8 * 4 = 32", true: true },
-    { value: "7 + 7 = 14", true: true },
-    { value: "30 / 5 = 6", true: true },
-    { value: "9 * 3 = 28", true: false },
-    { value: "14 * 2 = 28", true: true }
+    { value: "5 * 11 = 55", true: true },
+    { value: "13 + 8 = 21", true: true },
+    { value: "42 / 7 = 6", true: true },
+    { value: "7 * 6 = 40", true: false },
+    { value: "15 * 2 = 30", true: true }
   ], 
   9: [
-    { value: "10 + 15 = 25", true: true },
-    { value: "3 * 8 = 24", true: true },
-    { value: "40 / 8 = 5", true: true },
-    { value: "7 * 7 = 48", true: false },
-    { value: "4 * 3 * 2 = 24", true: true }
+    { value: "18 + 12 = 30", true: true },
+    { value: "4 * 15 = 60", true: true },
+    { value: "64 / 8 = 8", true: true },
+    { value: "9 * 5 = 46", true: false },
+    { value: "5 * 4 * 2 = 40", true: true }
   ]
 };
 
@@ -1128,6 +1128,8 @@ const launchEndOfChallenge = () => {
 
 export enum ANIMATION_ID {
   hero_attack,
+  hero_attack_2,
+  hero_attack_3,
   hero_run,
   hero_run_right,
   hero_run_left,
@@ -1220,6 +1222,8 @@ export enum ANIMATION_ID {
 
 export const ANIMATION_RUNNING_VALUES = {
   [ANIMATION_ID.hero_attack]: 0,
+  [ANIMATION_ID.hero_attack_2]: 0,
+  [ANIMATION_ID.hero_attack_3]: 0,
   [ANIMATION_ID.hero_run]: 0,
   [ANIMATION_ID.hero_run_right]: 0,
   [ANIMATION_ID.hero_run_left]: 0,
@@ -2093,7 +2097,7 @@ const launchCharacterAnimation = (
   ) {
     const diff = newExecutionTimeStamp - lastExecutionTimeStamp;
 
-    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 110 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 150 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 40 : animationId === ANIMATION_ID.hero_transformation_attack ? 50 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
+    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 110 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 130 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 40 : animationId === ANIMATION_ID.hero_transformation_attack ? 50 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
 
     if (diff < minimumTimeInMsBetweenFrames) {
 
@@ -2217,6 +2221,14 @@ const turnHeroTransformationOff = () => {
   launchHeroRunAnimation();
 };
 
+const updateAttackIndex = () => {
+  attackIndex++;
+
+  if(attackIndex > 2){
+    attackIndex = 0;
+  }
+}
+
 const launchAttack = (special = false) => {
   if (invisible || !heroIsAlive || runStopped) {
     return;
@@ -2235,12 +2247,12 @@ const launchAttack = (special = false) => {
   if(!special){
     if(transformed){
       launchAnimation(heroCharacter, AnimationType.transformed_attack, false);
-
     } else {
       launchSwordSlash();
-      launchAnimation(heroCharacter, AnimationType.attack, false);
+      launchAnimation(heroCharacter, attackIndex === 0 ? AnimationType.attack : attackIndex === 1 ? AnimationType.attack_2 : AnimationType.attack_3, false);
+      updateAttackIndex();
     }
-  
+
   } else {
      launchAnimation(heroCharacter, AnimationType.specialAttack, false);
      specialMoveIndicator.style.display = "none";
@@ -3148,10 +3160,7 @@ const detectCollision = () => {
    
     if (
       enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.MOUNTAIN_GOD &&
-      !heroInTheRedZone &&
-      enemyViewPoint.getBoundingClientRect().left +
-        enemyViewPoint.getBoundingClientRect().width <
-        getHeroLeft()
+      !heroInTheRedZone 
     ) {
       heroInTheRedZone = true;
       updateEnemyViewPointDisplay();
@@ -3512,6 +3521,8 @@ type AnimationId = number;
 
 export enum AnimationType {
   attack,
+  attack_2,
+  attack_3,
   specialAttack,
   specialAttack2,
   transformed_attack,
@@ -3667,7 +3678,7 @@ export const learningGodAnimations = [
         id: ANIMATION_ID.learning_god_idle,
         sprite:    {
           path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/idle",
-          length: 15
+          length: 1
        }
       }
      },
@@ -3683,7 +3694,7 @@ export const learningGodAnimations = [
               id: ANIMATION_ID.learning_god_walk_left,
               sprite: {
                 path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/walk",
-                length: 12
+                length: 1
                }
             }
          },
@@ -3699,7 +3710,7 @@ export const learningGodAnimations = [
               id: ANIMATION_ID.learning_god_open_course,
               sprite: {
                   path: ASSETS_PATH_BASE + "/characters/neutral/learningGod/open_course",
-                  length: 17
+                  length: 1
                 }
              }
           },
@@ -3814,6 +3825,38 @@ const heroAnimations = [
           id: ANIMATION_ID.hero_attack ,
           sprite:    {
             path: ASSETS_PATH_BASE + "/characters/hero/attack",
+            length: 4
+        }
+        }
+       }
+     ]
+    },
+      {
+    animationType: AnimationType.attack_2,
+    animationsStatesBlocks: [
+      {
+        states: ALL_HERO_STATES,
+        animation: 
+        {
+          id: ANIMATION_ID.hero_attack ,
+          sprite:    {
+            path: ASSETS_PATH_BASE + "/characters/hero/attack_2",
+            length: 4
+        }
+        }
+       }
+     ]
+    },
+      {
+    animationType: AnimationType.attack_3,
+    animationsStatesBlocks: [
+      {
+        states: ALL_HERO_STATES,
+        animation: 
+        {
+          id: ANIMATION_ID.hero_attack ,
+          sprite:    {
+            path: ASSETS_PATH_BASE + "/characters/hero/attack_3",
             length: 4
         }
         }
@@ -5081,18 +5124,10 @@ const createPikeManCharacter = (pikeImage: HTMLImageElement) => {
       launchAnimation(masterCharacter, AnimationType.open_gate, false);
       setTimeout(
         () => {
-          //launchChallenge("677e814577322467895fd17e");
           launchChallenge("677e814577322467895fd17e");
 
           gateOpened = true;
-          setTimeout(
-            () => {
-              //gateOpened = true;
-              //specifyAndLaunchCinematic(CINEMATIC_MODES.FIRST);
-              //repositionMapBlocks();
-            }, 2000
-          )
-        }, 5000
+        }, 1000
       )
     }
   });
@@ -5444,11 +5479,12 @@ document.addEventListener("keydown", (event) => {
   */
 
   if (event.key === "m") {
+        launchAttack();
+        return;
     if(getHeroMode() === HERO_MODES.special){
       launchAttack(true);
       return;
     }
-    launchAttack();
   }
 
   if (event.key === "y") {

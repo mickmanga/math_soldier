@@ -228,7 +228,7 @@ const moveLearningGod = (initialTS?: number) => {
         initialTimeStamp = initialTS;
     }
 
-    if(learningGodLeft <= (window.innerWidth* 0.7)){
+    if(learningGodLeft <= (window.innerWidth* 0.55)){
         launchAnimation(learningGodCharacter, AnimationType.idle);
         const godStepsFast = document.getElementById("god_steps_fast")! as HTMLAudioElement;
         godStepsFast.pause();
