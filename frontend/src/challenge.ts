@@ -43,7 +43,7 @@ const WORLDS = {
 
 let attackIndex = 0;
 
-let currentWorld = WORLDS.forest;
+let currentWorld = WORLDS.forest
 
 let lastMapSetIndex = 1;
 
@@ -716,6 +716,7 @@ let statsIntroAnswers: AnswersInterface = {
     { value: "L'étendue de 2, 4, 10 est 8", true: true }
   ]
 };
+/*
 let arithmeticAnswers = {
   1: [
     { value: "8 + 3 = 11", true: true },
@@ -782,7 +783,8 @@ let arithmeticAnswers = {
   ]
 };
 
-let oldArithmeticAnswers = {
+*/
+let arithmeticAnswers = {
   1: [
     { value: "Naturels (ℕ) = Nombres positifs et zéro", true: true },
     { value: "Naturels (ℕ) = Nombres positifs et négatifs", true: false },
@@ -2248,7 +2250,6 @@ const launchAttack = (special = false) => {
     if(transformed){
       launchAnimation(heroCharacter, AnimationType.transformed_attack, false);
     } else {
-      launchSwordSlash();
       launchAnimation(heroCharacter, attackIndex === 0 ? AnimationType.attack : attackIndex === 1 ? AnimationType.attack_2 : AnimationType.attack_3, false);
       updateAttackIndex();
     }
@@ -5479,12 +5480,13 @@ document.addEventListener("keydown", (event) => {
   */
 
   if (event.key === "m") {
-        launchAttack();
-        return;
+    
     if(getHeroMode() === HERO_MODES.special){
       launchAttack(true);
       return;
     }
+        launchAttack();
+    
   }
 
   if (event.key === "y") {

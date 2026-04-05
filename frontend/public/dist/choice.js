@@ -2366,51 +2366,18 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var initialState2 = {
     elements: [
       { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
+      { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
@@ -3570,67 +3537,72 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   window.closeForm = closeForm;
   var arithmeticAnswers = {
     1: [
-      { value: "8 + 3 = 11", true: true },
-      { value: "6 * 5 = 30", true: true },
-      { value: "18 / 2 = 9", true: true },
-      { value: "4 + 9 = 12", true: false },
-      { value: "15 + 5 + 10 = 30", true: true }
+      { value: "Naturels (\u2115) = Nombres positifs et z\xE9ro", true: true },
+      { value: "Naturels (\u2115) = Nombres positifs et n\xE9gatifs", true: false }
     ],
     2: [
-      { value: "7 * 3 = 21", true: true },
-      { value: "12 + 6 = 18", true: true },
-      { value: "24 / 8 = 3", true: true },
-      { value: "5 * 0 = 5", true: false },
-      { value: "11 * 4 = 44", true: true }
+      { value: "\u2115 contient 3, 4, 5", true: true },
+      { value: "\u2115 contient des fractions", true: false },
+      { value: "\u2115 contient le nombre 0", true: true },
+      { value: "\u2115 commence toujours \xE0 1", true: false },
+      { value: "\u2115 est utilis\xE9 pour compter et num\xE9roter", true: true },
+      { value: "\u20131 \u2208 \u2115", true: false },
+      { value: "\u2115 est un ensemble infini", true: true },
+      { value: "\u2115 contient 0.5", true: false }
     ],
     3: [
-      { value: "9 + 8 = 17", true: true },
-      { value: "4 * 8 = 32", true: true },
-      { value: "27 / 3 = 9", true: true },
-      { value: "6 * 7 = 40", true: false },
-      { value: "150 / 3 = 50", true: true }
+      { value: "Entiers (\u2124) = positifs, n\xE9gatifs et z\xE9ro", true: true }
     ],
     4: [
-      { value: "5 + 7 = 12", true: true },
-      { value: "9 * 9 = 81", true: true },
-      { value: "36 / 6 = 6", true: true },
-      { value: "12 + 12 = 25", true: false },
-      { value: "25 * 4 = 100", true: true }
+      { value: "\u2124 contient tous les nombres naturels", true: true },
+      { value: "\u2124 contient des nombres d\xE9cimaux", true: false },
+      { value: "\u2124 contient \u20133, 0 et 2", true: true },
+      { value: "\u2124 est utilis\xE9 pour repr\xE9senter des dettes", true: true },
+      { value: "\u2124 contient les nombres complexes", true: false },
+      { value: "\u2124 exclut le 0", true: false },
+      { value: "\u2124 contient 2.5", true: false },
+      { value: "\u2124 est utilis\xE9 pour exprimer des temp\xE9ratures n\xE9gatives", true: true },
+      { value: "\u2124 = \u2115", true: false }
     ],
     5: [
-      { value: "8 * 6 = 48", true: true },
-      { value: "14 + 7 = 21", true: true },
-      { value: "45 / 5 = 9", true: true },
-      { value: "4 * 8 = 30", true: false },
-      { value: "16 + 14 = 30", true: true }
+      { value: "Rationnels (\u211A) = fractions de deux entiers", true: true },
+      { value: "\u211A contient tous les entiers", true: true },
+      { value: "\u211A contient \u20133/4 et 1/2", true: true },
+      { value: "\u211A contient 0.25", true: true },
+      { value: "\u211A contient 0.333... (p\xE9riodique)", true: true },
+      { value: "\u211A contient des irrationnels", true: false },
+      { value: "\u211A est utilis\xE9 pour mesurer pr\xE9cis\xE9ment (ex: 0,75 litre)", true: true },
+      { value: "3 = 3/1 \u2208 \u211A", true: true },
+      { value: "L\u2019\xE9criture d\xE9cimale d\u2019un rationnel est finie ou p\xE9riodique", true: true },
+      { value: "\u221A2 \u2208 \u211A", true: false }
     ],
     6: [
-      { value: "7 * 8 = 56", true: true },
-      { value: "15 + 9 = 24", true: true },
-      { value: "32 / 4 = 8", true: true },
-      { value: "6 * 9 = 52", true: false },
-      { value: "90 / 3 = 30", true: true }
+      { value: "R\xE9els (\u211D) = rationnels et irrationnels", true: true }
     ],
     7: [
-      { value: "3 * 12 = 36", true: true },
-      { value: "11 + 19 = 30", true: true },
-      { value: "50 / 10 = 5", true: true },
-      { value: "8 * 8 = 62", true: false },
-      { value: "20 + 30 + 40 = 90", true: true }
+      { value: "\u211D contient \u03C0, \u221A2, \u20132", true: true },
+      { value: "\u211D contient tous les rationnels", true: true },
+      { value: "\u211D contient des nombres imaginaires", true: false },
+      { value: "Les irrationnels ne peuvent pas s\u2019\xE9crire en fractions", true: true },
+      { value: "\u211D peut repr\xE9senter une longueur exacte", true: true },
+      { value: "\u211D = \u211A", true: false },
+      { value: "\u211D contient e et \u221A2", true: true },
+      { value: "\u211D contient tous les nombres qu\u2019on peut placer sur une droite", true: true },
+      { value: "\u211D contient uniquement des d\xE9cimaux finis", true: false }
     ],
     8: [
-      { value: "5 * 11 = 55", true: true },
-      { value: "13 + 8 = 21", true: true },
-      { value: "42 / 7 = 6", true: true },
-      { value: "7 * 6 = 40", true: false },
-      { value: "15 * 2 = 30", true: true }
+      { value: "Complexes (\u2102) = a + bi, avec a et b r\xE9els", true: true }
     ],
     9: [
-      { value: "18 + 12 = 30", true: true },
-      { value: "4 * 15 = 60", true: true },
-      { value: "64 / 8 = 8", true: true },
-      { value: "9 * 5 = 46", true: false },
-      { value: "5 * 4 * 2 = 40", true: true }
+      { value: "i\xB2 = \u20131", true: true },
+      { value: "2 + 0i \u2208 \u211D", true: true },
+      { value: "\u211D \u2282 \u2102", true: true },
+      { value: "\u2102 contient tous les r\xE9els", true: true },
+      { value: "\u2102 ne contient pas les r\xE9els", true: false },
+      { value: "Les complexes permettent de r\xE9soudre x\xB2 + 1 = 0", true: true },
+      { value: "4 = 4 + 0i \u2208 \u2102", true: true },
+      { value: "Les complexes sont utilis\xE9s en physique", true: true },
+      { value: "Tous les complexes ont une partie imaginaire non nulle", true: false }
     ]
   };
   var findNextAnswer = () => {
@@ -4480,7 +4452,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       if (transformed) {
         launchAnimation(heroCharacter, 5 /* transformed_attack */, false);
       } else {
-        launchSwordSlash();
         launchAnimation(heroCharacter, attackIndex === 0 ? 0 /* attack */ : attackIndex === 1 ? 1 /* attack_2 */ : 2 /* attack_3 */, false);
         updateAttackIndex();
       }
@@ -6658,12 +6629,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       executeSuperSpeedToggle();
     }
     if (event.key === "m") {
-      launchAttack();
-      return;
       if (getHeroMode() === 1 /* special */) {
         launchAttack(true);
         return;
       }
+      launchAttack();
     }
     if (event.key === "y") {
       launchTransformation();
@@ -6893,18 +6863,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var clearAndHideAnswerDataContainer = () => {
     answerDataValue.style.opacity = "0";
-  };
-  var launchSwordSlash = () => {
-    ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */]++;
-    if (ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */] !== 1 || transformed) {
-      return;
-    }
-    ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */]++;
-    swordSlashImg.style.display = "flex";
-    setTimeout(() => {
-      swordSlashImg.style.display = "none";
-      ANIMATION_RUNNING_VALUES[82 /* hero_sword_slash */] = 0;
-    }, 75);
   };
   var updateIdleTimerInterface = () => {
     idleTimeoutContainer.innerHTML = idleTimerValue.toString();
