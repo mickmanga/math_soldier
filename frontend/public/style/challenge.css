@@ -97,7 +97,7 @@ audio {
   bottom: 15.5vh;
   width: 31%;
   */
-  bottom: 17.5vh;
+  bottom: 26vh;
   width: 27.5%;
   left: 20vw;
   height: auto;
@@ -155,7 +155,7 @@ cinematic 2
 
 .hard_enemy_container {
   position: absolute;
-  bottom: 16vh;
+  bottom: 26vh;
   z-index: 2000;
   display: flex;
   justify-content: flex-start;
@@ -204,7 +204,7 @@ cinematic 2
 
 .pike_man_container {
   position: absolute;
-  bottom: 2vh;
+  bottom: 10vh;
   right: 0vw;
   height: 50vh;
   width: 35vw;
@@ -615,7 +615,7 @@ cinematic 2
   background: #8080806b;
   position: absolute;
   left: 15vw;
-  top: 86vh;
+  top: 80vh;
   z-index: 1020;
   display: flex;
   justify-content: space-between;

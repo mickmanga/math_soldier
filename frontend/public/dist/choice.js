@@ -2365,7 +2365,64 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
-      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
@@ -3300,19 +3357,19 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var WORLDS = {
     elfesMountain: {
       name: "elfes_mountain",
-      mapLayers: [0, 0.2, 0.7]
+      mapLayers: [0, 0.6, 1.3]
     },
     forest: {
       name: "forest",
-      mapLayers: [1, 1.2]
+      mapLayers: [3, 3.3]
     },
     cave: {
       name: "cave",
-      mapLayers: [0.97, 1]
+      mapLayers: [1.75, 2]
     }
   };
   var attackIndex = 0;
-  var currentWorld = WORLDS.forest;
+  var currentWorld = WORLDS.cave;
   var lastMapSetIndex = 1;
   var currentCinematicMode = 0 /* NONE */;
   var currentFormIndex = 0;
@@ -3342,7 +3399,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var specialMoveTimer = document.getElementById("special_move_timer");
   var extendedFormContainer = document.getElementById("extended_form_container");
   var lightningImg = document.getElementById("lightning_img");
-  var ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 80;
+  var ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 60;
   var ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS = 66;
   var CAMERA_SUPER_SPEED_MULTIPLICATOR = 4;
   var heroContactPointContainerRatio = 0.3;
@@ -3366,9 +3423,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     triggerOpponentsApparition();
   };
   var ASSETS_PATH_BASE = "assets/challenge";
-  var getHeroMode = () => {
-    return store.getState().persistedMap.heroMode;
-  };
   var getUrlParameter = (name) => {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(name);
@@ -3537,72 +3591,67 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   window.closeForm = closeForm;
   var arithmeticAnswers = {
     1: [
-      { value: "Naturels (\u2115) = Nombres positifs et z\xE9ro", true: true },
-      { value: "Naturels (\u2115) = Nombres positifs et n\xE9gatifs", true: false }
+      { value: "Moyenne : somme divis\xE9e par le nombre total.", true: true },
+      { value: "M\xE9diane : valeur centrale des donn\xE9es ordonn\xE9es.", true: true },
+      { value: "Pourcentage : proportion sur 10.", true: false },
+      { value: "Mode : valeur la plus fr\xE9quente.", true: true },
+      { value: "\xC9tendue : plus grande valeur moins la plus petite.", true: true }
     ],
     2: [
-      { value: "\u2115 contient 3, 4, 5", true: true },
-      { value: "\u2115 contient des fractions", true: false },
-      { value: "\u2115 contient le nombre 0", true: true },
-      { value: "\u2115 commence toujours \xE0 1", true: false },
-      { value: "\u2115 est utilis\xE9 pour compter et num\xE9roter", true: true },
-      { value: "\u20131 \u2208 \u2115", true: false },
-      { value: "\u2115 est un ensemble infini", true: true },
-      { value: "\u2115 contient 0.5", true: false }
+      { value: "M\xE9diane (nombre impair) : valeur du milieu.", true: true },
+      { value: "M\xE9diane (nombre pair) : moyenne des valeurs centrales.", true: true },
+      { value: "Moyenne : diff\xE9rence entre la plus grande et petite valeur.", true: false },
+      { value: "Pourcentage : proportion sur 100.", true: true },
+      { value: "\xC9tendue : donne une id\xE9e de la dispersion.", true: true }
     ],
     3: [
-      { value: "Entiers (\u2124) = positifs, n\xE9gatifs et z\xE9ro", true: true }
+      { value: "Pourcentages : comparent des fractions de quantit\xE9.", true: true },
+      { value: "Pourcentage : se calcule en multipliant par 100.", true: true },
+      { value: "Mode : se calcule en divisant la somme totale.", true: false },
+      { value: "Moyenne arithm\xE9tique : somme de toutes les valeurs divis\xE9e.", true: true },
+      { value: "\xC9tendue : valeur centrale des donn\xE9es.", true: false }
     ],
     4: [
-      { value: "\u2124 contient tous les nombres naturels", true: true },
-      { value: "\u2124 contient des nombres d\xE9cimaux", true: false },
-      { value: "\u2124 contient \u20133, 0 et 2", true: true },
-      { value: "\u2124 est utilis\xE9 pour repr\xE9senter des dettes", true: true },
-      { value: "\u2124 contient les nombres complexes", true: false },
-      { value: "\u2124 exclut le 0", true: false },
-      { value: "\u2124 contient 2.5", true: false },
-      { value: "\u2124 est utilis\xE9 pour exprimer des temp\xE9ratures n\xE9gatives", true: true },
-      { value: "\u2124 = \u2115", true: false }
+      { value: "M\xE9diane : valeur la plus fr\xE9quente.", true: false },
+      { value: "\xC9tendue : somme de toutes les valeurs.", true: false },
+      { value: "Nombre pair : la m\xE9diane moyenne les deux centres.", true: true },
+      { value: "Pourcentage : exprime une proportion sur 100.", true: true },
+      { value: "Mode : valeur du milieu d'un nombre impair.", true: false }
     ],
     5: [
-      { value: "Rationnels (\u211A) = fractions de deux entiers", true: true },
-      { value: "\u211A contient tous les entiers", true: true },
-      { value: "\u211A contient \u20133/4 et 1/2", true: true },
-      { value: "\u211A contient 0.25", true: true },
-      { value: "\u211A contient 0.333... (p\xE9riodique)", true: true },
-      { value: "\u211A contient des irrationnels", true: false },
-      { value: "\u211A est utilis\xE9 pour mesurer pr\xE9cis\xE9ment (ex: 0,75 litre)", true: true },
-      { value: "3 = 3/1 \u2208 \u211A", true: true },
-      { value: "L\u2019\xE9criture d\xE9cimale d\u2019un rationnel est finie ou p\xE9riodique", true: true },
-      { value: "\u221A2 \u2208 \u211A", true: false }
+      { value: "Pourcentage : proportion sur 1000.", true: false },
+      { value: "Nombre impair : la moyenne est au milieu.", true: false },
+      { value: "\xC9tendue : \xE9cart entre la plus grande et la plus petite valeur.", true: true },
+      { value: "Valeur centrale des donn\xE9es ordonn\xE9es : c'est la m\xE9diane.", true: true },
+      { value: "Mode : somme divis\xE9e par le nombre total.", true: false }
     ],
     6: [
-      { value: "R\xE9els (\u211D) = rationnels et irrationnels", true: true }
+      { value: "M\xE9diane : compare des fractions de quantit\xE9.", true: false },
+      { value: "Nombre pair : l'\xE9tendue est la moyenne des centres.", true: false },
+      { value: "La valeur apparaissant le plus est le mode.", true: true },
+      { value: "Proportion sur 100 : c'est un pourcentage.", true: true },
+      { value: "Moyenne : somme totale divis\xE9e par le nombre.", true: true }
     ],
     7: [
-      { value: "\u211D contient \u03C0, \u221A2, \u20132", true: true },
-      { value: "\u211D contient tous les rationnels", true: true },
-      { value: "\u211D contient des nombres imaginaires", true: false },
-      { value: "Les irrationnels ne peuvent pas s\u2019\xE9crire en fractions", true: true },
-      { value: "\u211D peut repr\xE9senter une longueur exacte", true: true },
-      { value: "\u211D = \u211A", true: false },
-      { value: "\u211D contient e et \u221A2", true: true },
-      { value: "\u211D contient tous les nombres qu\u2019on peut placer sur une droite", true: true },
-      { value: "\u211D contient uniquement des d\xE9cimaux finis", true: false }
+      { value: "\xC9tendue : se calcule en multipliant par 100.", true: false },
+      { value: "Dispersion des donn\xE9es : indiqu\xE9e par l'\xE9tendue.", true: true },
+      { value: "Nombre impair : l'\xE9tendue est au milieu.", true: false },
+      { value: "Valeur du milieu (impair) : c'est la m\xE9diane.", true: true },
+      { value: "Mode : exprime une proportion sur 100.", true: false }
     ],
     8: [
-      { value: "Complexes (\u2102) = a + bi, avec a et b r\xE9els", true: true }
+      { value: "Moyenne : indique la dispersion des donn\xE9es.", true: false },
+      { value: "M\xE9diane : n\xE9cessite des donn\xE9es ordonn\xE9es.", true: true },
+      { value: "Mode : diff\xE9rence entre la plus grande et petite valeur.", true: false },
+      { value: "Pourcentage : proportion sur 50.", true: false },
+      { value: "Moyenne arithm\xE9tique : somme divis\xE9e par le nombre d'\xE9l\xE9ments.", true: true }
     ],
     9: [
-      { value: "i\xB2 = \u20131", true: true },
-      { value: "2 + 0i \u2208 \u211D", true: true },
-      { value: "\u211D \u2282 \u2102", true: true },
-      { value: "\u2102 contient tous les r\xE9els", true: true },
-      { value: "\u2102 ne contient pas les r\xE9els", true: false },
-      { value: "Les complexes permettent de r\xE9soudre x\xB2 + 1 = 0", true: true },
-      { value: "4 = 4 + 0i \u2208 \u2102", true: true },
-      { value: "Les complexes sont utilis\xE9s en physique", true: true },
-      { value: "Tous les complexes ont une partie imaginaire non nulle", true: false }
+      { value: "Nombre pair : le mode est la moyenne des centres.", true: false },
+      { value: "Comparer des fractions : utilit\xE9 des pourcentages.", true: true },
+      { value: "\xC9tendue : valeur la plus fr\xE9quente.", true: false },
+      { value: "M\xE9diane : calculable sans ordonner les donn\xE9es.", true: false },
+      { value: "Fraction multipli\xE9e par 100 : donne souvent un pourcentage.", true: true }
     ]
   };
   var findNextAnswer = () => {
@@ -4070,7 +4119,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const pikeImg = document.createElement("img");
     pikeImg.style.height = "200px";
     pikeImg.style.width = "200px";
-    pikeImg.src = ASSETS_PATH_BASE + "/characters/enemies/orc/idle/1.png";
+    pikeImg.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png";
     pikeContainer.append(pikeImg);
     createPikeManCharacter(pikeImg);
     return pikeContainer;
@@ -6391,18 +6440,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var createPikeManCharacter = (pikeImage) => {
     enemyCurrentlyOnScreen = 1 /* RED_GOLEM */;
     const masterCharacter = new DefaultCharacter(pikeImage, 0 /* default */, pikeManAnimations);
-    document.addEventListener("keyup", (event) => {
-      if (event.key === "b") {
-        launchAnimation(masterCharacter, 25 /* open_gate */, false);
-        setTimeout(
-          () => {
-            launchChallenge("677e814577322467895fd17e");
-            gateOpened = true;
-          },
-          1e3
-        );
-      }
-    });
+    launchAnimation(masterCharacter, 25 /* open_gate */, false);
+    launchChallenge("677e814577322467895fd17e");
+    gateOpened = true;
   };
   var createMasterCharacter = (masterImage) => {
     const masterCharacter = new DefaultCharacter(masterImage, 0 /* idle */, golemMasterAnimations);
@@ -6628,11 +6668,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (event.key === " ") {
       executeSuperSpeedToggle();
     }
+    if (event.key === "p") {
+      window.location.reload();
+    }
     if (event.key === "m") {
-      if (getHeroMode() === 1 /* special */) {
-        launchAttack(true);
-        return;
-      }
       launchAttack();
     }
     if (event.key === "y") {

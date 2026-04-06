@@ -27,23 +27,23 @@ const WORLDS = {
     
   elfesMountain : {
      name:'elfes_mountain',
-     mapLayers : [0,0.2,0.7]
+     mapLayers : [0,0.6,1.3]
   },
   forest: {
     name: 'forest',
-    mapLayers : [1,1.2]
+    mapLayers : [3,3.3]
   },
 
    cave: {
     name: 'cave',
-    mapLayers : [0.97,1]
+    mapLayers : [1.75,2]
   },
 }
 
 
 let attackIndex = 0;
 
-let currentWorld = WORLDS.forest
+let currentWorld = WORLDS.cave;
 
 let lastMapSetIndex = 1;
 
@@ -90,7 +90,7 @@ const extendedFormContainer = document.getElementById("extended_form_container")
 
 const lightningImg = document.getElementById('lightning_img') as HTMLImageElement;
 
-const ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 80;
+const ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 60;
 const ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS = 66;
 const CAMERA_SUPER_SPEED_MULTIPLICATOR = 4;
 
@@ -716,74 +716,77 @@ let statsIntroAnswers: AnswersInterface = {
     { value: "L'étendue de 2, 4, 10 est 8", true: true }
   ]
 };
+
 /*
 let arithmeticAnswers = {
   1: [
-    { value: "8 + 3 = 11", true: true },
-    { value: "6 * 5 = 30", true: true },
-    { value: "18 / 2 = 9", true: true },
-    { value: "4 + 9 = 12", true: false },
-    { value: "15 + 5 + 10 = 30", true: true }
+    { value: "15 + 14 = 29", true: true },
+    { value: "6 x 8 = 48", true: true },
+    { value: "24 / 4 = 6", true: true },
+    { value: "19 - 7 = 11", true: false },
+    { value: "5 x 5 = 25", true: true }
   ],
   2: [
-    { value: "7 * 3 = 21", true: true },
-    { value: "12 + 6 = 18", true: true },
-    { value: "24 / 8 = 3", true: true },
-    { value: "5 * 0 = 5", true: false },
-    { value: "11 * 4 = 44", true: true }
+    { value: "9 x 6 = 54", true: true },
+    { value: "32 + 18 = 50", true: true },
+    { value: "40 / 5 = 8", true: true },
+    { value: "13 x 2 = 28", true: false },
+    { value: "45 - 20 = 25", true: true }
   ],
   3: [
-    { value: "9 + 8 = 17", true: true },
-    { value: "4 * 8 = 32", true: true },
-    { value: "27 / 3 = 9", true: true },
-    { value: "6 * 7 = 40", true: false },
-    { value: "150 / 3 = 50", true: true }
+    { value: "21 + 19 = 40", true: true },
+    { value: "7 x 6 = 42", true: true },
+    { value: "60 / 10 = 6", true: true },
+    { value: "8 x 4 = 36", true: false },
+    { value: "50 - 15 = 35", true: true }
   ],
   4: [
-    { value: "5 + 7 = 12", true: true },
-    { value: "9 * 9 = 81", true: true },
-    { value: "36 / 6 = 6", true: true },
-    { value: "12 + 12 = 25", true: false },
-    { value: "25 * 4 = 100", true: true }
+    { value: "8 x 9 = 72", true: true },
+    { value: "35 / 5 = 7", true: true },
+    { value: "26 + 14 = 40", true: true },
+    { value: "12 x 3 = 30", true: false },
+    { value: "60 - 25 = 35", true: true }
   ],
   5: [
-    { value: "8 * 6 = 48", true: true },
-    { value: "14 + 7 = 21", true: true },
-    { value: "45 / 5 = 9", true: true },
-    { value: "4 * 8 = 30", true: false },
-    { value: "16 + 14 = 30", true: true }
+    { value: "4 x 7 = 28", true: true },
+    { value: "81 / 9 = 9", true: true },
+    { value: "17 + 13 = 30", true: true },
+    { value: "9 x 5 = 40", true: false },
+    { value: "100 / 4 = 25", true: true }
   ],
   6: [
-    { value: "7 * 8 = 56", true: true },
-    { value: "15 + 9 = 24", true: true },
-    { value: "32 / 4 = 8", true: true },
-    { value: "6 * 9 = 52", true: false },
-    { value: "90 / 3 = 30", true: true }
+    { value: "11 x 5 = 55", true: true },
+    { value: "44 + 22 = 66", true: true },
+    { value: "18 / 6 = 3", true: true },
+    { value: "6 x 9 = 52", true: false },
+    { value: "75 - 25 = 50", true: true }
   ],
   7: [
-    { value: "3 * 12 = 36", true: true },
-    { value: "11 + 19 = 30", true: true },
-    { value: "50 / 10 = 5", true: true },
-    { value: "8 * 8 = 62", true: false },
-    { value: "20 + 30 + 40 = 90", true: true }
+    { value: "3 x 12 = 36", true: true },
+    { value: "48 / 6 = 8", true: true },
+    { value: "25 + 25 = 50", true: true },
+    { value: "14 x 2 = 26", true: false },
+    { value: "90 / 10 = 9", true: true }
   ],
   8: [
-    { value: "5 * 11 = 55", true: true },
-    { value: "13 + 8 = 21", true: true },
-    { value: "42 / 7 = 6", true: true },
-    { value: "7 * 6 = 40", true: false },
-    { value: "15 * 2 = 30", true: true }
-  ], 
+    { value: "5 x 12 = 60", true: true },
+    { value: "100 / 5 = 20", true: true },
+    { value: "38 - 18 = 20", true: true },
+    { value: "7 x 8 = 54", true: false },
+    { value: "15 x 2 = 30", true: true }
+  ],
   9: [
-    { value: "18 + 12 = 30", true: true },
-    { value: "4 * 15 = 60", true: true },
-    { value: "64 / 8 = 8", true: true },
-    { value: "9 * 5 = 46", true: false },
-    { value: "5 * 4 * 2 = 40", true: true }
+    { value: "4 x 15 = 60", true: true },
+    { value: "36 / 6 = 6", true: true },
+    { value: "28 + 22 = 50", true: true },
+    { value: "16 / 4 = 5", true: false },
+    { value: "10 x 10 = 100", true: true }
   ]
 };
 
 */
+
+/*
 let arithmeticAnswers = {
   1: [
     { value: "Naturels (ℕ) = Nombres positifs et zéro", true: true },
@@ -867,7 +870,142 @@ let arithmeticAnswers = {
   ]
 };
 
+*/
 
+/*
+let arithmeticAnswers = {
+  1: [
+    { value: "Moyenne : somme divisée par le nombre total.", true: true },
+    { value: "Médiane : valeur centrale d'une série ordonnée.", true: true },
+    { value: "Pourcentage : proportion sur 10.", true: false },
+    { value: "Mode : valeur la plus fréquente.", true: true },
+    { value: "Étendue : différence entre valeur max et min.", true: true }
+  ],
+  2: [
+    { value: "Médiane impair : valeur du milieu.", true: true },
+    { value: "Médiane pair : moyenne des deux valeurs centrales.", true: true },
+    { value: "Moyenne : différence entre max et min.", true: false },
+    { value: "Pourcentages : proportion sur 100.", true: true },
+    { value: "Mode : valeur la plus fréquente.", true: true }
+  ],
+  3: [
+    { value: "L’étendue est la différence entre max et min.", true: true },
+    { value: "La moyenne est la somme divisée par le nombre total.", true: true },
+    { value: "Médiane : valeur la plus fréquente.", true: false },
+    { value: "Pourcentage : calculé à partir d’une fraction x 100.", true: true },
+    { value: "Médiane : valeur centrale d'une série ordonnée.", true: true }
+  ],
+  4: [
+    { value: "Si le nombre est impair, la médiane est au milieu.", true: true },
+    { value: "Le mode est la valeur la plus fréquente.", true: true },
+    { value: "L'étendue est la somme de toutes les valeurs.", true: false },
+    { value: "Pourcentage : proportion sur 100.", true: true },
+    { value: "Moyenne : somme divisée par le nombre total.", true: true }
+  ],
+  5: [
+    { value: "Médiane pair : moyenne des deux valeurs centrales.", true: true },
+    { value: "Pourcentages : permettent de comparer des fractions.", true: true },
+    { value: "Moyenne : valeur la plus fréquente.", true: false },
+    { value: "Étendue : différence entre valeur max et min.", true: true },
+    { value: "La médiane exige une série ordonnée.", true: true }
+  ],
+  6: [
+    { value: "Le mode est la valeur la plus fréquente.", true: true },
+    { value: "Moyenne : somme divisée par le nombre total.", true: true },
+    { value: "Médiane : différence entre max et min.", true: false },
+    { value: "Pourcentage : proportion sur 100.", true: true },
+    { value: "Médiane impair : valeur du milieu.", true: true }
+  ],
+  7: [
+    { value: "Étendue : différence entre valeur max et min.", true: true },
+    { value: "Médiane : valeur centrale d'une série ordonnée.", true: true },
+    { value: "Mode : somme divisée par le nombre total.", true: false },
+    { value: "Pourcentages : proportion sur 100.", true: true },
+    { value: "Médiane pair : moyenne des deux valeurs centrales.", true: true }
+  ],
+  8: [
+    { value: "Moyenne : somme divisée par le nombre total.", true: true },
+    { value: "Médiane : valeur centrale d’une série ordonnée.", true: true },
+    { value: "Pourcentage : proportion sur 1000.", true: false },
+    { value: "Mode : valeur la plus fréquente.", true: true },
+    { value: "L'étendue utilise le max et le min.", true: true }
+  ],
+  9: [
+    { value: "Si le nombre est impair, la médiane est au milieu.", true: true },
+    { value: "Pourcentage : calculé à partir d’une fraction x 100.", true: true },
+    { value: "Moyenne : valeur centrale de la série.", true: false },
+    { value: "Étendue : différence entre valeur max et min.", true: true },
+    { value: "Le mode est la valeur la plus fréquente.", true: true }
+  ]
+};
+
+*/
+
+let arithmeticAnswers = {
+  1: [
+    { value: "Moyenne : somme divisée par le nombre total.", true: true },
+    { value: "Médiane : valeur centrale des données ordonnées.", true: true },
+    { value: "Pourcentage : proportion sur 10.", true: false },
+    { value: "Mode : valeur la plus fréquente.", true: true },
+    { value: "Étendue : plus grande valeur moins la plus petite.", true: true }
+  ],
+  2: [
+    { value: "Médiane (nombre impair) : valeur du milieu.", true: true },
+    { value: "Médiane (nombre pair) : moyenne des valeurs centrales.", true: true },
+    { value: "Moyenne : différence entre la plus grande et petite valeur.", true: false },
+    { value: "Pourcentage : proportion sur 100.", true: true },
+    { value: "Étendue : donne une idée de la dispersion.", true: true }
+  ],
+  3: [
+    { value: "Pourcentages : comparent des fractions de quantité.", true: true },
+    { value: "Pourcentage : se calcule en multipliant par 100.", true: true },
+    { value: "Mode : se calcule en divisant la somme totale.", true: false },
+    { value: "Moyenne arithmétique : somme de toutes les valeurs divisée.", true: true },
+    { value: "Étendue : valeur centrale des données.", true: false }
+  ],
+  4: [
+    { value: "Médiane : valeur la plus fréquente.", true: false },
+    { value: "Étendue : somme de toutes les valeurs.", true: false },
+    { value: "Nombre pair : la médiane moyenne les deux centres.", true: true },
+    { value: "Pourcentage : exprime une proportion sur 100.", true: true },
+    { value: "Mode : valeur du milieu d'un nombre impair.", true: false }
+  ],
+  5: [
+    { value: "Pourcentage : proportion sur 1000.", true: false },
+    { value: "Nombre impair : la moyenne est au milieu.", true: false },
+    { value: "Étendue : écart entre la plus grande et la plus petite valeur.", true: true },
+    { value: "Valeur centrale des données ordonnées : c'est la médiane.", true: true },
+    { value: "Mode : somme divisée par le nombre total.", true: false }
+  ],
+  6: [
+    { value: "Médiane : compare des fractions de quantité.", true: false },
+    { value: "Nombre pair : l'étendue est la moyenne des centres.", true: false },
+    { value: "La valeur apparaissant le plus est le mode.", true: true },
+    { value: "Proportion sur 100 : c'est un pourcentage.", true: true },
+    { value: "Moyenne : somme totale divisée par le nombre.", true: true }
+  ],
+  7: [
+    { value: "Étendue : se calcule en multipliant par 100.", true: false },
+    { value: "Dispersion des données : indiquée par l'étendue.", true: true },
+    { value: "Nombre impair : l'étendue est au milieu.", true: false },
+    { value: "Valeur du milieu (impair) : c'est la médiane.", true: true },
+    { value: "Mode : exprime une proportion sur 100.", true: false }
+  ],
+  8: [
+    { value: "Moyenne : indique la dispersion des données.", true: false },
+    { value: "Médiane : nécessite des données ordonnées.", true: true },
+    { value: "Mode : différence entre la plus grande et petite valeur.", true: false },
+    { value: "Pourcentage : proportion sur 50.", true: false },
+    { value: "Moyenne arithmétique : somme divisée par le nombre d'éléments.", true: true }
+  ],
+  9: [
+    { value: "Nombre pair : le mode est la moyenne des centres.", true: false },
+    { value: "Comparer des fractions : utilité des pourcentages.", true: true },
+    { value: "Étendue : valeur la plus fréquente.", true: false },
+    { value: "Médiane : calculable sans ordonner les données.", true: false },
+    { value: "Fraction multipliée par 100 : donne souvent un pourcentage.", true: true }
+  ]
+};
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
 
   /*
@@ -1648,7 +1786,7 @@ const createPikeCharacterAndPrepareAnimations = () => {
   pikeImg.style.height = "200px";
   pikeImg.style.width = "200px";
 
-  pikeImg.src= ASSETS_PATH_BASE + "/characters/enemies/orc/idle/1.png"; 
+  pikeImg.src= ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png"; 
 
   pikeContainer.append(pikeImg);
 
@@ -5120,18 +5258,15 @@ const createPikeManCharacter = (pikeImage: HTMLImageElement) => {
   const masterCharacter = new DefaultCharacter(pikeImage, CharacterDefaultStates.default, pikeManAnimations);
   //launchAnimation(masterCharacter, AnimationType.idle);
 
-  document.addEventListener("keyup", (event) => {
-    if(event.key === "b"){
       launchAnimation(masterCharacter, AnimationType.open_gate, false);
-      setTimeout(
-        () => {
+
           launchChallenge("677e814577322467895fd17e");
 
           gateOpened = true;
-        }, 1000
-      )
-    }
-  });
+        
+
+    
+
 
 }
 
@@ -5479,12 +5614,19 @@ document.addEventListener("keydown", (event) => {
   }
   */
 
+  if(event.key === "p"){
+    window.location.reload();
+  }
+
   if (event.key === "m") {
     
+    /*
     if(getHeroMode() === HERO_MODES.special){
       launchAttack(true);
-      return;
+    
     }
+    */
+    
         launchAttack();
     
   }
