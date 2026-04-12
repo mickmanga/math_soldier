@@ -31,12 +31,12 @@ const WORLDS = {
   },
   forest: {
     name: 'forest',
-    mapLayers : [3,3.3]
+    mapLayers : [1.2,1.6,1.8]
   },
 
    cave: {
     name: 'cave',
-    mapLayers : [1.75,2]
+    mapLayers : [0.75,1]
   },
 }
 
