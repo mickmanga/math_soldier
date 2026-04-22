@@ -168,7 +168,7 @@ cinematic 2
   left: -15vw !important;
 }
 .enemy_container_normal {
-  left: 70vw;
+  left: 90vw;
 }
 .red_golem_container {
   left: 90vw;
@@ -1123,10 +1123,6 @@ cinematic 2
   left: 30vw;
 }
 
-.mountain_god_container img, .mountain_god_container_fight img {
-  height: 100%;
-  width: auto;
-}
 
 #location_description {
   display: flex;

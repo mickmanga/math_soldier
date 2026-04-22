@@ -5032,11 +5032,11 @@ const createAndInjectRedDwarfImgInDomAndGetCharacter = (): DefaultCharacter => {
 
     //init view point
 
- return getRedHammerCharacter(newEnnemyImg);
+ return getRedDwarfCharacter(newEnnemyImg);
 
 }
 
-const getRedHammerCharacter = (img: HTMLImageElement) => {
+const getRedDwarfCharacter = (img: HTMLImageElement) => {
 
   return new DefaultCharacter(img, RedHammerEnemyCharacterStates.idle, redDwarfAnimations);
 }
@@ -6356,7 +6356,7 @@ const defineSwordReach = () => {
  swordReach = window.innerWidth * 0.6;
 };
 
-const getRedHammerCharacterRealRight = (redHammerContainer: HTMLElement) => {
+const getRedDwarfCharacterRealRight = (redHammerContainer: HTMLElement) => {
   return
 }
 

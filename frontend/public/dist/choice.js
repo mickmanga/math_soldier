@@ -6313,9 +6313,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     newEnnemyImg.src = ASSETS_PATH_BASE + "/items/teleportation_lightning/8.png";
     newOpponentContainer.append(newEnnemyImg);
     document.getElementsByTagName("body")[0].append(newOpponentContainer);
-    return getRedHammerCharacter(newEnnemyImg);
+    return getRedDwarfCharacter(newEnnemyImg);
   };
-  var getRedHammerCharacter = (img) => {
+  var getRedDwarfCharacter = (img) => {
     return new DefaultCharacter(img, 0 /* idle */, redDwarfAnimations);
   };
   var createChallengPilar = (element) => {
