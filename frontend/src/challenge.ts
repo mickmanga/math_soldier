@@ -36,7 +36,7 @@ const WORLDS = {
 
    cave: {
     name: 'cave',
-    mapLayers : [0.75,1]
+    mapLayers : [2,2.3]
   },
 }
 
@@ -5618,7 +5618,7 @@ document.addEventListener("keydown", (event) => {
 
   if(event.key === " "){
     executeSuperSpeedToggle();
-    remainingTimeBeforeNextOpponentApparitionInMs -= 500;
+    remainingTimeBeforeNextOpponentApparitionInMs -= 1000;
   }
 
   /*

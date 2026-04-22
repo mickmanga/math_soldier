@@ -3365,7 +3365,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     },
     cave: {
       name: "cave",
-      mapLayers: [0.75, 1]
+      mapLayers: [2, 2.3]
     }
   };
   var attackIndex = 0;
@@ -6796,7 +6796,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (event.key === " ") {
       executeSuperSpeedToggle();
-      remainingTimeBeforeNextOpponentApparitionInMs -= 500;
+      remainingTimeBeforeNextOpponentApparitionInMs -= 1e3;
     }
     if (event.key === "p") {
       window.location.reload();

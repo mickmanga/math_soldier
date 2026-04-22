@@ -173,9 +173,7 @@ cinematic 2
 .red_dwarf_container_before_apparition {
    opacity: 0;
 }
-.red_dwarf_container_after_apparition {
-   opacity: 1;
-}
+
 
 .green_orc_container {
   left: 120vw;
