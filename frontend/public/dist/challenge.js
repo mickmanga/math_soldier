@@ -4686,13 +4686,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           if (enemyOnScreenAttackIndex < 2) {
             const animation = getMountainGodApparitionAnimation(enemy.character);
             animation();
-            setTimeout(
-              () => {
-                ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-                moveEnemy(enemy, 0, Date.now());
-              },
-              5e3
-            );
+            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
+            moveEnemy(enemy, 0, Date.now());
           } else {
             launchAnimation(enemy.character, 4 /* specialAttack2 */, false);
             setTimeout(
@@ -4701,13 +4696,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               },
               330
             );
-            setTimeout(
-              () => {
-                ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-                moveEnemy(enemy, 0, Date.now());
-              },
-              5e3
-            );
+            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
+            moveEnemy(enemy, 0, Date.now());
           }
         },
         360
@@ -4718,12 +4708,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       if (!runStopped) {
         interruptAnimation(48 /* golem_opponent_move */);
         ANIMATION_RUNNING_VALUES[48 /* golem_opponent_move */]++;
-        setTimeout(
-          () => {
-            moveEnemy(enemy, 0, Date.now());
-          },
-          5e3
-        );
+        moveEnemy(enemy, 0, Date.now());
       }
       launchAnimation(enemy.character, 17 /* idle */);
     }

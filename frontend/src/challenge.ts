@@ -2539,12 +2539,9 @@ const launchOpponent = (enemy: EnemyInterface) => {
 
          const animation = getMountainGodApparitionAnimation(enemy.character);
          animation();
-          setTimeout(
-              () => {
-                ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
-                moveEnemy(enemy, 0, Date.now());
-              }, 5000
-            )
+   
+           ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
+           moveEnemy(enemy, 0, Date.now());
 
           } else {
             
@@ -2554,12 +2551,10 @@ const launchOpponent = (enemy: EnemyInterface) => {
                 handleHeroAndEnemyContact(enemy)
               }, 330
             )
-            setTimeout(
-              () => {
+
                 ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
                 moveEnemy(enemy, 0, Date.now());
-              }, 5000
-            )
+           
           }
         }, 360
       )
@@ -2570,11 +2565,9 @@ const launchOpponent = (enemy: EnemyInterface) => {
     if(!runStopped){
       interruptAnimation(ANIMATION_ID.golem_opponent_move);
       ANIMATION_RUNNING_VALUES[ANIMATION_ID.golem_opponent_move]++;
-      setTimeout(
-        () => {
-           moveEnemy(enemy, 0, Date.now());
-        }, 5000
-      )
+
+       moveEnemy(enemy, 0, Date.now());
+    
     }
     launchAnimation(enemy.character, AnimationType.idle);
   }
