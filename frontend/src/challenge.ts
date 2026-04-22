@@ -47,6 +47,7 @@ let currentWorld = WORLDS.cave;
 
 let lastMapSetIndex = 1;
 
+let remainingTimeBeforeNextOpponentApparitionInMs = 5000;
 
 let currentCinematicMode: CINEMATIC_MODES = CINEMATIC_MODES.NONE;
 let currentFormIndex = 0;
@@ -1162,7 +1163,27 @@ const buildAndLaunchEnemy = (answer: ChallengeAnswerData) => {
   answerDataValue.innerHTML = enemy.answer.value;
 
   enemyOnScreen = true;
-  launchOpponent(enemy);
+
+  const initRemaingTimeBeforeNextOpponentApparition = () => {
+      remainingTimeBeforeNextOpponentApparitionInMs = 5000;
+  }
+
+  const launchOpponentApparitionTimeout = () => {
+
+    const TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS = 100;
+
+    remainingTimeBeforeNextOpponentApparitionInMs -= TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS;
+
+    if(remainingTimeBeforeNextOpponentApparitionInMs <= 0){
+        launchOpponent(enemy);
+    } else {
+      setTimeout(launchOpponentApparitionTimeout, TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS);
+    }
+  }
+
+    initRemaingTimeBeforeNextOpponentApparition();
+    launchOpponentApparitionTimeout();
+
 };
 
 const triggerOpponentsApparition = () => {
@@ -2525,11 +2546,7 @@ const launchOpponent = (enemy: EnemyInterface) => {
 
   if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF){
 
-    if(enemyOnScreenAttackIndex === 2){
-      enemy.character.element.parentElement!.classList.add("enmy_container_jump_attack");
-    } else {
-      enemy.character.element.parentElement!.classList.add("enemy_container_normal");
-    }
+   enemy.character.element.parentElement!.classList.remove("red_dwarf_container_before_apparition");
 
     launchAnimation(enemy.character, AnimationType.teleportation,false);
 
@@ -2560,7 +2577,6 @@ const launchOpponent = (enemy: EnemyInterface) => {
       )
 
   } else {
-    enemy.character.element.parentElement!.classList.add("red_golem_container");
     enemyViewPoint.style.left = "70vw";
     if(!runStopped){
       interruptAnimation(ANIMATION_ID.golem_opponent_move);
@@ -5017,9 +5033,15 @@ const createAndInjectRedDwarfImgInDomAndGetCharacter = (): DefaultCharacter => {
 
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
+    newOpponentContainer.classList.add("red_dwarf_container");
+    newOpponentContainer.classList.add("red_dwarf_container_before_apparition");
+
+
     const newEnnemyImg = document.createElement("img") as HTMLImageElement;
     newEnnemyImg.src = ASSETS_PATH_BASE + "/items/teleportation_lightning/8.png";  
+
     newOpponentContainer.append(newEnnemyImg);
+
 
     document.getElementsByTagName("body")[0].append(newOpponentContainer);
 
@@ -5225,6 +5247,8 @@ const createGreenOrcCharacter = (): DefaultCharacter => {
 
   const newOpponentContainer = document.createElement("div");
   newOpponentContainer.classList.add("hard_enemy_container");
+  newOpponentContainer.classList.add("green_orc_container");
+
   const newEnnemyImg = document.createElement("img") as HTMLImageElement;
   newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new/1.png";  
   newOpponentContainer.append(newEnnemyImg);
@@ -5594,6 +5618,7 @@ document.addEventListener("keydown", (event) => {
 
   if(event.key === " "){
     executeSuperSpeedToggle();
+    remainingTimeBeforeNextOpponentApparitionInMs -= 500;
   }
 
   /*

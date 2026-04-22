@@ -167,11 +167,18 @@ cinematic 2
 .enemy_container_jump_attack {
   left: -15vw !important;
 }
-.enemy_container_normal {
+.red_dwarf_container {
   left: 90vw;
 }
-.red_golem_container {
-  left: 90vw;
+.red_dwarf_container_before_apparition {
+   opacity: 0;
+}
+.red_dwarf_container_after_apparition {
+   opacity: 1;
+}
+
+.green_orc_container {
+  left: 120vw;
 }
 
 #explosion_img_small {

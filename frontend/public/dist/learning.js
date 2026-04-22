@@ -3371,6 +3371,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var attackIndex = 0;
   var currentWorld = WORLDS.cave;
   var lastMapSetIndex = 1;
+  var remainingTimeBeforeNextOpponentApparitionInMs = 5e3;
   var currentCinematicMode = 0 /* NONE */;
   var currentFormIndex = 0;
   var gateOpened = false;
@@ -3715,7 +3716,20 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     lightUpAnswerDataContainer();
     answerDataValue.innerHTML = enemy.answer.value;
     enemyOnScreen = true;
-    launchOpponent(enemy);
+    const initRemaingTimeBeforeNextOpponentApparition = () => {
+      remainingTimeBeforeNextOpponentApparitionInMs = 5e3;
+    };
+    const launchOpponentApparitionTimeout = () => {
+      const TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS = 100;
+      remainingTimeBeforeNextOpponentApparitionInMs -= TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS;
+      if (remainingTimeBeforeNextOpponentApparitionInMs <= 0) {
+        launchOpponent(enemy);
+      } else {
+        setTimeout(launchOpponentApparitionTimeout, TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS);
+      }
+    };
+    initRemaingTimeBeforeNextOpponentApparition();
+    launchOpponentApparitionTimeout();
   };
   var triggerOpponentsApparition = () => {
     const newAnswer = findNextAnswer();
@@ -4581,11 +4595,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
     enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? getMountainGodAttackIndex() : 0;
     if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
-      if (enemyOnScreenAttackIndex === 2) {
-        enemy.character.element.parentElement.classList.add("enmy_container_jump_attack");
-      } else {
-        enemy.character.element.parentElement.classList.add("enemy_container_normal");
-      }
+      enemy.character.element.parentElement.classList.remove("red_dwarf_container_before_apparition");
       launchAnimation(enemy.character, 23 /* teleportation */, false);
       setTimeout(
         () => {
@@ -4609,7 +4619,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         360
       );
     } else {
-      enemy.character.element.parentElement.classList.add("red_golem_container");
       enemyViewPoint.style.left = "70vw";
       if (!runStopped) {
         interruptAnimation(48 /* golem_opponent_move */);
@@ -6294,6 +6303,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
+    newOpponentContainer.classList.add("red_dwarf_container");
+    newOpponentContainer.classList.add("red_dwarf_container_before_apparition");
     const newEnnemyImg = document.createElement("img");
     newEnnemyImg.src = ASSETS_PATH_BASE + "/items/teleportation_lightning/8.png";
     newOpponentContainer.append(newEnnemyImg);
@@ -6418,6 +6429,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyCurrentlyOnScreen = 1 /* GREEN_ORC */;
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
+    newOpponentContainer.classList.add("green_orc_container");
     const newEnnemyImg = document.createElement("img");
     newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new/1.png";
     newOpponentContainer.append(newEnnemyImg);
@@ -6656,6 +6668,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (event.key === " ") {
       executeSuperSpeedToggle();
+      remainingTimeBeforeNextOpponentApparitionInMs -= 500;
     }
     if (event.key === "p") {
       window.location.reload();
