@@ -1104,7 +1104,7 @@ const buildEnemy = (answer: ChallengeAnswerData) => {
  enemyLaunchedAttack = false;
 
  const enemyCreationCallbacks = [
-  createAndInjectRedHammerImgInDomAndGetCharacter,
+  createAndInjectRedDwarfImgInDomAndGetCharacter,
   createGreenOrcCharacter
  ];
 
@@ -2582,20 +2582,13 @@ const launchOpponent = (enemy: EnemyInterface) => {
 
 const createMountainGod = (cinematic = false) => {
 
-  const mountainGodContainer = document.createElement("div")! as HTMLImageElement;
-  mountainGodContainer.classList.add("mountain_god_container");
+  const redDwarfContainer = document.createElement("div")! as HTMLImageElement;
 
-  const mountainGodImg = document.createElement("img");
+  const redDwarfImg = document.createElement("img");
 
-  mountainGodContainer.append(mountainGodImg);
+  redDwarfContainer.append(redDwarfImg);
 
-  if(cinematic){
-    document.body.append(mountainGodContainer);
-  } else {
-    mountainGodContainer.classList.add("mountain_god_container_fight");
-  }
-  
-  return new DefaultCharacter(mountainGodImg, CharacterDefaultStates.default, redHammerAnimations);
+  return new DefaultCharacter(redDwarfImg, CharacterDefaultStates.default, redDwarfAnimations);
 }
 
 const launchMountainGodCinematic = () => {
@@ -2656,7 +2649,7 @@ const launchMountainGodCinematic = () => {
   setTimeout(
     () => { 
 
-      const mountainGodCharacter = new DefaultCharacter(mountainGodImg, CharacterDefaultStates.default, mountainGodAnimations);
+      const mountainGodCharacter = new DefaultCharacter(redDwarfImg, CharacterDefaultStates.default, mountainGodAnimations);
 
 
       setTimeout(
@@ -2670,7 +2663,7 @@ const launchMountainGodCinematic = () => {
           setTimeout(
             () => {
               launchAnimationAndDeclareItLaunched(
-                mountainGodImg,
+                redDwarfImg,
                 0,
                 "png",
                 "assets/challenge/items/teleportation_lightning",
@@ -4260,7 +4253,7 @@ const pnj2Animations = [
 
 let mountainGodInTheContactZone = false;
 
-const redHammerAnimations = [
+const redDwarfAnimations = [
   {
   animationType: AnimationType.idle,
   animationsStatesBlocks: [
@@ -5025,7 +5018,7 @@ const resetViewPoint = () => {
   updateEnemyViewPointDisplay();
 }
 
-const createAndInjectRedHammerImgInDomAndGetCharacter = (): DefaultCharacter => {
+const createAndInjectRedDwarfImgInDomAndGetCharacter = (): DefaultCharacter => {
 
   enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.RED_DWARF;
 
@@ -5045,7 +5038,7 @@ const createAndInjectRedHammerImgInDomAndGetCharacter = (): DefaultCharacter => 
 
 const getRedHammerCharacter = (img: HTMLImageElement) => {
 
-  return new DefaultCharacter(img, RedHammerEnemyCharacterStates.idle, redHammerAnimations);
+  return new DefaultCharacter(img, RedHammerEnemyCharacterStates.idle, redDwarfAnimations);
 }
 
 

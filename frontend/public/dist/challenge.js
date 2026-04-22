@@ -3673,7 +3673,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var buildEnemy = (answer) => {
     enemyLaunchedAttack = false;
     const enemyCreationCallbacks = [
-      createAndInjectRedHammerImgInDomAndGetCharacter,
+      createAndInjectRedDwarfImgInDomAndGetCharacter,
       createGreenOrcCharacter
     ];
     const enemyCharacter = enemyCreationCallbacks[lastEnemyIndex]();
@@ -4729,16 +4729,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
   };
   var createMountainGod = (cinematic = false) => {
-    const mountainGodContainer = document.createElement("div");
-    mountainGodContainer.classList.add("mountain_god_container");
-    const mountainGodImg = document.createElement("img");
-    mountainGodContainer.append(mountainGodImg);
-    if (cinematic) {
-      document.body.append(mountainGodContainer);
-    } else {
-      mountainGodContainer.classList.add("mountain_god_container_fight");
-    }
-    return new DefaultCharacter(mountainGodImg, 0 /* default */, redHammerAnimations);
+    const redDwarfContainer = document.createElement("div");
+    const redDwarfImg = document.createElement("img");
+    redDwarfContainer.append(redDwarfImg);
+    return new DefaultCharacter(redDwarfImg, 0 /* default */, redDwarfAnimations);
   };
   var launchMountainGodCinematic = () => {
     const thunder = document.getElementById("thunder_audio");
@@ -5738,7 +5732,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     }
   ];
-  var redHammerAnimations = [
+  var redDwarfAnimations = [
     {
       animationType: 17 /* idle */,
       animationsStatesBlocks: [
@@ -6439,7 +6433,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyViewPoint.style.display = "flex";
     updateEnemyViewPointDisplay();
   };
-  var createAndInjectRedHammerImgInDomAndGetCharacter = () => {
+  var createAndInjectRedDwarfImgInDomAndGetCharacter = () => {
     enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
@@ -6450,7 +6444,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return getRedHammerCharacter(newEnnemyImg);
   };
   var getRedHammerCharacter = (img) => {
-    return new DefaultCharacter(img, 0 /* idle */, redHammerAnimations);
+    return new DefaultCharacter(img, 0 /* idle */, redDwarfAnimations);
   };
   var createChallengPilar = (element) => {
     const pilarBackgroundContainer = document.createElement("div");

@@ -1118,25 +1118,6 @@ cinematic 2
   width: auto;
 }
 
-.mountain_god_container {
-  right: 35vw;
-  top: 26vh;
-  height: 72.5vh;
-  width: 19vw;
-  position: absolute;
-  z-index: 3000;
-}
-
-.mountain_god_container_fight {
-  position: absolute;
-  z-index: 2000;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  left: 90vw;
-  top: 47.5vh;
-  height: 44.25vh;
-}
 
 .previously_hurt_moutain_god {
   left: 30vw;
