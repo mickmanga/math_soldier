@@ -12,8 +12,8 @@ enum GAME_MODES {
 let gameMode: GAME_MODES = GAME_MODES.discovery;
 
 enum ENEMIES_ON_SCREEN {
-  MOUNTAIN_GOD,
-  RED_GOLEM
+  RED_DWARF,
+  GREEN_ORC
 }
 
 
@@ -56,7 +56,7 @@ let mapBlockIndex = 1;
 
 let gateOpened = false;
 
-let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.MOUNTAIN_GOD;
+let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
 
@@ -153,7 +153,7 @@ const createGolem = () => {
   
   /*
 
-    const golemCharacter = createGolemCharacter();
+    const golemCharacter = createGreenOrcCharacter();
 
     golemOnScreen = true;
 
@@ -249,7 +249,7 @@ const getEnemyRealRight = (enemyContainer: HTMLElement) => {
 };
 
 const getEnemyRight = (enemyContainer: HTMLElement) => {
-  return enemyContainer.getBoundingClientRect().right - enemyContainer.getBoundingClientRect().width * ( enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD ? 63/170 : 16/64 )
+  return enemyContainer.getBoundingClientRect().right - enemyContainer.getBoundingClientRect().width * ( enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF ? 63/170 : 16/64 )
 }
 
 const stepsInSwow = document.getElementById(
@@ -1105,7 +1105,7 @@ const buildEnemy = (answer: ChallengeAnswerData) => {
 
  const enemyCreationCallbacks = [
   createAndInjectRedHammerImgInDomAndGetCharacter,
-  createGolemCharacter
+  createGreenOrcCharacter
  ];
 
  const enemyCharacter = enemyCreationCallbacks[lastEnemyIndex]();
@@ -1821,7 +1821,7 @@ const createMountainGodCharacterAndPrepareAnimations = () => {
 
 const prepareMountainGodAnimations = (element: HTMLImageElement) => {
 
-  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.MOUNTAIN_GOD;
+  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.RED_DWARF;
 
   const pillarElement = new DefaultCharacter(element, CharacterDefaultStates.default, mountainPillarAnimations);
 
@@ -2520,10 +2520,10 @@ const getMountainGodAttackIndex = () => {
 const launchOpponent = (enemy: EnemyInterface) => {
   APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
 
-  enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD ? getMountainGodAttackIndex() : 0;
+  enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF ? getMountainGodAttackIndex() : 0;
   
 
-  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD){
+  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF){
 
     if(enemyOnScreenAttackIndex === 2){
       enemy.character.element.parentElement!.classList.add("enmy_container_jump_attack");
@@ -2539,9 +2539,12 @@ const launchOpponent = (enemy: EnemyInterface) => {
 
          const animation = getMountainGodApparitionAnimation(enemy.character);
          animation();
-
-           ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
-           moveEnemy(enemy, 0, Date.now());
+          setTimeout(
+              () => {
+                ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
+                moveEnemy(enemy, 0, Date.now());
+              }, 5000
+            )
 
           } else {
             
@@ -2555,7 +2558,7 @@ const launchOpponent = (enemy: EnemyInterface) => {
               () => {
                 ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
                 moveEnemy(enemy, 0, Date.now());
-              }, 600
+              }, 5000
             )
           }
         }, 360
@@ -2567,7 +2570,11 @@ const launchOpponent = (enemy: EnemyInterface) => {
     if(!runStopped){
       interruptAnimation(ANIMATION_ID.golem_opponent_move);
       ANIMATION_RUNNING_VALUES[ANIMATION_ID.golem_opponent_move]++;
-      moveEnemy(enemy, 0, Date.now());
+      setTimeout(
+        () => {
+           moveEnemy(enemy, 0, Date.now());
+        }, 5000
+      )
     }
     launchAnimation(enemy.character, AnimationType.idle);
   }
@@ -2798,7 +2805,7 @@ const moveEnemy = (
       2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5)
   )}px`;
 
-  if (enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.MOUNTAIN_GOD) {
+  if (enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.RED_DWARF) {
     enemyViewPoint.style.left = `${Math.round(
       enemyViewPoint.getBoundingClientRect().left -
       2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5)
@@ -3040,7 +3047,7 @@ const killEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
     bombAudio.play();
     bombAudio.currentTime = 0;
 
-    if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD){
+    if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF){
 
       if(!fromSpecialAttack){
         
@@ -3146,7 +3153,7 @@ const destroyEnemy = (enemy: EnemyInterface, delay = true) => {
 
   if(delay){
     triggerOpponentsApparition();
-    setTimeout(enemyDestructionAndRevivalCallback, enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD ? 700 : 1000);
+    setTimeout(enemyDestructionAndRevivalCallback, enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF ? 700 : 1000);
   } else {
     enemyDestructionAndRevivalCallback();
   }
@@ -3273,14 +3280,14 @@ let movementInteruptedForCinematicTransition = false;
 const detectCollision = () => {
   ennemiesOnScreen.forEach((enemyOnScreen) => {
     const enemyContainer = enemyOnScreen.character.element.parentElement!;
-    const enemyLeft = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD
+    const enemyLeft = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF
       ? getMountainGodRealLeft(enemyOnScreen)!
       : enemyContainer.getBoundingClientRect().left;
 
     if(getHeroLeft() > enemyContainer.getBoundingClientRect().left && !enemyLaunchedAttack){
       enemyLaunchedAttack = true;
       
-      if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD){
+      if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF){
         if(enemyOnScreenAttackIndex < 2){
           launchAnimation(enemyOnScreen.character, enemyOnScreenAttackIndex === 0 ? AnimationType.attack : AnimationType.specialAttack);
         }
@@ -3298,7 +3305,7 @@ const detectCollision = () => {
     } 
    
     if (
-      enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.MOUNTAIN_GOD &&
+      enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.RED_DWARF &&
       !heroInTheRedZone 
     ) {
       heroInTheRedZone = true;
@@ -3309,7 +3316,7 @@ const detectCollision = () => {
   
     if (
       getHeroLeft() >
-        enemyLeft + (enemyContainer.getBoundingClientRect().width * ( enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_GOLEM ? 0.3 : 0)) &&
+        enemyLeft + (enemyContainer.getBoundingClientRect().width * ( enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.GREEN_ORC ? 0.3 : 0)) &&
       enemyOnScreen.collideable && enemyOnScreenAttackIndex < 2
     ) {
       handleHeroAndEnemyContact(enemyOnScreen);
@@ -4839,7 +4846,7 @@ const golemMasterAnimations = [
       }
   ];
 
-const golemAnimations = [
+const greenOrcAnimations = [
   {
   animationType: AnimationType.idle,
   animationsStatesBlocks: [
@@ -5020,7 +5027,7 @@ const resetViewPoint = () => {
 
 const createAndInjectRedHammerImgInDomAndGetCharacter = (): DefaultCharacter => {
 
-  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.MOUNTAIN_GOD;
+  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.RED_DWARF;
 
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
@@ -5226,9 +5233,9 @@ const createFormElement = (formElement: MapElement) => {
     return formBackgroundContainer;
 }
 
-const createGolemCharacter = (): DefaultCharacter => {
+const createGreenOrcCharacter = (): DefaultCharacter => {
 
-  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.RED_GOLEM
+  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.GREEN_ORC
 
   const newOpponentContainer = document.createElement("div");
   newOpponentContainer.classList.add("hard_enemy_container");
@@ -5242,7 +5249,7 @@ const createGolemCharacter = (): DefaultCharacter => {
 
   resetViewPoint();
 
-  return new DefaultCharacter(newEnnemyImg, GolemEnemyCharacterStates.idle, golemAnimations);
+  return new DefaultCharacter(newEnnemyImg, GolemEnemyCharacterStates.idle, greenOrcAnimations);
 }
 
 let golemLaunched = false;
@@ -5253,7 +5260,7 @@ const createPikeManCharacter = (pikeImage: HTMLImageElement) => {
  // store.dispatch(setElementsCreationBlocked(true));
 
 
-  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.RED_GOLEM;
+  enemyCurrentlyOnScreen = ENEMIES_ON_SCREEN.GREEN_ORC;
   
   const masterCharacter = new DefaultCharacter(pikeImage, CharacterDefaultStates.default, pikeManAnimations);
   //launchAnimation(masterCharacter, AnimationType.idle);
@@ -6438,7 +6445,7 @@ const launchHeroLightningSpeedAnimation = () => {
   ANIMATION_RUNNING_VALUES[ANIMATION_ID.lightning] = 0;
   lightningImg.style.opacity = "0";
 
-  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.MOUNTAIN_GOD && enemyOnScreenAttackIndex === 2){
+  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF && enemyOnScreenAttackIndex === 2){
     ennemiesOnScreen.forEach(
       enemy => moveEnemy(enemy, 0, Date.now())
     )

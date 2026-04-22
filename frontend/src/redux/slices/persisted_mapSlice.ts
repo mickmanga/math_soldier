@@ -19,8 +19,8 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [
+    {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.pike_man},
     null,
-        null,
     null,
     null,
     null,

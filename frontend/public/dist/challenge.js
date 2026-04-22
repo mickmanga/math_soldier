@@ -2365,7 +2365,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
-      null,
+      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
       null,
       null,
       null,
@@ -3374,7 +3374,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var currentCinematicMode = 0 /* NONE */;
   var currentFormIndex = 0;
   var gateOpened = false;
-  var enemyCurrentlyOnScreen = 0 /* MOUNTAIN_GOD */;
+  var enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
   var mountainGodHurt = true;
   var currentMapBlockHeightAndWidthComparedToScreen = 1;
   var flameThrowerAudio = document.getElementById("flame_thrower");
@@ -3468,7 +3468,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return enemyContainer.getBoundingClientRect().left + (enemyContainer.getBoundingClientRect().width - enemyContainer.getBoundingClientRect().width * 0.3);
   };
   var getEnemyRight = (enemyContainer) => {
-    return enemyContainer.getBoundingClientRect().right - enemyContainer.getBoundingClientRect().width * (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */ ? 63 / 170 : 16 / 64);
+    return enemyContainer.getBoundingClientRect().right - enemyContainer.getBoundingClientRect().width * (enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? 63 / 170 : 16 / 64);
   };
   var stepsInSwow = document.getElementById(
     "snow_steps_audio"
@@ -3674,7 +3674,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyLaunchedAttack = false;
     const enemyCreationCallbacks = [
       createAndInjectRedHammerImgInDomAndGetCharacter,
-      createGolemCharacter
+      createGreenOrcCharacter
     ];
     const enemyCharacter = enemyCreationCallbacks[lastEnemyIndex]();
     lastEnemyIndex++;
@@ -4236,7 +4236,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return mountainGodPillar;
   };
   var prepareMountainGodAnimations = (element) => {
-    enemyCurrentlyOnScreen = 0 /* MOUNTAIN_GOD */;
+    enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
     const pillarElement = new DefaultCharacter(element, 0 /* default */, mountainPillarAnimations);
     const checkForHeroMeeting = () => {
       if (element.parentElement.getBoundingClientRect().left - getHeroLeft() < window.innerWidth * 0.01) {
@@ -4673,8 +4673,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchOpponent = (enemy) => {
     APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
-    enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */ ? getMountainGodAttackIndex() : 0;
-    if (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */) {
+    enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? getMountainGodAttackIndex() : 0;
+    if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
       if (enemyOnScreenAttackIndex === 2) {
         enemy.character.element.parentElement.classList.add("enmy_container_jump_attack");
       } else {
@@ -4686,8 +4686,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           if (enemyOnScreenAttackIndex < 2) {
             const animation = getMountainGodApparitionAnimation(enemy.character);
             animation();
-            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-            moveEnemy(enemy, 0, Date.now());
+            setTimeout(
+              () => {
+                ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
+                moveEnemy(enemy, 0, Date.now());
+              },
+              5e3
+            );
           } else {
             launchAnimation(enemy.character, 4 /* specialAttack2 */, false);
             setTimeout(
@@ -4701,7 +4706,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
                 ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
                 moveEnemy(enemy, 0, Date.now());
               },
-              600
+              5e3
             );
           }
         },
@@ -4713,7 +4718,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       if (!runStopped) {
         interruptAnimation(48 /* golem_opponent_move */);
         ANIMATION_RUNNING_VALUES[48 /* golem_opponent_move */]++;
-        moveEnemy(enemy, 0, Date.now());
+        setTimeout(
+          () => {
+            moveEnemy(enemy, 0, Date.now());
+          },
+          5e3
+        );
       }
       launchAnimation(enemy.character, 17 /* idle */);
     }
@@ -4803,7 +4813,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyContainer.style.left = `${Math.round(
       enemyContainer.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5)
     )}px`;
-    if (enemyCurrentlyOnScreen !== 0 /* MOUNTAIN_GOD */) {
+    if (enemyCurrentlyOnScreen !== 0 /* RED_DWARF */) {
       enemyViewPoint.style.left = `${Math.round(
         enemyViewPoint.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5)
       )}px`;
@@ -4942,7 +4952,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const launchExplosion = () => {
       bombAudio.play();
       bombAudio.currentTime = 0;
-      if (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */) {
+      if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
         if (!fromSpecialAttack) {
           interruptAnimation(21 /* mountain_god_run */);
           interruptAnimation(17 /* mountain_god_attack */);
@@ -5022,7 +5032,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     };
     if (delay) {
       triggerOpponentsApparition();
-      setTimeout(enemyDestructionAndRevivalCallback, enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */ ? 700 : 1e3);
+      setTimeout(enemyDestructionAndRevivalCallback, enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? 700 : 1e3);
     } else {
       enemyDestructionAndRevivalCallback();
     }
@@ -5102,10 +5112,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var detectCollision = () => {
     ennemiesOnScreen.forEach((enemyOnScreen2) => {
       const enemyContainer = enemyOnScreen2.character.element.parentElement;
-      const enemyLeft = enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */ ? getMountainGodRealLeft(enemyOnScreen2) : enemyContainer.getBoundingClientRect().left;
+      const enemyLeft = enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? getMountainGodRealLeft(enemyOnScreen2) : enemyContainer.getBoundingClientRect().left;
       if (getHeroLeft() > enemyContainer.getBoundingClientRect().left && !enemyLaunchedAttack) {
         enemyLaunchedAttack = true;
-        if (enemyCurrentlyOnScreen === 0 /* MOUNTAIN_GOD */) {
+        if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
           if (enemyOnScreenAttackIndex < 2) {
             launchAnimation(enemyOnScreen2.character, enemyOnScreenAttackIndex === 0 ? 0 /* attack */ : 3 /* specialAttack */);
           }
@@ -5122,13 +5132,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           );
         }
       }
-      if (enemyCurrentlyOnScreen !== 0 /* MOUNTAIN_GOD */ && !heroInTheRedZone) {
+      if (enemyCurrentlyOnScreen !== 0 /* RED_DWARF */ && !heroInTheRedZone) {
         heroInTheRedZone = true;
         updateEnemyViewPointDisplay();
         runningPointReached = true;
         launchAnimation(enemyOnScreen2.character, 8 /* run */);
       }
-      if (getHeroLeft() > enemyLeft + enemyContainer.getBoundingClientRect().width * (enemyCurrentlyOnScreen === 1 /* RED_GOLEM */ ? 0.3 : 0) && enemyOnScreen2.collideable && enemyOnScreenAttackIndex < 2) {
+      if (getHeroLeft() > enemyLeft + enemyContainer.getBoundingClientRect().width * (enemyCurrentlyOnScreen === 1 /* GREEN_ORC */ ? 0.3 : 0) && enemyOnScreen2.collideable && enemyOnScreenAttackIndex < 2) {
         handleHeroAndEnemyContact(enemyOnScreen2);
       }
     });
@@ -6267,7 +6277,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       ]
     }
   ];
-  var golemAnimations = [
+  var greenOrcAnimations = [
     {
       animationType: 17 /* idle */,
       animationsStatesBlocks: [
@@ -6430,7 +6440,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     updateEnemyViewPointDisplay();
   };
   var createAndInjectRedHammerImgInDomAndGetCharacter = () => {
-    enemyCurrentlyOnScreen = 0 /* MOUNTAIN_GOD */;
+    enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
     const newEnnemyImg = document.createElement("img");
@@ -6553,8 +6563,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     lastGolemVal = lastGolemVal === 0 ? 1 : 0;
     return formBackgroundContainer;
   };
-  var createGolemCharacter = () => {
-    enemyCurrentlyOnScreen = 1 /* RED_GOLEM */;
+  var createGreenOrcCharacter = () => {
+    enemyCurrentlyOnScreen = 1 /* GREEN_ORC */;
     const newOpponentContainer = document.createElement("div");
     newOpponentContainer.classList.add("hard_enemy_container");
     const newEnnemyImg = document.createElement("img");
@@ -6562,11 +6572,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     newOpponentContainer.append(newEnnemyImg);
     document.getElementsByTagName("body")[0].append(newOpponentContainer);
     resetViewPoint();
-    return new DefaultCharacter(newEnnemyImg, 0 /* idle */, golemAnimations);
+    return new DefaultCharacter(newEnnemyImg, 0 /* idle */, greenOrcAnimations);
   };
   var golemLaunched = false;
   var createPikeManCharacter = (pikeImage) => {
-    enemyCurrentlyOnScreen = 1 /* RED_GOLEM */;
+    enemyCurrentlyOnScreen = 1 /* GREEN_ORC */;
     const masterCharacter = new DefaultCharacter(pikeImage, 0 /* default */, pikeManAnimations);
     launchAnimation(masterCharacter, 25 /* open_gate */, false);
     launchChallenge("677e814577322467895fd17e");
