@@ -19,7 +19,7 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [
-    {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.pike_man},
+    {type: ELEMENT_TYPE.challenge, id: "06", name: "df", topScore: "", questions: [], answeredQuestions: []},
     null,
     null,
     null,

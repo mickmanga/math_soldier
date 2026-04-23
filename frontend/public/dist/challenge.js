@@ -2365,7 +2365,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
-      { type: 2 /* character */, id: "06", name: 2 /* pike_man */ },
+      { type: 0 /* challenge */, id: "06", name: "df", topScore: "", questions: [], answeredQuestions: [] },
       null,
       null,
       null,
@@ -4222,7 +4222,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
   };
   var createMapElement = (element) => {
-    return element.type === 1 /* form */ ? createFormElement(element) : element.type === 0 /* challenge */ ? createChallengPilar(element) : createCharacterElement(element);
+    return element.type === 1 /* form */ ? createFormElement(element) : element.type === 0 /* challenge */ ? createChallenge() : createCharacterElement(element);
   };
   var createPikeCharacterAndPrepareAnimations = () => {
     const pikeContainer = document.createElement("div");
@@ -6446,32 +6446,8 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var getRedDwarfCharacter = (img) => {
     return new DefaultCharacter(img, 0 /* idle */, redDwarfAnimations);
   };
-  var createChallengPilar = (element) => {
-    const pilarBackgroundContainer = document.createElement("div");
-    pilarBackgroundContainer.style.position = "absolute";
-    pilarBackgroundContainer.style.left = "0";
-    pilarBackgroundContainer.style.top = "0";
-    pilarBackgroundContainer.style.width = "100vw";
-    pilarBackgroundContainer.style.height = "100vh";
-    pilarBackgroundContainer.style.zIndex = "10";
-    pilarBackgroundContainer.style.display = "flex";
-    pilarBackgroundContainer.style.justifyContent = "center";
-    pilarBackgroundContainer.style.alignItems = "center";
-    const pillarcontainer = document.createElement("div");
-    pillarcontainer.style.width = "5vw";
-    pillarcontainer.style.height = "20vh";
-    pillarcontainer.style.background = "grey";
-    pillarcontainer.style.borderRadius = "15px";
-    pillarcontainer.id = `${element.id}`;
-    pillarcontainer.style.cursor = "pointer";
-    pillarcontainer.onclick = (event) => {
-      const response = confirm("voulez vous lancer le challenge?");
-      if (response) {
-        launchChallenge(element.id);
-      }
-    };
-    pilarBackgroundContainer.append(pillarcontainer);
-    return pilarBackgroundContainer;
+  var createChallenge = () => {
+    createPikeCharacterAndPrepareAnimations();
   };
   var lastGolemVal = 0;
   var MINIFIED_FORM_PREFIX = "minified_form_";

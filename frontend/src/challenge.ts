@@ -1769,7 +1769,7 @@ type ChallengeEnd = {type: "ChallengeEnd"};
 type ExtendedMapElement = MapElement | ChallengeEnd;
 
 const createMapElement = (element: MapElement) => {
-  return element.type === ELEMENT_TYPE.form ? createFormElement(element) : element.type === ELEMENT_TYPE.challenge ? createChallengPilar(element) : createCharacterElement(element as CharacterElement);
+  return element.type === ELEMENT_TYPE.form ? createFormElement(element) : element.type === ELEMENT_TYPE.challenge ? createChallenge() : createCharacterElement(element as CharacterElement);
 }
 
 const createPikeCharacterAndPrepareAnimations = () => {
@@ -5038,6 +5038,9 @@ const getRedDwarfCharacter = (img: HTMLImageElement) => {
   return new DefaultCharacter(img, RedHammerEnemyCharacterStates.idle, redDwarfAnimations);
 }
 
+const createChallenge = () => {
+  createPikeCharacterAndPrepareAnimations();
+}
 
 const createChallengPilar = (element: MapElement) => {
  

@@ -10,20 +10,32 @@ export type FormElement = {
 export type FormBlock = {
    question: string;
    answer: string;
-   validated: boolean
+   validated: boolean;
 }
 
 export type ChallengeElement = {
    type: ELEMENT_TYPE;
+   name: string;
    id: string;
-   topScore: string
+   topScore: string; 
+   questions: Array<ChallengedQuestion>;
+   answeredQuestions: Array<AnsweredChallengeQuestion>;
 };
+
+type ChallengedQuestion = {
+  id: string, value: string, true: boolean,  explanation: string
+};
+
+type AnsweredChallengeQuestion = {
+   questionId: string;
+   correctAnswer: null;
+}
 
 export type CharacterElement = {
    type: ELEMENT_TYPE,
    id: string,
    name: CHARACTER_ELEMENTS_NAMES
-}
+};
 
 export enum CHARACTER_ELEMENTS_NAMES {
    "golem_master",
