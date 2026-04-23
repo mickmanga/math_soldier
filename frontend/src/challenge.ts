@@ -2009,6 +2009,10 @@ const createMapBlock = (left: number, imagePath: string, zIndex = "1", element?:
   return block;
 };
 
+const updateElementsPositions = () => {
+
+}
+
 
 
 const moveCamera = (
