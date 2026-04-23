@@ -79,6 +79,7 @@ const swordSlashImg = document.getElementById(
 const scoreContainer = document.getElementById("score")!;
 const scoreValue = document.getElementById("score_value")!;
 const topScoreContainer = document.getElementById("top_score_value")!;
+const topScoreValue = document.getElementById("top_score_value_b")!;
 const answerDataContainer = document.getElementById("answer_data_container")!;
 const answerDataValue = document.getElementById("answer_data_value")!;
 const scoreMalusContainer = document.getElementById("score_malus_container")!;
@@ -2945,10 +2946,29 @@ const rewardHero = () => {
   }
 };
 
+const getGradeFromScore = () => {
+
+  const totalNumberOfQuestions = 45;
+
+  const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
+
+  if(scoreDividedByTotalNumberOfQuestions < 0.25){
+     return 'D';
+  } else if (scoreDividedByTotalNumberOfQuestions < 0.5){
+    return 'C';
+  } else if (scoreDividedByTotalNumberOfQuestions < 0.75){
+    return 'B'
+  } else {
+   return 'A'; 
+  }
+
+}
+
 const updateScoreDisplay = () => {
   const grade = getChallengeGrade();
   if(grade){
-    scoreValue.innerHTML = grade;
+    scoreValue.innerHTML = grade.toString();
+    topScoreValue.innerHTML = getGradeFromScore();
   }
 };
 

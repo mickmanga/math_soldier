@@ -3498,6 +3498,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var scoreContainer = document.getElementById("score");
   var scoreValue = document.getElementById("score_value");
   var topScoreContainer = document.getElementById("top_score_value");
+  var topScoreValue = document.getElementById("top_score_value_b");
   var answerDataContainer = document.getElementById("answer_data_container");
   var answerDataValue = document.getElementById("answer_data_value");
   var scoreMalusContainer = document.getElementById("score_malus_container");
@@ -4828,10 +4829,24 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       );
     }
   };
+  var getGradeFromScore = () => {
+    const totalNumberOfQuestions = 45;
+    const scoreDividedByTotalNumberOfQuestions = score / totalNumberOfQuestions;
+    if (scoreDividedByTotalNumberOfQuestions < 0.25) {
+      return "D";
+    } else if (scoreDividedByTotalNumberOfQuestions < 0.5) {
+      return "C";
+    } else if (scoreDividedByTotalNumberOfQuestions < 0.75) {
+      return "B";
+    } else {
+      return "A";
+    }
+  };
   var updateScoreDisplay = () => {
     const grade = getChallengeGrade();
     if (grade) {
-      scoreValue.innerHTML = grade;
+      scoreValue.innerHTML = grade.toString();
+      topScoreValue.innerHTML = getGradeFromScore();
     }
   };
   var killWrongEnemy = (enemy, fromSpecialAttack) => {
