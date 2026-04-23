@@ -941,123 +941,99 @@ let arithmeticAnswers = {
 };
 
 */
-
 let arithmeticAnswers = {
   1: [
-    { value: "Moyenne : somme divisée par le nombre total.", true: true },
-    { value: "Médiane : valeur centrale des données ordonnées.", true: true },
-    { value: "Pourcentage : proportion sur 10.", true: false },
-    { value: "Mode : valeur la plus fréquente.", true: true },
-    { value: "Étendue : plus grande valeur moins la plus petite.", true: true }
+    { value: "Moyenne : somme divisée par le nombre total.", true: true, explanation: "C'est la définition exacte de la moyenne arithmétique : le total divisé par l'effectif.", correctAnswer: null },
+    { value: "Médiane : valeur centrale des données ordonnées.", true: true, explanation: "La médiane est le point milieu qui sépare une série ordonnée en deux groupes égaux.", correctAnswer: null },
+    { value: "Pourcentage : proportion sur 10.", true: false, explanation: "Un pourcentage est une proportion calculée sur une base de 100, pas de 10.", correctAnswer: null },
+    { value: "Mode : valeur la plus fréquente.", true: true, explanation: "Le mode correspond à la valeur qui possède le plus grand effectif dans une série.", correctAnswer: null },
+    { value: "Étendue : plus grande valeur moins la plus petite.", true: true, explanation: "L'étendue mesure l'écart total entre les deux extrêmes d'une série de données.", correctAnswer: null }
   ],
   2: [
-    { value: "Médiane (nombre impair) : valeur du milieu.", true: true },
-    { value: "Médiane (nombre pair) : moyenne des valeurs centrales.", true: true },
-    { value: "Moyenne : différence entre la plus grande et petite valeur.", true: false },
-    { value: "Pourcentage : proportion sur 100.", true: true },
-    { value: "Étendue : donne une idée de la dispersion.", true: true }
+    { value: "Médiane (nombre impair) : valeur du milieu.", true: true, explanation: "Avec un effectif impair, la médiane correspond précisément à la valeur située à la position centrale.", correctAnswer: null },
+    { value: "Médiane (nombre pair) : moyenne des valeurs centrales.", true: true, explanation: "Avec un effectif pair, on calcule la moyenne entre les deux valeurs situées au centre pour obtenir la médiane.", correctAnswer: null },
+    { value: "Moyenne : différence entre la plus grande et petite valeur.", true: false, explanation: "Cette définition correspond à l'étendue, pas à la moyenne.", correctAnswer: null },
+    { value: "Pourcentage : proportion sur 100.", true: true, explanation: "Le mot 'pour cent' signifie littéralement une fraction de cent.", correctAnswer: null },
+    { value: "Étendue : donne une idée de la dispersion.", true: true, explanation: "Bien que simple, l'étendue est le premier indicateur pour voir comment les données sont étalées.", correctAnswer: null }
   ],
   3: [
-    { value: "Pourcentages : comparent des fractions de quantité.", true: true },
-    { value: "Pourcentage : se calcule en multipliant par 100.", true: true },
-    { value: "Mode : se calcule en divisant la somme totale.", true: false },
-    { value: "Moyenne arithmétique : somme de toutes les valeurs divisée.", true: true },
-    { value: "Étendue : valeur centrale des données.", true: false }
+    { value: "Pourcentages : comparent des fractions de quantité.", true: true, explanation: "Ils permettent de mettre sur une même base (100) des quantités initialement différentes pour les comparer.", correctAnswer: null },
+    { value: "Pourcentage : se calcule en multipliant par 100.", true: true, explanation: "Le passage d'un ratio décimal au pourcentage se fait par une multiplication par 100.", correctAnswer: null },
+    { value: "Mode : se calcule en divisant la somme totale.", true: false, explanation: "C'est le calcul de la moyenne. Le mode se trouve par observation des fréquences.", correctAnswer: null },
+    { value: "Moyenne arithmétique : somme de toutes les valeurs divisée.", true: true, explanation: "C'est la procédure standard pour trouver la valeur moyenne d'un ensemble.", correctAnswer: null },
+    { value: "Étendue : valeur centrale des données.", true: false, explanation: "La valeur centrale est la médiane. L'étendue est une mesure de l'écart entre les extrêmes.", correctAnswer: null }
   ],
   4: [
-    { value: "Médiane : valeur la plus fréquente.", true: false },
-    { value: "Étendue : somme de toutes les valeurs.", true: false },
-    { value: "Nombre pair : la médiane moyenne les deux centres.", true: true },
-    { value: "Pourcentage : exprime une proportion sur 100.", true: true },
-    { value: "Mode : valeur du milieu d'un nombre impair.", true: false }
+    { value: "Médiane : valeur la plus fréquente.", true: false, explanation: "La valeur la plus fréquente est le mode. La médiane est la valeur de position centrale.", correctAnswer: null },
+    { value: "Étendue : somme de toutes les valeurs.", true: false, explanation: "L'étendue est une différence (Max - Min), pas une somme.", correctAnswer: null },
+    { value: "Nombre pair : la médiane moyenne les deux centres.", true: true, explanation: "C'est la méthode conventionnelle lorsqu'il n'y a pas de valeur centrale unique.", correctAnswer: null },
+    { value: "Pourcentage : exprime une proportion sur 100.", true: true, explanation: "C'est la définition fondamentale utilisée en mathématiques et en statistiques.", correctAnswer: null },
+    { value: "Mode : valeur du milieu d'un nombre impair.", true: false, explanation: "C'est la médiane qui occupe cette position. Le mode peut être n'importe quelle valeur récurrente.", correctAnswer: null }
   ],
   5: [
-    { value: "Pourcentage : proportion sur 1000.", true: false },
-    { value: "Nombre impair : la moyenne est au milieu.", true: false },
-    { value: "Étendue : écart entre la plus grande et la plus petite valeur.", true: true },
-    { value: "Valeur centrale des données ordonnées : c'est la médiane.", true: true },
-    { value: "Mode : somme divisée par le nombre total.", true: false }
+    { value: "Pourcentage : proportion sur 1000.", true: false, explanation: "Une proportion sur 1000 est un 'pour mille' (‰), pas un pourcentage.", correctAnswer: null },
+    { value: "Nombre impair : la moyenne est au milieu.", true: false, explanation: "La position centrale appartient à la médiane. La moyenne dépend de la valeur numérique de tous les éléments.", correctAnswer: null },
+    { value: "Étendue : écart entre la plus grande et la plus petite valeur.", true: true, explanation: "C'est la mesure de la largeur totale de l'éventail des données.", correctAnswer: null },
+    { value: "Valeur centrale des données ordonnées : c'est la médiane.", true: true, explanation: "Une fois les données triées, la valeur du milieu est bien la médiane.", correctAnswer: null },
+    { value: "Mode : somme divisée par le nombre total.", true: false, explanation: "Cette opération définit la moyenne arithmétique.", correctAnswer: null }
   ],
   6: [
-    { value: "Médiane : compare des fractions de quantité.", true: false },
-    { value: "Nombre pair : l'étendue est la moyenne des centres.", true: false },
-    { value: "La valeur apparaissant le plus est le mode.", true: true },
-    { value: "Proportion sur 100 : c'est un pourcentage.", true: true },
-    { value: "Moyenne : somme totale divisée par le nombre.", true: true }
+    { value: "Médiane : compare des fractions de quantité.", true: false, explanation: "C'est le rôle des pourcentages. La médiane indique une position de partage.", correctAnswer: null },
+    { value: "Nombre pair : l'étendue est la moyenne des centres.", true: false, explanation: "Ceci est la méthode pour trouver la médiane d'une série paire.", correctAnswer: null },
+    { value: "La valeur apparaissant le plus est le mode.", true: true, explanation: "C'est la définition même du caractère modal d'une série statistique.", correctAnswer: null },
+    { value: "Proportion sur 100 : c'est un pourcentage.", true: true, explanation: "C'est la définition standard d'un taux de pourcentage.", correctAnswer: null },
+    { value: "Moyenne : somme totale divisée par le nombre.", true: true, explanation: "Formule classique de la moyenne de n'importe quel groupe de nombres.", correctAnswer: null }
   ],
   7: [
-    { value: "Étendue : se calcule en multipliant par 100.", true: false },
-    { value: "Dispersion des données : indiquée par l'étendue.", true: true },
-    { value: "Nombre impair : l'étendue est au milieu.", true: false },
-    { value: "Valeur du milieu (impair) : c'est la médiane.", true: true },
-    { value: "Mode : exprime une proportion sur 100.", true: false }
+    { value: "Étendue : se calcule en multipliant par 100.", true: false, explanation: "La multiplication par 100 sert au calcul du pourcentage, pas de l'étendue.", correctAnswer: null },
+    { value: "Dispersion des données : indiquée par l'étendue.", true: true, explanation: "L'étendue est l'indicateur de dispersion le plus simple à calculer.", correctAnswer: null },
+    { value: "Nombre impair : l'étendue est au milieu.", true: false, explanation: "L'étendue n'est pas une position mais une distance. C'est la médiane qui est au milieu.", correctAnswer: null },
+    { value: "Valeur du milieu (impair) : c'est la médiane.", true: true, explanation: "Définition structurelle de la médiane pour une série à effectif impair.", correctAnswer: null },
+    { value: "Mode : exprime une proportion sur 100.", true: false, explanation: "Le mode est une valeur d'observation, pas un ratio de proportion.", correctAnswer: null }
   ],
   8: [
-    { value: "Moyenne : indique la dispersion des données.", true: false },
-    { value: "Médiane : nécessite des données ordonnées.", true: true },
-    { value: "Mode : différence entre la plus grande et petite valeur.", true: false },
-    { value: "Pourcentage : proportion sur 50.", true: false },
-    { value: "Moyenne arithmétique : somme divisée par le nombre d'éléments.", true: true }
+    { value: "Moyenne : indique la dispersion des données.", true: false, explanation: "La moyenne est un indicateur de tendance centrale, pas de dispersion.", correctAnswer: null },
+    { value: "Médiane : nécessite des données ordonnées.", true: true, explanation: "On ne peut pas identifier le milieu d'une série si les données ne sont pas triées.", correctAnswer: null },
+    { value: "Mode : différence entre la plus grande et petite valeur.", true: false, explanation: "Ceci définit l'étendue.", correctAnswer: null },
+    { value: "Pourcentage : proportion sur 50.", true: false, explanation: "Le pourcentage se réfère toujours à une base de 100.", correctAnswer: null },
+    { value: "Moyenne arithmétique : somme divisée par le nombre d'éléments.", true: true, explanation: "C'est la procédure correcte pour obtenir la valeur moyenne d'un ensemble.", correctAnswer: null }
   ],
   9: [
-    { value: "Nombre pair : le mode est la moyenne des centres.", true: false },
-    { value: "Comparer des fractions : utilité des pourcentages.", true: true },
-    { value: "Étendue : valeur la plus fréquente.", true: false },
-    { value: "Médiane : calculable sans ordonner les données.", true: false },
-    { value: "Fraction multipliée par 100 : donne souvent un pourcentage.", true: true }
+    { value: "Nombre pair : le mode est la moyenne des centres.", true: false, explanation: "C'est la médiane qui se calcule ainsi. Le mode reste la valeur la plus fréquente.", correctAnswer: null },
+    { value: "Comparer des fractions : utilité des pourcentages.", true: true, explanation: "Leur base commune de 100 facilite grandement la comparaison entre différents groupes.", correctAnswer: null },
+    { value: "Étendue : valeur la plus fréquente.", true: false, explanation: "La valeur la plus fréquente est le mode. L'étendue est la plage de valeurs (Max-Min).", correctAnswer: null },
+    { value: "Médiane : calculable sans ordonner les données.", true: false, explanation: "L'ordre est indispensable pour identifier physiquement ou mathématiquement le centre.", correctAnswer: null },
+    { value: "Fraction multipliée par 100 : donne souvent un pourcentage.", true: true, explanation: "C'est la transformation classique d'un ratio en forme de pourcentage.", correctAnswer: null }
   ]
 };
+
+
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
-
-  /*
-
-  const challenge = store.getState().challenge;
-  const currentAnswerIndex = challenge.currentAnswerIndex;
-  const answers = challenge.answers;
-
-  if(currentAnswerIndex >= answers.length){
+  // 1. On vérifie si on a dépassé le dernier niveau (ici 9)
+  if (currentChallengeLevel > 9) {
     return "done";
   }
 
-  if(currentAnswerIndex === answers.length - 1){
-    endOfChallengeContainer.style.opacity = "1";
-    endOfChallengeContainer.innerHTML = "Dernier ennemi...";
-    setTimeout(() => {
-      endOfChallengeContainer.style.opacity = "0";
-      endOfChallengeContainer.innerHTML = "";
-    }, 1000);
-  }
-  
-  if(currentAnswerIndex === answers.length - 3){
-    endOfChallengeContainer.style.opacity = "1";
-    endOfChallengeContainer.innerHTML = "3 derniers ennemis...";
-    setTimeout(() => {
-      endOfChallengeContainer.style.opacity = "0";
-      endOfChallengeContainer.innerHTML = "";
-    }, 1000);
+  // 2. Si l'index atteint ou dépasse la taille de la liste du niveau actuel
+  if (currentAnswerIndex >= arithmeticAnswers[currentChallengeLevel].length) {
+    currentChallengeLevel++; // On passe au niveau suivant
+    currentAnswerIndex = 0;  // On remet l'index à zéro pour la nouvelle liste
+
+    // On revérifie si on a terminé le jeu après avoir augmenté le niveau
+    if (currentChallengeLevel > 9) {
+      return "done";
+    }
   }
 
-  const data = answers[store.getState().challenge.currentAnswerIndex].data;
-  store.dispatch(incrementAnswerIndex());
+  // 3. On récupère la donnée à l'index actuel
+  const data = arithmeticAnswers[currentChallengeLevel][currentAnswerIndex];
 
-  */
-
-   if(arithmeticAnswers[currentChallengeLevel].length === 0){
-      if(currentChallengeLevel === 10){
-        return("done");
-      }
-      currentChallengeLevel++;
-   }
-
-  const answerIndex = Math.floor(Math.random() * arithmeticAnswers[1].length);
-  const data = arithmeticAnswers[currentChallengeLevel][answerIndex];
-
-
-  arithmeticAnswers[currentChallengeLevel].splice(answerIndex,1);
+  // 4. On prépare le terrain pour le prochain appel
+  currentAnswerIndex++;
 
   return data;
-
 }
+
 
 const Grades = {
   D: [0, 1, 2, 3, 4, 5],
@@ -2783,6 +2759,8 @@ const moveElement = (element: ElementInterface, animation: ANIMATION_ID, velocit
 }
 
 let currentChallengeLevel = 1;
+// Initialisation à l'index 0 (le premier élément de la liste)
+let currentAnswerIndex = 0;
 
 let enemyOnScreen = false;
 
@@ -6256,7 +6234,6 @@ const setupListeners = () => {
     .getElementById("backToStormGradButton")
     ?.addEventListener("click", goBackToMountain);
 };
-
 
 const calculateHeroSize = () => {
   const heroFullWidthInScreenWidthPercentage = 31;
