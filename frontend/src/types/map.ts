@@ -1,41 +1,61 @@
+// MapElement DOIT rester un 'type' car c'est une Union de types
 export type MapElement = FormElement | ChallengeElement | CharacterElement;
 
-export type FormElement = {
+export interface FormElement {
    type: ELEMENT_TYPE;
    id: string;
-   formBlocks: Array<FormBlock>,
-   questionIndex: number,
-};
+   formBlocks: Array<FormBlock>;
+   questionIndex: number;
+}
 
-export type FormBlock = {
+export interface FormBlock {
    question: string;
    answer: string;
    validated: boolean;
 }
 
-export type ChallengeElement = {
+export interface ChallengeElement {
    type: ELEMENT_TYPE;
    name: string;
    id: string;
    topScore: string; 
-   questions: Array<ChallengedQuestion>;
-   answeredQuestions: Array<AnsweredChallengeQuestion>;
-};
-
-type ChallengedQuestion = {
-  id: string, value: string, true: boolean,  explanation: string
-};
-
-type AnsweredChallengeQuestion = {
-   questionId: string;
-   correctAnswer: null;
+   questions: ChallengeQuestionsList;
+   answeredQuestions: AnsweredChallengeQuestionsList;
 }
 
-export type CharacterElement = {
-   type: ELEMENT_TYPE,
-   id: string,
-   name: CHARACTER_ELEMENTS_NAMES
-};
+interface ChallengeQuestionsList {
+   [key: number]: ChallengeQuestionsSubList;
+}
+
+interface AnsweredChallengeQuestionsList {
+   [key: number]: AnsweredChallengeQuestionsSublist;
+}
+
+interface ChallengeQuestionsSubList {
+   name: string;
+   questions: Array<ChallengeQuestion>; 
+}
+
+interface AnsweredChallengeQuestionsSublist {
+   name: string;
+   questions: Array<AnsweredChallengeQuestion>; 
+}
+
+interface ChallengeQuestion {
+   value: string;
+   true: boolean;
+   explanation: string;
+}
+
+interface AnsweredChallengeQuestion extends ChallengeQuestion{
+   correctAnswer: null; 
+}
+
+export interface CharacterElement {
+   type: ELEMENT_TYPE;
+   id: string;
+   name: CHARACTER_ELEMENTS_NAMES;
+}
 
 export enum CHARACTER_ELEMENTS_NAMES {
    "golem_master",

@@ -19,7 +19,22 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [
-    {type: ELEMENT_TYPE.challenge, id: "06", name: "df", topScore: "", questions: [], answeredQuestions: []},
+    {type: ELEMENT_TYPE.challenge, id: "06", name: "df", topScore: "", questions: {
+  1: {
+    name: "",
+    questions: [   
+    {value: "Moyenne : somme divisée par le nombre total.", true: true, explanation: "C'est la définition exacte de la moyenne arithmétique : le total divisé par l'effectif." },
+    {value: "Médiane : valeur centrale des données ordonnées.", true: true, explanation: "La médiane est le point milieu qui sépare une série ordonnée en deux groupes égaux."},
+    {value: "Pourcentage : proportion sur 10.", true: false, explanation: "Un pourcentage est une proportion calculée sur une base de 100, pas de 10."},
+    {value: "Mode : valeur la plus fréquente.", true: true, explanation: "Le mode correspond à la valeur qui possède le plus grand effectif dans une série."},
+    {value: "Étendue : plus grande valeur moins la plus petite.", true: true, explanation: "L'étendue mesure l'écart total entre les deux extrêmes d'une série de données." }
+    ]
+  },
+    
+}
+, answeredQuestions: [
+
+]},
     null,
     null,
     null,
