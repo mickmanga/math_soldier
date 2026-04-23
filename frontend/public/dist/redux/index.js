@@ -2358,22 +2358,112 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     elements: [
       {
         type: 0 /* challenge */,
-        id: "06",
-        name: "df",
-        topScore: "",
-        questions: {
+        id: "challenge-statistiques-01",
+        name: "D\xE9fi Statistiques et Pourcentages",
+        topScore: "0",
+        questionBlocks: {
           1: {
-            name: "",
+            name: "D\xE9finitions fondamentales",
             questions: [
-              { id: "", value: "Moyenne : somme divis\xE9e par le nombre total.", true: true, explanation: "C'est la d\xE9finition exacte de la moyenne arithm\xE9tique : le total divis\xE9 par l'effectif." },
-              { id: "", value: "M\xE9diane : valeur centrale des donn\xE9es ordonn\xE9es.", true: true, explanation: "La m\xE9diane est le point milieu qui s\xE9pare une s\xE9rie ordonn\xE9e en deux groupes \xE9gaux." },
-              { id: "", value: "Pourcentage : proportion sur 10.", true: false, explanation: "Un pourcentage est une proportion calcul\xE9e sur une base de 100, pas de 10." },
-              { id: "", value: "Mode : valeur la plus fr\xE9quente.", true: true, explanation: "Le mode correspond \xE0 la valeur qui poss\xE8de le plus grand effectif dans une s\xE9rie." },
-              { id: "", value: "\xC9tendue : plus grande valeur moins la plus petite.", true: true, explanation: "L'\xE9tendue mesure l'\xE9cart total entre les deux extr\xEAmes d'une s\xE9rie de donn\xE9es." }
+              { value: "Moyenne : somme divis\xE9e par le nombre total.", true: true, explanation: "C'est la d\xE9finition exacte de la moyenne arithm\xE9tique : le total divis\xE9 par l'effectif." },
+              { value: "M\xE9diane : valeur centrale des donn\xE9es ordonn\xE9es.", true: true, explanation: "La m\xE9diane est le point milieu qui s\xE9pare une s\xE9rie ordonn\xE9e en deux groupes \xE9gaux." },
+              { value: "Pourcentage : proportion sur 10.", true: false, explanation: "Un pourcentage est une proportion calcul\xE9e sur une base de 100, pas de 10." },
+              { value: "Mode : valeur la plus fr\xE9quente.", true: true, explanation: "Le mode correspond \xE0 la valeur qui poss\xE8de le plus grand effectif dans une s\xE9rie." },
+              { value: "\xC9tendue : plus grande valeur moins la plus petite.", true: true, explanation: "L'\xE9tendue mesure l'\xE9cart total entre les deux extr\xEAmes d'une s\xE9rie de donn\xE9es." }
+            ]
+          },
+          2: {
+            name: "R\xE8gles des effectifs pairs et impairs",
+            questions: [
+              { value: "M\xE9diane (nombre impair) : valeur du milieu.", true: true, explanation: "Avec un effectif impair, la m\xE9diane correspond pr\xE9cis\xE9ment \xE0 la valeur situ\xE9e \xE0 la position centrale." },
+              { value: "M\xE9diane (nombre pair) : moyenne des valeurs centrales.", true: true, explanation: "Avec un effectif pair, on calcule la moyenne entre les deux valeurs situ\xE9es au centre pour obtenir la m\xE9diane." },
+              { value: "Moyenne : diff\xE9rence entre la plus grande et petite valeur.", true: false, explanation: "Cette d\xE9finition correspond \xE0 l'\xE9tendue, pas \xE0 la moyenne." },
+              { value: "Pourcentage : proportion sur 100.", true: true, explanation: "Le mot 'pour cent' signifie litt\xE9ralement une fraction de cent." },
+              { value: "\xC9tendue : donne une id\xE9e de la dispersion.", true: true, explanation: "Bien que simple, l'\xE9tendue est le premier indicateur pour voir comment les donn\xE9es sont \xE9tal\xE9es." }
+            ]
+          },
+          3: {
+            name: "Utilit\xE9 et calculs",
+            questions: [
+              { value: "Pourcentages : comparent des fractions de quantit\xE9.", true: true, explanation: "Ils permettent de mettre sur une m\xEAme base (100) des quantit\xE9s initialement diff\xE9rentes pour les comparer." },
+              { value: "Pourcentage : se calcule en multipliant par 100.", true: true, explanation: "Le passage d'un ratio d\xE9cimal au pourcentage se fait par une multiplication par 100." },
+              { value: "Mode : se calcule en divisant la somme totale.", true: false, explanation: "C'est le calcul de la moyenne. Le mode se trouve par observation des fr\xE9quences." },
+              { value: "Moyenne arithm\xE9tique : somme de toutes les valeurs divis\xE9e.", true: true, explanation: "C'est la proc\xE9dure standard pour trouver la valeur moyenne d'un ensemble." },
+              { value: "\xC9tendue : valeur centrale des donn\xE9es.", true: false, explanation: "La valeur centrale est la m\xE9diane. L'\xE9tendue est une mesure de l'\xE9cart entre les extr\xEAmes." }
+            ]
+          },
+          4: {
+            name: "Pi\xE8ges fr\xE9quents",
+            questions: [
+              { value: "M\xE9diane : valeur la plus fr\xE9quente.", true: false, explanation: "La valeur la plus fr\xE9quente est le mode. La m\xE9diane est la valeur de position centrale." },
+              { value: "\xC9tendue : somme de toutes les valeurs.", true: false, explanation: "L'\xE9tendue est une diff\xE9rence (Max - Min), pas une somme." },
+              { value: "Nombre pair : la m\xE9diane moyenne les deux centres.", true: true, explanation: "C'est la m\xE9thode conventionnelle lorsqu'il n'y a pas de valeur centrale unique." },
+              { value: "Pourcentage : exprime une proportion sur 100.", true: true, explanation: "C'est la d\xE9finition fondamentale utilis\xE9e en math\xE9matiques et en statistiques." },
+              { value: "Mode : valeur du milieu d'un nombre impair.", true: false, explanation: "C'est la m\xE9diane qui occupe cette position. Le mode peut \xEAtre n'importe quelle valeur r\xE9currente." }
+            ]
+          },
+          5: {
+            name: "Confusions courantes",
+            questions: [
+              { value: "Pourcentage : proportion sur 1000.", true: false, explanation: "Une proportion sur 1000 est un 'pour mille' (\u2030), pas un pourcentage." },
+              { value: "Nombre impair : la moyenne est au milieu.", true: false, explanation: "La position centrale appartient \xE0 la m\xE9diane. La moyenne d\xE9pend de la valeur num\xE9rique de tous les \xE9l\xE9ments." },
+              { value: "\xC9tendue : \xE9cart entre la plus grande et la plus petite valeur.", true: true, explanation: "C'est la mesure de la largeur totale de l'\xE9ventail des donn\xE9es." },
+              { value: "Valeur centrale des donn\xE9es ordonn\xE9es : c'est la m\xE9diane.", true: true, explanation: "Une fois les donn\xE9es tri\xE9es, la valeur du milieu est bien la m\xE9diane." },
+              { value: "Mode : somme divis\xE9e par le nombre total.", true: false, explanation: "Cette op\xE9ration d\xE9finit la moyenne arithm\xE9tique." }
+            ]
+          },
+          6: {
+            name: "Proportions et partages",
+            questions: [
+              { value: "M\xE9diane : compare des fractions de quantit\xE9.", true: false, explanation: "C'est le r\xF4le des pourcentages. La m\xE9diane indique une position de partage." },
+              { value: "Nombre pair : l'\xE9tendue est la moyenne des centres.", true: false, explanation: "Ceci est la m\xE9thode pour trouver la m\xE9diane d'une s\xE9rie paire." },
+              { value: "La valeur apparaissant le plus est le mode.", true: true, explanation: "C'est la d\xE9finition m\xEAme du caract\xE8re modal d'une s\xE9rie statistique." },
+              { value: "Proportion sur 100 : c'est un pourcentage.", true: true, explanation: "C'est la d\xE9finition standard d'un taux de pourcentage." },
+              { value: "Moyenne : somme totale divis\xE9e par le nombre.", true: true, explanation: "Formule classique de la moyenne de n'importe quel groupe de nombres." }
+            ]
+          },
+          7: {
+            name: "Dispersion et positions",
+            questions: [
+              { value: "\xC9tendue : se calcule en multipliant par 100.", true: false, explanation: "La multiplication par 100 sert au calcul du pourcentage, pas de l'\xE9tendue." },
+              { value: "Dispersion des donn\xE9es : indiqu\xE9e par l'\xE9tendue.", true: true, explanation: "L'\xE9tendue est l'indicateur de dispersion le plus simple \xE0 calculer." },
+              { value: "Nombre impair : l'\xE9tendue est au milieu.", true: false, explanation: "L'\xE9tendue n'est pas une position mais une distance. C'est la m\xE9diane qui est au milieu." },
+              { value: "Valeur du milieu (impair) : c'est la m\xE9diane.", true: true, explanation: "D\xE9finition structurelle de la m\xE9diane pour une s\xE9rie \xE0 effectif impair." },
+              { value: "Mode : exprime une proportion sur 100.", true: false, explanation: "Le mode est une valeur d'observation, pas un ratio de proportion." }
+            ]
+          },
+          8: {
+            name: "Pr\xE9cisions sur la dispersion",
+            questions: [
+              { value: "Moyenne : indique la dispersion des donn\xE9es.", true: false, explanation: "La moyenne est un indicateur de tendance centrale, pas de dispersion." },
+              { value: "M\xE9diane : n\xE9cessite des donn\xE9es ordonn\xE9es.", true: true, explanation: "On ne peut pas identifier le milieu d'une s\xE9rie si les donn\xE9es ne sont pas tri\xE9es." },
+              { value: "Mode : diff\xE9rence entre la plus grande et petite valeur.", true: false, explanation: "Ceci d\xE9finit l'\xE9tendue." },
+              { value: "Pourcentage : proportion sur 50.", true: false, explanation: "Le pourcentage se r\xE9f\xE8re toujours \xE0 une base de 100." },
+              { value: "Moyenne arithm\xE9tique : somme divis\xE9e par le nombre d'\xE9l\xE9ments.", true: true, explanation: "C'est la proc\xE9dure correcte pour obtenir la valeur moyenne d'un ensemble." }
+            ]
+          },
+          9: {
+            name: "R\xE9visions globales",
+            questions: [
+              { value: "Nombre pair : le mode est la moyenne des centres.", true: false, explanation: "C'est la m\xE9diane qui se calcule ainsi. Le mode reste la valeur la plus fr\xE9quente." },
+              { value: "Comparer des fractions : utilit\xE9 des pourcentages.", true: true, explanation: "Leur base commune de 100 facilite grandement la comparaison entre diff\xE9rents groupes." },
+              { value: "\xC9tendue : valeur la plus fr\xE9quente.", true: false, explanation: "La valeur la plus fr\xE9quente est le mode. L'\xE9tendue est la plage de valeurs (Max-Min)." },
+              { value: "M\xE9diane : calculable sans ordonner les donn\xE9es.", true: false, explanation: "L'ordre est indispensable pour identifier physiquement ou math\xE9matiquement le centre." },
+              { value: "Fraction multipli\xE9e par 100 : donne souvent un pourcentage.", true: true, explanation: "C'est la transformation classique d'un ratio en forme de pourcentage." }
             ]
           }
         },
-        answeredQuestions: []
+        answeredQuestions: {
+          1: { name: "D\xE9finitions fondamentales", questions: [] },
+          2: { name: "R\xE8gles des effectifs pairs et impairs", questions: [] },
+          3: { name: "Utilit\xE9 et calculs", questions: [] },
+          4: { name: "Pi\xE8ges fr\xE9quents", questions: [] },
+          5: { name: "Confusions courantes", questions: [] },
+          6: { name: "Proportions et partages", questions: [] },
+          7: { name: "Dispersion et positions", questions: [] },
+          8: { name: "Pr\xE9cisions sur la dispersion", questions: [] },
+          9: { name: "R\xE9visions globales", questions: [] }
+        }
       },
       null,
       null,

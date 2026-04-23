@@ -1,7 +1,7 @@
 import { addAnswer, ChallengeAnswerData, incrementAnswerIndex, setFoundAtIndex } from "./redux/slices/challengeSlice";
 import {addElementOnScreen, decreaseEndIndex, decreaseStartIndex, GOLEM_IDS, increaseEndIndex, increaseQuestionIndex, increaseStartIndex, removeElementFromElementsOnScreen, setElementsCreationBlocked, setEndIndex, setHeroMode, setStartIndex, updateCurrentIndex} from "./redux/slices/persisted_mapSlice";
 import {store } from "./redux/index";
-import { CHARACTER_ELEMENTS_NAMES, CharacterElement, ELEMENT_TYPE, FormBlock, FormElement, HERO_MODES, MapElement } from "./types/map";
+import { ChallengeElement, CHARACTER_ELEMENTS_NAMES, CharacterElement, ELEMENT_TYPE, FormBlock, FormElement, HERO_MODES, MapElement } from "./types/map";
 import { setCurrentlyFinishingChallenge } from "./redux/slices/unpersisted_mapSlice";
 
 enum GAME_MODES {
@@ -1014,8 +1014,15 @@ const findNextAnswer = (): ChallengeAnswerData | "done" => {
     return "done";
   }
 
+  const currentElement = store.getState().persistedMap.elements[0] as ChallengeElement;
+  
+  const answers = currentElement.questionBlocks;
+
+  console.log(answers);
+
+
   // 2. Si l'index atteint ou dépasse la taille de la liste du niveau actuel
-  if (currentAnswerIndex >= arithmeticAnswers[currentChallengeLevel].length) {
+  if (currentAnswerIndex >= answers[currentChallengeLevel].questions.length) {
     currentChallengeLevel++; // On passe au niveau suivant
     currentAnswerIndex = 0;  // On remet l'index à zéro pour la nouvelle liste
 
@@ -1026,7 +1033,7 @@ const findNextAnswer = (): ChallengeAnswerData | "done" => {
   }
 
   // 3. On récupère la donnée à l'index actuel
-  const data = arithmeticAnswers[currentChallengeLevel][currentAnswerIndex];
+  const data = answers[currentChallengeLevel].questions[currentAnswerIndex];
 
   // 4. On prépare le terrain pour le prochain appel
   currentAnswerIndex++;

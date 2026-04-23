@@ -19,7 +19,7 @@ export interface ChallengeElement {
    name: string;
    id: string;
    topScore: string; 
-   questions: ChallengeQuestionsList;
+   questionBlocks: ChallengeQuestionsList;
    answeredQuestions: AnsweredChallengeQuestionsList;
 }
 
