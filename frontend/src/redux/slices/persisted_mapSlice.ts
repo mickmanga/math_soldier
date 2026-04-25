@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CHARACTER_ELEMENTS_NAMES, ELEMENT_TYPE, HERO_MODES, MapElement } from '../../types/map';
+import { CHARACTER_ELEMENTS_NAMES, ELEMENT_TYPE, HERO_MODES, MapElement, questionBlockType } from '../../types/map';
 
 export interface MapState {
   elements: Array<MapElement | null>;
@@ -19,6 +19,35 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [
+        {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
+      {
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+      "combien fait 10X4",
+       answer: "40",
+       validated: false
+     },
+     {
+      questionBlockType: questionBlockType.QCM, 
+      question: "combien fait 20X3",
+      answers: [],
+      pickedAnswerIndex: 0,
+      validated: false
+     },
+     
+    ]}, 
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+
   {
   type: ELEMENT_TYPE.challenge,
   id: "challenge-statistiques-01",
@@ -218,29 +247,19 @@ const initialState: MapState = {
     {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.elves_and_dragon},
     {type: ELEMENT_TYPE.character, id: "06", name: CHARACTER_ELEMENTS_NAMES.elves_and_dragon},
     null,
-    {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
-      {
-       question: "combien fait 10X4",
-       answer: "40",
-       validated: false
-     },
-     {
-      question: "combien fait 20X3",
-      answer: "60",
-      validated: false
-     },
-    ]},
     null,
     null,
     null,
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 100+100",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 100+100",
        answer: "200",
        validated: false
      },
      {
-      question: "combien fait 23+23",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 23+23",
       answer: "46",
       validated: false
      },
@@ -250,12 +269,14 @@ const initialState: MapState = {
     null,
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -274,12 +295,14 @@ const initialState: MapState = {
 
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -290,12 +313,14 @@ const initialState: MapState = {
     
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -305,12 +330,14 @@ const initialState: MapState = {
     null,
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -355,12 +382,14 @@ const initialState: MapState = {
     null,
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -451,12 +480,14 @@ const initialState: MapState = {
     {type: ELEMENT_TYPE.character, id: "02", name: CHARACTER_ELEMENTS_NAMES.golem_master},
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -465,12 +496,14 @@ const initialState: MapState = {
     null,
     {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
      },
      {
-      question: "combien fait 2+2",
+      questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
       answer: "4",
       validated: false
      },
@@ -481,12 +514,14 @@ const initialState: MapState = {
     {type: ELEMENT_TYPE.character, id: "02", name: CHARACTER_ELEMENTS_NAMES.golem_master},
     {type: ELEMENT_TYPE.form, id: "1234ER", questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
       },
       {
-       question: "combien fait 2+2",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
        answer: "4",
        validated: false
       },
@@ -495,12 +530,14 @@ const initialState: MapState = {
     {type: ELEMENT_TYPE.challenge, topScore: "D", id: "677e814577322467895fd17e"},  
     {type: ELEMENT_TYPE.form, id: "04", questionIndex: 0, formBlocks: [
       {
-       question: "combien fait 1+1",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 1+1",
        answer: "2",
        validated: false
       },
       {
-       question: "combien fait 2+2",
+       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
+"combien fait 2+2",
        answer: "4",
        validated: false
       },

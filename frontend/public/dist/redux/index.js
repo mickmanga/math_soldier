@@ -2356,6 +2356,33 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
+      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
+        {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
+          question: "combien fait 10X4",
+          answer: "40",
+          validated: false
+        },
+        {
+          questionBlockType: 1 /* QCM */,
+          question: "combien fait 20X3",
+          answers: [],
+          pickedAnswerIndex: 0,
+          validated: false
+        }
+      ] },
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
       {
         type: 0 /* challenge */,
         id: "challenge-statistiques-01",
@@ -2552,28 +2579,18 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       null,
-      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
-        {
-          question: "combien fait 10X4",
-          answer: "40",
-          validated: false
-        },
-        {
-          question: "combien fait 20X3",
-          answer: "60",
-          validated: false
-        }
-      ] },
       null,
       null,
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 100+100",
           answer: "200",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 23+23",
           answer: "46",
           validated: false
@@ -2584,11 +2601,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2607,11 +2626,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       { type: 2 /* character */, id: "06", name: 4 /* elves_and_dragon */ },
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2622,11 +2643,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2637,11 +2660,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2687,11 +2712,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2783,11 +2810,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       { type: 2 /* character */, id: "02", name: 0 /* golem_master */ },
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2797,11 +2826,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       null,
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2813,11 +2844,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       { type: 2 /* character */, id: "02", name: 0 /* golem_master */ },
       { type: 1 /* form */, id: "1234ER", questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false
@@ -2827,11 +2860,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       { type: 0 /* challenge */, topScore: "D", id: "677e814577322467895fd17e" },
       { type: 1 /* form */, id: "04", questionIndex: 0, formBlocks: [
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 1+1",
           answer: "2",
           validated: false
         },
         {
+          questionBlockType: 0 /* REGULAR_QUESTION */,
           question: "combien fait 2+2",
           answer: "4",
           validated: false

@@ -1,7 +1,7 @@
 import { addAnswer, ChallengeAnswerData, incrementAnswerIndex, setFoundAtIndex } from "./redux/slices/challengeSlice";
 import {addElementOnScreen, decreaseEndIndex, decreaseStartIndex, GOLEM_IDS, increaseEndIndex, increaseQuestionIndex, increaseStartIndex, removeElementFromElementsOnScreen, setElementsCreationBlocked, setEndIndex, setHeroMode, setStartIndex, updateCurrentIndex} from "./redux/slices/persisted_mapSlice";
 import {store } from "./redux/index";
-import { ChallengeElement, CHARACTER_ELEMENTS_NAMES, CharacterElement, ELEMENT_TYPE, FormBlock, FormElement, HERO_MODES, MapElement } from "./types/map";
+import { ChallengeElement, CHARACTER_ELEMENTS_NAMES, CharacterElement, ELEMENT_TYPE, FormBlock, FormElement, HERO_MODES, MapElement, questionBlockType } from "./types/map";
 import { setCurrentlyFinishingChallenge } from "./redux/slices/unpersisted_mapSlice";
 
 enum GAME_MODES {
@@ -36,14 +36,19 @@ const WORLDS = {
 
    cave: {
     name: 'cave',
-    mapLayers : [2,2.3]
+    mapLayers : [1.1,1.4]
   },
+
+  cave_2: {
+    name: 'cave_2',
+    mapLayers : [1.1,1.4]
+  }
 }
 
 
 let attackIndex = 0;
 
-let currentWorld = WORLDS.cave;
+let currentWorld = WORLDS.cave_2;
 
 let lastMapSetIndex = 1;
 
@@ -3201,6 +3206,11 @@ const updateFormElement = () => {
     }
 
     questionContainer.innerHTML = (currentForm as FormElement).formBlocks[currentFormIndex].question;
+
+    if((currentForm as FormElement).formBlocks[currentFormIndex].questionBlockType === questionBlockType.QCM) {
+       
+      
+    }
   } else {
     questionContainer.innerHTML = "";
   }

@@ -428,6 +428,25 @@ cinematic 2
 }
 
 
+#qcm_answers_container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+.qcm_answer_container {
+  height: 17.5%;
+  width: 100%;
+  cursor: pointer;
+}
+.qcm_answer_container:hover {
+  color: orange;
+}
+
+
 #quitChallenge {
   position: absolute;
    top: 88.5%;

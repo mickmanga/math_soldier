@@ -4,14 +4,28 @@ export type MapElement = FormElement | ChallengeElement | CharacterElement;
 export interface FormElement {
    type: ELEMENT_TYPE;
    id: string;
-   formBlocks: Array<FormBlock>;
+   formBlocks: Array<QcmFormBlock | RegularFormBlock>;
    questionIndex: number;
 }
 
+export enum questionBlockType {
+   REGULAR_QUESTION,
+   QCM
+}
+
 export interface FormBlock {
+   questionBlockType: questionBlockType;
    question: string;
-   answer: string;
    validated: boolean;
+}
+
+export interface QcmFormBlock extends FormBlock {
+   answers: Array<any>;
+   pickedAnswerIndex: number;
+}
+
+export interface RegularFormBlock extends FormBlock {
+   answer: string;
 }
 
 export interface ChallengeElement {
