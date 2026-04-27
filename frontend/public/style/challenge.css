@@ -77,6 +77,16 @@ audio {
   display: none;
 }
 
+#current_chapter {
+  position: absolute;
+  z-index: 2000;
+  height: 10%;
+  width: 20vw;
+  top: 87.5vh;
+  left: 40vw;
+  font-size: xx-large;
+}
+
 .hero_container_hard {
   --hero-img-height: 30vh;  
   --hero-img-height-to-width-ratio: 2;          
@@ -97,7 +107,7 @@ audio {
   bottom: 15.5vh;
   width: 31%;
   */
-  bottom: 26vh;
+  bottom: 16vh;
   width: 27.5%;
   left: 20vw;
   height: auto;
@@ -155,7 +165,7 @@ cinematic 2
 
 .hard_enemy_container {
   position: absolute;
-  bottom: 26vh;
+  bottom: 16vh;
   z-index: 2000;
   display: flex;
   justify-content: flex-start;
@@ -639,7 +649,7 @@ cinematic 2
   background: #8080806b;
   position: absolute;
   left: 15vw;
-  top: 80vh;
+  top: 86vh;
   z-index: 1020;
   display: flex;
   justify-content: space-between;

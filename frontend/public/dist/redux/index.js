@@ -2356,6 +2356,213 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   // src/redux/slices/persisted_mapSlice.ts
   var initialState2 = {
     elements: [
+      {
+        type: 0 /* challenge */,
+        id: "challenge-identite-inverse-01",
+        name: "D\xE9fi Identit\xE9 et Inversion",
+        topScore: "0",
+        questionBlocks: {
+          1: {
+            name: "Identit\xE9 additive",
+            questions: [
+              { value: "a + 0 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 additive : ajouter 0 \xE0 tout nombre r\xE9el laisse ce nombre inchang\xE9." },
+              { value: "L'identit\xE9 additive est le nombre 0.", true: true, explanation: "0 est l'unique \xE9l\xE9ment neutre de l'addition : il est le seul nombre qui, ajout\xE9 \xE0 a, redonne a." },
+              { value: "L'identit\xE9 additive est le nombre 1.", true: false, explanation: "1 est l'identit\xE9 multiplicative, pas additive. L'\xE9l\xE9ment neutre de l'addition est 0." },
+              { value: "(\u22126) + 0 = \u22126", true: true, explanation: "La propri\xE9t\xE9 s'applique aussi aux nombres n\xE9gatifs : ajouter 0 ne change pas la valeur." },
+              { value: "a + 0 = 0", true: false, explanation: "a + 0 = a, pas 0. L'identit\xE9 additive signifie que le nombre reste inchang\xE9, il ne devient pas 0." }
+            ]
+          },
+          2: {
+            name: "Identit\xE9 multiplicative",
+            questions: [
+              { value: "a \xD7 1 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 multiplicative : multiplier par 1 laisse tout nombre inchang\xE9." },
+              { value: "L'identit\xE9 multiplicative est le nombre 1.", true: true, explanation: "1 est l'unique \xE9l\xE9ment neutre de la multiplication : il est le seul nombre qui, multipli\xE9 par a, redonne a." },
+              { value: "L'identit\xE9 multiplicative est le nombre 0.", true: false, explanation: "0 est l'identit\xE9 additive. L'\xE9l\xE9ment neutre de la multiplication est 1." },
+              { value: "23 \xD7 1 = 23", true: true, explanation: "La propri\xE9t\xE9 s'applique \xE0 tout nombre r\xE9el, y compris les grands entiers." },
+              { value: "a \xD7 1 = 1", true: false, explanation: "a \xD7 1 = a, pas 1. Multiplier par 1 conserve la valeur du nombre, elle ne devient pas 1." }
+            ]
+          },
+          3: {
+            name: "Port\xE9e des propri\xE9t\xE9s d'identit\xE9",
+            questions: [
+              { value: "Ces propri\xE9t\xE9s s'appliquent \xE0 tous les nombres r\xE9els.", true: true, explanation: "Il n'existe aucune exception : les identit\xE9s additive et multiplicative fonctionnent pour absolument tous les r\xE9els." },
+              { value: "Ces propri\xE9t\xE9s s'appliquent aussi aux nombres 0 et 1.", true: true, explanation: "0 et 1 ne sont pas des exceptions : 0 + 0 = 0 et 1 \xD7 1 = 1 sont tous les deux valides." },
+              { value: "0 + 0 = 0", true: true, explanation: "La propri\xE9t\xE9 d'identit\xE9 additive appliqu\xE9e \xE0 0 lui-m\xEAme : 0 + 0 = 0, ce qui est correct." },
+              { value: "1 \xD7 1 = 1", true: true, explanation: "La propri\xE9t\xE9 d'identit\xE9 multiplicative appliqu\xE9e \xE0 1 lui-m\xEAme : 1 \xD7 1 = 1, ce qui est correct." },
+              { value: "L'identit\xE9 additive ne fonctionne pas pour les nombres n\xE9gatifs.", true: false, explanation: "Faux. La propri\xE9t\xE9 vaut pour tous les r\xE9els sans exception, y compris les n\xE9gatifs : (\u22125) + 0 = \u22125." }
+            ]
+          },
+          4: {
+            name: "Inverse additif",
+            questions: [
+              { value: "a + (\u2212a) = 0", true: true, explanation: "C'est la d\xE9finition de l'inverse additif : l'oppos\xE9 d'un nombre est celui qui, ajout\xE9 \xE0 ce nombre, donne 0." },
+              { value: "L'inverse additif de \u22128 est 8.", true: true, explanation: "(\u22128) + 8 = 0. L'oppos\xE9 d'un nombre n\xE9gatif est le nombre positif de m\xEAme valeur absolue." },
+              { value: "L'inverse additif de a est not\xE9 \u2212a.", true: true, explanation: "La notation \u2212a d\xE9signe l'oppos\xE9 de a, c'est-\xE0-dire son inverse additif." },
+              { value: "L'inverse additif de 5 est 1/5.", true: false, explanation: "1/5 est l'inverse multiplicatif de 5. L'inverse additif (oppos\xE9) de 5 est \u22125." },
+              { value: "Tout nombre r\xE9el poss\xE8de un inverse additif.", true: true, explanation: "Pour tout r\xE9el a, son oppos\xE9 \u2212a existe toujours et v\xE9rifie a + (\u2212a) = 0, sans aucune exception." }
+            ]
+          },
+          5: {
+            name: "Inverse multiplicatif",
+            questions: [
+              { value: "a \xD7 (1/a) = 1", true: true, explanation: "C'est la d\xE9finition de l'inverse multiplicatif : le r\xE9ciproque d'un nombre est celui qui, multipli\xE9 par ce nombre, donne 1." },
+              { value: "L'inverse multiplicatif de a est not\xE9 1/a.", true: true, explanation: "La notation 1/a d\xE9signe le r\xE9ciproque de a, c'est-\xE0-dire son inverse multiplicatif." },
+              { value: "L'inverse multiplicatif de 0 existe.", true: false, explanation: "L'inverse de 0 n'est pas d\xE9fini car diviser par 0 est impossible. C'est la seule exception \xE0 cette propri\xE9t\xE9." },
+              { value: "L'inverse multiplicatif de \u22122/3 est \u22123/2.", true: true, explanation: "(\u22122/3) \xD7 (\u22123/2) = 1. Pour trouver le r\xE9ciproque d'une fraction, on inverse num\xE9rateur et d\xE9nominateur." },
+              { value: "Tout nombre r\xE9el poss\xE8de un inverse multiplicatif.", true: false, explanation: "Presque : tous les r\xE9els sauf 0 poss\xE8dent un inverse multiplicatif. 0 est la seule exception." }
+            ]
+          },
+          6: {
+            name: "Confusions oppos\xE9 / r\xE9ciproque",
+            questions: [
+              { value: "L'oppos\xE9 de 3 est \u22123.", true: true, explanation: "3 + (\u22123) = 0. L'oppos\xE9 (inverse additif) de 3 est bien \u22123." },
+              { value: "Le r\xE9ciproque de 3 est \u22123.", true: false, explanation: "\u22123 est l'oppos\xE9 de 3, pas son r\xE9ciproque. Le r\xE9ciproque (inverse multiplicatif) de 3 est 1/3." },
+              { value: "L'oppos\xE9 et le r\xE9ciproque d'un nombre sont toujours diff\xE9rents.", true: false, explanation: "Pour a = \u22121, l'oppos\xE9 est 1 et le r\xE9ciproque est aussi \u22121. Ce n'est pas syst\xE9matiquement diff\xE9rent." },
+              { value: "L'inverse additif de a est 1/a.", true: false, explanation: "1/a est l'inverse multiplicatif. L'inverse additif de a est \u2212a." },
+              { value: "Le r\xE9ciproque de 1/4 est 4.", true: true, explanation: "(1/4) \xD7 4 = 1. Pour trouver le r\xE9ciproque d'une fraction, on inverse num\xE9rateur et d\xE9nominateur : 1/(1/4) = 4." }
+            ]
+          },
+          7: {
+            name: "Pi\xE8ges fr\xE9quents",
+            questions: [
+              { value: "L'inverse additif de 0 est 0.", true: true, explanation: "0 + 0 = 0. L'oppos\xE9 de 0 est 0 lui-m\xEAme, ce qui est coh\xE9rent avec la d\xE9finition." },
+              { value: "L'identit\xE9 multiplicative fonctionne pour les nombres n\xE9gatifs.", true: true, explanation: "(\u22126) \xD7 1 = \u22126. La propri\xE9t\xE9 vaut pour tous les r\xE9els sans exception, y compris les n\xE9gatifs." },
+              { value: "L'inverse multiplicatif de 1 est 1.", true: true, explanation: "1 \xD7 1 = 1. Le r\xE9ciproque de 1 est 1 lui-m\xEAme." },
+              { value: "L'inverse multiplicatif de \u22121 est 1.", true: false, explanation: "(\u22121) \xD7 (\u22121) = 1. Le r\xE9ciproque de \u22121 est \u22121 lui-m\xEAme, pas 1." },
+              { value: "a + 0 = a est valide m\xEAme si a = 0.", true: true, explanation: "0 + 0 = 0. La propri\xE9t\xE9 d'identit\xE9 additive ne fait aucune exception, m\xEAme pour a = 0." }
+            ]
+          },
+          8: {
+            name: "R\xE9visions globales",
+            questions: [
+              { value: "0 est l'\xE9l\xE9ment neutre de l'addition.", true: true, explanation: "a + 0 = a pour tout r\xE9el a. 0 est l'unique identit\xE9 additive." },
+              { value: "1 est l'\xE9l\xE9ment neutre de la multiplication.", true: true, explanation: "a \xD7 1 = a pour tout r\xE9el a. 1 est l'unique identit\xE9 multiplicative." },
+              { value: "L'inverse additif annule le nombre en donnant 0.", true: true, explanation: "a + (\u2212a) = 0. L'oppos\xE9 d'un nombre est pr\xE9cis\xE9ment celui qui, ajout\xE9 \xE0 lui, produit l'identit\xE9 additive 0." },
+              { value: "L'inverse multiplicatif annule le nombre en donnant 0.", true: false, explanation: "L'inverse multiplicatif donne 1, pas 0. a \xD7 (1/a) = 1. C'est l'identit\xE9 multiplicative qui est 1." },
+              { value: "0 est la seule exception \xE0 la propri\xE9t\xE9 d'inverse multiplicatif.", true: true, explanation: "Tous les r\xE9els sauf 0 ont un r\xE9ciproque. 0 est exclu car 1/0 n'est pas d\xE9fini." }
+            ]
+          }
+        },
+        answeredQuestions: {
+          1: { name: "Identit\xE9 additive", questions: [] },
+          2: { name: "Identit\xE9 multiplicative", questions: [] },
+          3: { name: "Port\xE9e des propri\xE9t\xE9s d'identit\xE9", questions: [] },
+          4: { name: "Inverse additif", questions: [] },
+          5: { name: "Inverse multiplicatif", questions: [] },
+          6: { name: "Confusions oppos\xE9 / r\xE9ciproque", questions: [] },
+          7: { name: "Pi\xE8ges fr\xE9quents", questions: [] },
+          8: { name: "R\xE9visions globales", questions: [] }
+        }
+      },
+      {
+        type: 0 /* challenge */,
+        id: "challenge-statistiques-01",
+        name: "D\xE9fi Statistiques et Pourcentages",
+        topScore: "0",
+        questionBlocks: {
+          1: {
+            name: "D\xE9finitions fondamentales",
+            questions: [
+              { value: "Moyenne : somme divis\xE9e par le nombre total.", true: true, explanation: "C'est la d\xE9finition exacte de la moyenne arithm\xE9tique : le total divis\xE9 par l'effectif." },
+              { value: "M\xE9diane : valeur centrale des donn\xE9es ordonn\xE9es.", true: true, explanation: "La m\xE9diane est le point milieu qui s\xE9pare une s\xE9rie ordonn\xE9e en deux groupes \xE9gaux." },
+              { value: "Pourcentage : proportion sur 10.", true: false, explanation: "Un pourcentage est une proportion calcul\xE9e sur une base de 100, pas de 10." },
+              { value: "Mode : valeur la plus fr\xE9quente.", true: true, explanation: "Le mode correspond \xE0 la valeur qui poss\xE8de le plus grand effectif dans une s\xE9rie." },
+              { value: "\xC9tendue : plus grande valeur moins la plus petite.", true: true, explanation: "L'\xE9tendue mesure l'\xE9cart total entre les deux extr\xEAmes d'une s\xE9rie de donn\xE9es." }
+            ]
+          },
+          2: {
+            name: "R\xE8gles des effectifs pairs et impairs",
+            questions: [
+              { value: "M\xE9diane (nombre impair) : valeur du milieu.", true: true, explanation: "Avec un effectif impair, la m\xE9diane correspond pr\xE9cis\xE9ment \xE0 la valeur situ\xE9e \xE0 la position centrale." },
+              { value: "M\xE9diane (nombre pair) : moyenne des valeurs centrales.", true: true, explanation: "Avec un effectif pair, on calcule la moyenne entre les deux valeurs situ\xE9es au centre pour obtenir la m\xE9diane." },
+              { value: "Moyenne : diff\xE9rence entre la plus grande et petite valeur.", true: false, explanation: "Cette d\xE9finition correspond \xE0 l'\xE9tendue, pas \xE0 la moyenne." },
+              { value: "Pourcentage : proportion sur 100.", true: true, explanation: "Le mot 'pour cent' signifie litt\xE9ralement une fraction de cent." },
+              { value: "\xC9tendue : donne une id\xE9e de la dispersion.", true: true, explanation: "Bien que simple, l'\xE9tendue est le premier indicateur pour voir comment les donn\xE9es sont \xE9tal\xE9es." }
+            ]
+          },
+          3: {
+            name: "Utilit\xE9 et calculs",
+            questions: [
+              { value: "Pourcentages : comparent des fractions de quantit\xE9.", true: true, explanation: "Ils permettent de mettre sur une m\xEAme base (100) des quantit\xE9s initialement diff\xE9rentes pour les comparer." },
+              { value: "Pourcentage : se calcule en multipliant par 100.", true: true, explanation: "Le passage d'un ratio d\xE9cimal au pourcentage se fait par une multiplication par 100." },
+              { value: "Mode : se calcule en divisant la somme totale.", true: false, explanation: "C'est le calcul de la moyenne. Le mode se trouve par observation des fr\xE9quences." },
+              { value: "Moyenne arithm\xE9tique : somme de toutes les valeurs divis\xE9e.", true: true, explanation: "C'est la proc\xE9dure standard pour trouver la valeur moyenne d'un ensemble." },
+              { value: "\xC9tendue : valeur centrale des donn\xE9es.", true: false, explanation: "La valeur centrale est la m\xE9diane. L'\xE9tendue est une mesure de l'\xE9cart entre les extr\xEAmes." }
+            ]
+          },
+          4: {
+            name: "Pi\xE8ges fr\xE9quents",
+            questions: [
+              { value: "M\xE9diane : valeur la plus fr\xE9quente.", true: false, explanation: "La valeur la plus fr\xE9quente est le mode. La m\xE9diane est la valeur de position centrale." },
+              { value: "\xC9tendue : somme de toutes les valeurs.", true: false, explanation: "L'\xE9tendue est une diff\xE9rence (Max - Min), pas une somme." },
+              { value: "Nombre pair : la m\xE9diane moyenne les deux centres.", true: true, explanation: "C'est la m\xE9thode conventionnelle lorsqu'il n'y a pas de valeur centrale unique." },
+              { value: "Pourcentage : exprime une proportion sur 100.", true: true, explanation: "C'est la d\xE9finition fondamentale utilis\xE9e en math\xE9matiques et en statistiques." },
+              { value: "Mode : valeur du milieu d'un nombre impair.", true: false, explanation: "C'est la m\xE9diane qui occupe cette position. Le mode peut \xEAtre n'importe quelle valeur r\xE9currente." }
+            ]
+          },
+          5: {
+            name: "Confusions courantes",
+            questions: [
+              { value: "Pourcentage : proportion sur 1000.", true: false, explanation: "Une proportion sur 1000 est un 'pour mille' (\u2030), pas un pourcentage." },
+              { value: "Nombre impair : la moyenne est au milieu.", true: false, explanation: "La position centrale appartient \xE0 la m\xE9diane. La moyenne d\xE9pend de la valeur num\xE9rique de tous les \xE9l\xE9ments." },
+              { value: "\xC9tendue : \xE9cart entre la plus grande et la plus petite valeur.", true: true, explanation: "C'est la mesure de la largeur totale de l'\xE9ventail des donn\xE9es." },
+              { value: "Valeur centrale des donn\xE9es ordonn\xE9es : c'est la m\xE9diane.", true: true, explanation: "Une fois les donn\xE9es tri\xE9es, la valeur du milieu est bien la m\xE9diane." },
+              { value: "Mode : somme divis\xE9e par le nombre total.", true: false, explanation: "Cette op\xE9ration d\xE9finit la moyenne arithm\xE9tique." }
+            ]
+          },
+          6: {
+            name: "Proportions et partages",
+            questions: [
+              { value: "M\xE9diane : compare des fractions de quantit\xE9.", true: false, explanation: "C'est le r\xF4le des pourcentages. La m\xE9diane indique une position de partage." },
+              { value: "Nombre pair : l'\xE9tendue est la moyenne des centres.", true: false, explanation: "Ceci est la m\xE9thode pour trouver la m\xE9diane d'une s\xE9rie paire." },
+              { value: "La valeur apparaissant le plus est le mode.", true: true, explanation: "C'est la d\xE9finition m\xEAme du caract\xE8re modal d'une s\xE9rie statistique." },
+              { value: "Proportion sur 100 : c'est un pourcentage.", true: true, explanation: "C'est la d\xE9finition standard d'un taux de pourcentage." },
+              { value: "Moyenne : somme totale divis\xE9e par le nombre.", true: true, explanation: "Formule classique de la moyenne de n'importe quel groupe de nombres." }
+            ]
+          },
+          7: {
+            name: "Dispersion et positions",
+            questions: [
+              { value: "\xC9tendue : se calcule en multipliant par 100.", true: false, explanation: "La multiplication par 100 sert au calcul du pourcentage, pas de l'\xE9tendue." },
+              { value: "Dispersion des donn\xE9es : indiqu\xE9e par l'\xE9tendue.", true: true, explanation: "L'\xE9tendue est l'indicateur de dispersion le plus simple \xE0 calculer." },
+              { value: "Nombre impair : l'\xE9tendue est au milieu.", true: false, explanation: "L'\xE9tendue n'est pas une position mais une distance. C'est la m\xE9diane qui est au milieu." },
+              { value: "Valeur du milieu (impair) : c'est la m\xE9diane.", true: true, explanation: "D\xE9finition structurelle de la m\xE9diane pour une s\xE9rie \xE0 effectif impair." },
+              { value: "Mode : exprime une proportion sur 100.", true: false, explanation: "Le mode est une valeur d'observation, pas un ratio de proportion." }
+            ]
+          },
+          8: {
+            name: "Pr\xE9cisions sur la dispersion",
+            questions: [
+              { value: "Moyenne : indique la dispersion des donn\xE9es.", true: false, explanation: "La moyenne est un indicateur de tendance centrale, pas de dispersion." },
+              { value: "M\xE9diane : n\xE9cessite des donn\xE9es ordonn\xE9es.", true: true, explanation: "On ne peut pas identifier le milieu d'une s\xE9rie si les donn\xE9es ne sont pas tri\xE9es." },
+              { value: "Mode : diff\xE9rence entre la plus grande et petite valeur.", true: false, explanation: "Ceci d\xE9finit l'\xE9tendue." },
+              { value: "Pourcentage : proportion sur 50.", true: false, explanation: "Le pourcentage se r\xE9f\xE8re toujours \xE0 une base de 100." },
+              { value: "Moyenne arithm\xE9tique : somme divis\xE9e par le nombre d'\xE9l\xE9ments.", true: true, explanation: "C'est la proc\xE9dure correcte pour obtenir la valeur moyenne d'un ensemble." }
+            ]
+          },
+          9: {
+            name: "R\xE9visions globales",
+            questions: [
+              { value: "Nombre pair : le mode est la moyenne des centres.", true: false, explanation: "C'est la m\xE9diane qui se calcule ainsi. Le mode reste la valeur la plus fr\xE9quente." },
+              { value: "Comparer des fractions : utilit\xE9 des pourcentages.", true: true, explanation: "Leur base commune de 100 facilite grandement la comparaison entre diff\xE9rents groupes." },
+              { value: "\xC9tendue : valeur la plus fr\xE9quente.", true: false, explanation: "La valeur la plus fr\xE9quente est le mode. L'\xE9tendue est la plage de valeurs (Max-Min)." },
+              { value: "M\xE9diane : calculable sans ordonner les donn\xE9es.", true: false, explanation: "L'ordre est indispensable pour identifier physiquement ou math\xE9matiquement le centre." },
+              { value: "Fraction multipli\xE9e par 100 : donne souvent un pourcentage.", true: true, explanation: "C'est la transformation classique d'un ratio en forme de pourcentage." }
+            ]
+          }
+        },
+        answeredQuestions: {
+          1: { name: "D\xE9finitions fondamentales", questions: [] },
+          2: { name: "R\xE8gles des effectifs pairs et impairs", questions: [] },
+          3: { name: "Utilit\xE9 et calculs", questions: [] },
+          4: { name: "Pi\xE8ges fr\xE9quents", questions: [] },
+          5: { name: "Confusions courantes", questions: [] },
+          6: { name: "Proportions et partages", questions: [] },
+          7: { name: "Dispersion et positions", questions: [] },
+          8: { name: "Pr\xE9cisions sur la dispersion", questions: [] },
+          9: { name: "R\xE9visions globales", questions: [] }
+        }
+      },
       { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
         {
           questionBlockType: 0 /* REGULAR_QUESTION */,
@@ -2365,7 +2572,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         },
         {
           questionBlockType: 1 /* QCM */,
-          question: "combien fait 20X3",
+          question: "laquelle de ces affirmations est correcte?",
           answers: [],
           pickedAnswerIndex: 0,
           validated: false

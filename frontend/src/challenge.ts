@@ -42,13 +42,17 @@ const WORLDS = {
   cave_2: {
     name: 'cave_2',
     mapLayers : [1.1,1.4]
+  },
+  orcs_realm: {
+    name: 'orcs_realm',
+    mapLayers : [1.1,1.4]
   }
 }
 
 
 let attackIndex = 0;
 
-let currentWorld = WORLDS.cave_2;
+let currentWorld = WORLDS.orcs_realm;
 
 let lastMapSetIndex = 1;
 
@@ -1013,6 +1017,24 @@ let arithmeticAnswers = {
   ]
 };
 
+const shuffleChallengeQuestions = () => {
+
+    const challenge = store.getState().persistedMap.elements[0] as ChallengeElement;
+
+  const copy = JSON.parse(JSON.stringify(challenge));
+
+  for (const blockKey in copy.questionBlocks) {
+    const questions = copy.questionBlocks[blockKey].questions;
+    for (let i = questions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [questions[i], questions[j]] = [questions[j], questions[i]];
+    }
+  }
+
+  return copy;
+}
+
+let currentChallengeElement = shuffleChallengeQuestions();
 
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
   // 1. On vérifie si on a dépassé le dernier niveau (ici 9)
@@ -1022,15 +1044,22 @@ const findNextAnswer = (): ChallengeAnswerData | "done" => {
 
   const currentElement = store.getState().persistedMap.elements[0] as ChallengeElement;
   
-  const answers = currentElement.questionBlocks;
+  const answers = currentChallengeElement.questionBlocks;
 
-  console.log(answers);
+  const currentChapterContainer = document.getElementById("current_chapter")!;
+
+  currentChapterContainer.innerHTML = answers[currentChallengeLevel].name;
 
 
   // 2. Si l'index atteint ou dépasse la taille de la liste du niveau actuel
   if (currentAnswerIndex >= answers[currentChallengeLevel].questions.length) {
+
+
     currentChallengeLevel++; // On passe au niveau suivant
     currentAnswerIndex = 0;  // On remet l'index à zéro pour la nouvelle liste
+
+
+  currentChapterContainer.innerHTML = answers[currentChallengeLevel].name;
 
     // On revérifie si on a terminé le jeu après avoir augmenté le niveau
     if (currentChallengeLevel > 9) {
@@ -1038,14 +1067,13 @@ const findNextAnswer = (): ChallengeAnswerData | "done" => {
     }
   }
 
-  // 3. On récupère la donnée à l'index actuel
   const data = answers[currentChallengeLevel].questions[currentAnswerIndex];
 
-  // 4. On prépare le terrain pour le prochain appel
   currentAnswerIndex++;
 
   return data;
 }
+
 
 
 const Grades = {
@@ -3159,8 +3187,11 @@ const clearEnemy = (enemy: EnemyInterface) => {
 };
 
 const destroyEnemy = (enemy: EnemyInterface, delay = true) => {
+
+  if(ennemiesOnScreen.length === 1){
+     clearAndHideAnswerDataContainer();
+  };
   
-  clearAndHideAnswerDataContainer();
   heroInTheRedZone = false;
 
   const enemyDestructionAndRevivalCallback = () => {
@@ -3208,8 +3239,13 @@ const updateFormElement = () => {
     questionContainer.innerHTML = (currentForm as FormElement).formBlocks[currentFormIndex].question;
 
     if((currentForm as FormElement).formBlocks[currentFormIndex].questionBlockType === questionBlockType.QCM) {
-       
-      
+      document.getElementById("formAnswerInput")!.style.display = "none";
+      document.getElementById("qcm_answers_container")!.style.display = "flex";
+
+    } else {
+      document.getElementById("formAnswerInput")!.style.display = "flex";
+      document.getElementById("qcm_answers_container")!.style.display = "none";
+
     }
   } else {
     questionContainer.innerHTML = "";
