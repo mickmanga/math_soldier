@@ -2363,7 +2363,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         topScore: "0",
         questionBlocks: {
           1: {
-            name: "Identit\xE9 additive",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 1 /5 : Identit\xE9s additives",
             questions: [
               { value: "a + 0 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 additive : ajouter 0 \xE0 tout nombre r\xE9el laisse ce nombre inchang\xE9." },
               { value: "L'identit\xE9 additive est le nombre 0.", true: true, explanation: "0 est l'unique \xE9l\xE9ment neutre de l'addition : il est le seul nombre qui, ajout\xE9 \xE0 a, redonne a." },
@@ -2373,7 +2373,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           2: {
-            name: "Identit\xE9 multiplicative",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 2 /5 : Identit\xE9s multiplicatives",
             questions: [
               { value: "a \xD7 1 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 multiplicative : multiplier par 1 laisse tout nombre inchang\xE9." },
               { value: "L'identit\xE9 multiplicative est le nombre 1.", true: true, explanation: "1 est l'unique \xE9l\xE9ment neutre de la multiplication : il est le seul nombre qui, multipli\xE9 par a, redonne a." },
@@ -2383,7 +2383,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           3: {
-            name: "Port\xE9e des propri\xE9t\xE9s d'identit\xE9",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 3 /5 : Port\xE9e des propri\xE9t\xE9s d'identit\xE9",
             questions: [
               { value: "Ces propri\xE9t\xE9s s'appliquent \xE0 tous les nombres r\xE9els.", true: true, explanation: "Il n'existe aucune exception : les identit\xE9s additive et multiplicative fonctionnent pour absolument tous les r\xE9els." },
               { value: "Ces propri\xE9t\xE9s s'appliquent aussi aux nombres 0 et 1.", true: true, explanation: "0 et 1 ne sont pas des exceptions : 0 + 0 = 0 et 1 \xD7 1 = 1 sont tous les deux valides." },
@@ -2393,7 +2393,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           4: {
-            name: "Inverse additif",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 4 /5 : Inverse additif",
             questions: [
               { value: "a + (\u2212a) = 0", true: true, explanation: "C'est la d\xE9finition de l'inverse additif : l'oppos\xE9 d'un nombre est celui qui, ajout\xE9 \xE0 ce nombre, donne 0." },
               { value: "L'inverse additif de \u22128 est 8.", true: true, explanation: "(\u22128) + 8 = 0. L'oppos\xE9 d'un nombre n\xE9gatif est le nombre positif de m\xEAme valeur absolue." },
@@ -2403,7 +2403,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           5: {
-            name: "Inverse multiplicatif",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 5 /5 : Inverse multiplicatif",
             questions: [
               { value: "a \xD7 (1/a) = 1", true: true, explanation: "C'est la d\xE9finition de l'inverse multiplicatif : le r\xE9ciproque d'un nombre est celui qui, multipli\xE9 par ce nombre, donne 1." },
               { value: "L'inverse multiplicatif de a est not\xE9 1/a.", true: true, explanation: "La notation 1/a d\xE9signe le r\xE9ciproque de a, c'est-\xE0-dire son inverse multiplicatif." },
@@ -2563,21 +2563,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           9: { name: "R\xE9visions globales", questions: [] }
         }
       },
-      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
-        {
-          questionBlockType: 0 /* REGULAR_QUESTION */,
-          question: "combien fait 10X4",
-          answer: "40",
-          validated: false
-        },
-        {
-          questionBlockType: 1 /* QCM */,
-          question: "laquelle de ces affirmations est correcte?",
-          answers: [],
-          pickedAnswerIndex: 0,
-          validated: false
-        }
-      ] },
       null,
       null,
       null,

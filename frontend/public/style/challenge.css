@@ -81,9 +81,9 @@ audio {
   position: absolute;
   z-index: 2000;
   height: 10%;
-  width: 20vw;
+  width: 40vw;
   top: 87.5vh;
-  left: 40vw;
+  left: 22vw;
   font-size: xx-large;
 }
 

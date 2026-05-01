@@ -18,15 +18,15 @@ export enum GOLEM_IDS {
 }
 
 const initialState: MapState = {
-  elements: [
+  elements: [ 
     {
   type: ELEMENT_TYPE.challenge,
   id: "challenge-identite-inverse-01",
   name: "Défi Identité et Inversion",
   topScore: "0",
   questionBlocks: {
-    1: {
-      name: "Identité additive",
+    1: { 
+      name: "Prérequis > Nombres réels > Challenge 8 (identités) > Niveau 1 /5 : Identités additives",
       questions: [
         { value: "a + 0 = a", true: true, explanation: "C'est la définition exacte de la propriété d'identité additive : ajouter 0 à tout nombre réel laisse ce nombre inchangé." },
         { value: "L'identité additive est le nombre 0.", true: true, explanation: "0 est l'unique élément neutre de l'addition : il est le seul nombre qui, ajouté à a, redonne a." },
@@ -36,7 +36,7 @@ const initialState: MapState = {
       ]
     },
     2: {
-      name: "Identité multiplicative",
+      name: "Prérequis > Nombres réels > Challenge 8 (identités) > Niveau 2 /5 : Identités multiplicatives",
       questions: [
         { value: "a × 1 = a", true: true, explanation: "C'est la définition exacte de la propriété d'identité multiplicative : multiplier par 1 laisse tout nombre inchangé." },
         { value: "L'identité multiplicative est le nombre 1.", true: true, explanation: "1 est l'unique élément neutre de la multiplication : il est le seul nombre qui, multiplié par a, redonne a." },
@@ -46,7 +46,7 @@ const initialState: MapState = {
       ]
     },
     3: {
-      name: "Portée des propriétés d'identité",
+      name: "Prérequis > Nombres réels > Challenge 8 (identités) > Niveau 3 /5 : Portée des propriétés d'identité",
       questions: [
         { value: "Ces propriétés s'appliquent à tous les nombres réels.", true: true, explanation: "Il n'existe aucune exception : les identités additive et multiplicative fonctionnent pour absolument tous les réels." },
         { value: "Ces propriétés s'appliquent aussi aux nombres 0 et 1.", true: true, explanation: "0 et 1 ne sont pas des exceptions : 0 + 0 = 0 et 1 × 1 = 1 sont tous les deux valides." },
@@ -56,7 +56,7 @@ const initialState: MapState = {
       ]
     },
     4: {
-      name: "Inverse additif",
+      name: "Prérequis > Nombres réels > Challenge 8 (identités) > Niveau 4 /5 : Inverse additif",
       questions: [
         { value: "a + (−a) = 0", true: true, explanation: "C'est la définition de l'inverse additif : l'opposé d'un nombre est celui qui, ajouté à ce nombre, donne 0." },
         { value: "L'inverse additif de −8 est 8.", true: true, explanation: "(−8) + 8 = 0. L'opposé d'un nombre négatif est le nombre positif de même valeur absolue." },
@@ -66,7 +66,7 @@ const initialState: MapState = {
       ]
     },
     5: {
-      name: "Inverse multiplicatif",
+      name: "Prérequis > Nombres réels > Challenge 8 (identités) > Niveau 5 /5 : Inverse multiplicatif",
       questions: [
         { value: "a × (1/a) = 1", true: true, explanation: "C'est la définition de l'inverse multiplicatif : le réciproque d'un nombre est celui qui, multiplié par ce nombre, donne 1." },
         { value: "L'inverse multiplicatif de a est noté 1/a.", true: true, explanation: "La notation 1/a désigne le réciproque de a, c'est-à-dire son inverse multiplicatif." },
@@ -229,21 +229,7 @@ const initialState: MapState = {
   
 
 
-        {type: ELEMENT_TYPE.form, id: GOLEM_IDS.golem2.toString(), questionIndex: 0, formBlocks: [
-      {
-       questionBlockType: questionBlockType.REGULAR_QUESTION, question:
-      "combien fait 10X4",
-       answer: "40",
-       validated: false
-     },
-     {
-      questionBlockType: questionBlockType.QCM, 
-      question: "laquelle de ces affirmations est correcte?",
-      answers: [],
-      pickedAnswerIndex: 0,
-      validated: false
-     },
-    ]}, 
+
     null,
     null,
     null,

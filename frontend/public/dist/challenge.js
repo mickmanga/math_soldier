@@ -2372,7 +2372,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         topScore: "0",
         questionBlocks: {
           1: {
-            name: "Identit\xE9 additive",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 1 /5 : Identit\xE9s additives",
             questions: [
               { value: "a + 0 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 additive : ajouter 0 \xE0 tout nombre r\xE9el laisse ce nombre inchang\xE9." },
               { value: "L'identit\xE9 additive est le nombre 0.", true: true, explanation: "0 est l'unique \xE9l\xE9ment neutre de l'addition : il est le seul nombre qui, ajout\xE9 \xE0 a, redonne a." },
@@ -2382,7 +2382,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           2: {
-            name: "Identit\xE9 multiplicative",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 2 /5 : Identit\xE9s multiplicatives",
             questions: [
               { value: "a \xD7 1 = a", true: true, explanation: "C'est la d\xE9finition exacte de la propri\xE9t\xE9 d'identit\xE9 multiplicative : multiplier par 1 laisse tout nombre inchang\xE9." },
               { value: "L'identit\xE9 multiplicative est le nombre 1.", true: true, explanation: "1 est l'unique \xE9l\xE9ment neutre de la multiplication : il est le seul nombre qui, multipli\xE9 par a, redonne a." },
@@ -2392,7 +2392,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           3: {
-            name: "Port\xE9e des propri\xE9t\xE9s d'identit\xE9",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 3 /5 : Port\xE9e des propri\xE9t\xE9s d'identit\xE9",
             questions: [
               { value: "Ces propri\xE9t\xE9s s'appliquent \xE0 tous les nombres r\xE9els.", true: true, explanation: "Il n'existe aucune exception : les identit\xE9s additive et multiplicative fonctionnent pour absolument tous les r\xE9els." },
               { value: "Ces propri\xE9t\xE9s s'appliquent aussi aux nombres 0 et 1.", true: true, explanation: "0 et 1 ne sont pas des exceptions : 0 + 0 = 0 et 1 \xD7 1 = 1 sont tous les deux valides." },
@@ -2402,7 +2402,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           4: {
-            name: "Inverse additif",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 4 /5 : Inverse additif",
             questions: [
               { value: "a + (\u2212a) = 0", true: true, explanation: "C'est la d\xE9finition de l'inverse additif : l'oppos\xE9 d'un nombre est celui qui, ajout\xE9 \xE0 ce nombre, donne 0." },
               { value: "L'inverse additif de \u22128 est 8.", true: true, explanation: "(\u22128) + 8 = 0. L'oppos\xE9 d'un nombre n\xE9gatif est le nombre positif de m\xEAme valeur absolue." },
@@ -2412,7 +2412,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
             ]
           },
           5: {
-            name: "Inverse multiplicatif",
+            name: "Pr\xE9requis > Nombres r\xE9els > Challenge 8 (identit\xE9s) > Niveau 5 /5 : Inverse multiplicatif",
             questions: [
               { value: "a \xD7 (1/a) = 1", true: true, explanation: "C'est la d\xE9finition de l'inverse multiplicatif : le r\xE9ciproque d'un nombre est celui qui, multipli\xE9 par ce nombre, donne 1." },
               { value: "L'inverse multiplicatif de a est not\xE9 1/a.", true: true, explanation: "La notation 1/a d\xE9signe le r\xE9ciproque de a, c'est-\xE0-dire son inverse multiplicatif." },
@@ -2572,21 +2572,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           9: { name: "R\xE9visions globales", questions: [] }
         }
       },
-      { type: 1 /* form */, id: 1 /* golem2 */.toString(), questionIndex: 0, formBlocks: [
-        {
-          questionBlockType: 0 /* REGULAR_QUESTION */,
-          question: "combien fait 10X4",
-          answer: "40",
-          validated: false
-        },
-        {
-          questionBlockType: 1 /* QCM */,
-          question: "laquelle de ces affirmations est correcte?",
-          answers: [],
-          pickedAnswerIndex: 0,
-          validated: false
-        }
-      ] },
       null,
       null,
       null,
@@ -3715,7 +3700,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     },
     cave: {
       name: "cave",
-      mapLayers: [1.1, 1.4]
+      mapLayers: [1.2, 1.45]
     },
     cave_2: {
       name: "cave_2",
@@ -3723,10 +3708,14 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     },
     orcs_realm: {
       name: "orcs_realm",
-      mapLayers: [1.1, 1.4]
+      mapLayers: [1.5, 1.8]
     }
   };
+  var bonusSpeed = 1;
+  var bonusSpeedIncreaseIndex = 1;
   var attackIndex = 0;
+  var currentChallengeLevel = 1;
+  var currentAnswerIndex = 0;
   var currentWorld = WORLDS.orcs_realm;
   var lastMapSetIndex = 1;
   var remainingTimeBeforeNextOpponentApparitionInMs = 5e3;
@@ -3758,8 +3747,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var specialMoveIndicator = document.getElementById("special_move_indicator");
   var specialMoveTimer = document.getElementById("special_move_timer");
   var extendedFormContainer = document.getElementById("extended_form_container");
+  var currentChapterContainer = document.getElementById("current_chapter");
   var lightningImg = document.getElementById("lightning_img");
-  var ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 60;
+  var ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 40;
   var ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS = 66;
   var CAMERA_SUPER_SPEED_MULTIPLICATOR = 4;
   var heroContactPointContainerRatio = 0.3;
@@ -3962,13 +3952,12 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     return copy;
   };
   var currentChallengeElement = shuffleChallengeQuestions();
+  currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
   var findNextAnswer = () => {
     if (currentChallengeLevel > 9) {
       return "done";
     }
-    const currentElement = store.getState().persistedMap.elements[0];
     const answers = currentChallengeElement.questionBlocks;
-    const currentChapterContainer = document.getElementById("current_chapter");
     currentChapterContainer.innerHTML = answers[currentChallengeLevel].name;
     if (currentAnswerIndex >= answers[currentChallengeLevel].questions.length) {
       currentChallengeLevel++;
@@ -4680,7 +4669,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const mapSet = MAP_SETS[mapSetIndex];
     for (let i = 0; i < mapSet.maps.length; i++) {
       const map = mapSet.maps[i];
-      const addedPixelsPerFrame = (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * mapSet.velocity * (transformed ? 1.5 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4;
+      const addedPixelsPerFrame = (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * mapSet.velocity * (transformed ? 1.5 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4 * bonusSpeed;
       map.style.left = `${map.getBoundingClientRect().left + diff * addedPixelsPerFrame}px`;
     }
     requestAnimationFrame(() => moveCamera(direction, currentFrameTimeStamp, mapSetIndex));
@@ -4801,7 +4790,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const newExecutionTimeStamp = Date.now();
     if ((animationId === 3 /* hero_run */ || animationId === 7 /* hero_walk_left */ || animationId === 6 /* hero_walk_right */ || animationId === 10 /* hero_idle */ || animationId === 13 /* hero_teleportation */ || animationId === 12 /* hero_special_attack */ || animationId === 11 /* hero_second_idle */ || animationId === 9 /* hero_death */ || animationId === 89 /* lightning */ || animationId === 34 /* hammer_opponent_idle */ || animationId === 39 /* hammer_opponent_death */ || animationId === 62 /* witch_opponent_death */ || animationId === 63 /* witch_opponent_death_from_special_attack */ || animationId === 36 /* hammer_opponent_attack */ || animationId === 37 /* hammer_opponent_special_attack */ || animationId === 38 /* hammer_opponent_special_attack2 */ || animationId === 65 /* orc_opponent_idle */ || animationId === 67 /* orc_opponent_attack */ || animationId === 70 /* dwarf_opponent_idle */ || animationId === 72 /* dwarf_opponent_attack */ || animationId === 43 /* golem_opponent_idle */ || animationId === 45 /* golem_opponent_attack */ || animationId === 46 /* golem_opponent_death */ || animationId === 68 /* orc_opponent_death */ || animationId === 73 /* dwarf_opponent_death */ || animationId === 47 /* golem_opponent_death_from_special_attack */ || animationId === 44 /* golem_opponent_run */ || animationId === 60 /* witch_opponent_run */ || animationId === 35 /* hammer_opponent_run */ || animationId === 42 /* hammer_opponent_taunt */ || animationId === 40 /* hammer_opponent_death_from_special_attack */ || animationId === 54 /* king_opponent_idle */ || animationId === 56 /* king_opponent_attack */ || animationId === 59 /* witch_opponent_idle */ || animationId === 61 /* witch_opponent_attack */ || animationId === 77 /* dragon_fly_right */ || animationId === 78 /* dragon_fly_left */ || animationId === 15 /* learning_god_idle */ || animationId === 16 /* learning_god_open_course */ || animationId === 14 /* learning_god_walk_left */ || animationId === 17 /* mountain_god_attack */ || animationId === 22 /* mountain_god_idle */ || animationId === 20 /* mountain_god_teleportation */ || animationId === 21 /* mountain_god_run */ || animationId === 18 /* mountain_god_hurt */ || animationId === 19 /* mountain_god_hurt_from_special_attack */ || animationId === 49 /* golem_master_transformation */ || animationId === 50 /* golem_master_idle */ || animationId === 90 /* mountain_pillar_activated */ || animationId === 51 /* pnj1_transformation */ || animationId === 52 /* pnj1_transformation2 */ || animationId === 53 /* pnj2_idle */ || animationId === 75 /* pike_man_idle */ || animationId === 76 /* pike_man_open_gate */ || animationId === 83 /* hero_transformation_pre_run */ || animationId === 84 /* hero_transformation_run */ || animationId === 85 /* hero_transformation_hurt */ || animationId === 86 /* hero_transformation_attack */ || animationId === 24 /* male_orc_idle */ || animationId === 25 /* female_orc_idle */) && lastExecutionTimeStamp) {
       const diff = newExecutionTimeStamp - lastExecutionTimeStamp;
-      const minimumTimeInMsBetweenFrames = animationId === 3 /* hero_run */ && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === 7 /* hero_walk_left */ ? 150 : animationId === 89 /* lightning */ ? 125 : animationId === 6 /* hero_walk_right */ ? 150 : animationId === 10 /* hero_idle */ ? 225 : animationId === 13 /* hero_teleportation */ ? 120 : animationId === 9 /* hero_death */ ? 70 : animationId === 12 /* hero_special_attack */ ? 30 : animationId === 11 /* hero_second_idle */ ? 400 : animationId === 39 /* hammer_opponent_death */ ? 100 : animationId === 46 /* golem_opponent_death */ ? 80 : animationId === 62 /* witch_opponent_death */ ? 100 : animationId === 63 /* witch_opponent_death_from_special_attack */ ? 40 : animationId === 40 /* hammer_opponent_death_from_special_attack */ ? 40 : animationId === 47 /* golem_opponent_death_from_special_attack */ ? 40 : animationId === 34 /* hammer_opponent_idle */ ? 130 : animationId === 42 /* hammer_opponent_taunt */ ? 100 : animationId === 65 /* orc_opponent_idle */ ? 80 : animationId === 43 /* golem_opponent_idle */ ? 110 : animationId === 45 /* golem_opponent_attack */ ? 120 : animationId === 44 /* golem_opponent_run */ ? 130 : animationId === 60 /* witch_opponent_run */ ? 150 : animationId === 35 /* hammer_opponent_run */ ? 50 : animationId === 59 /* witch_opponent_idle */ ? 90 : animationId === 61 /* witch_opponent_attack */ ? 120 : animationId === 54 /* king_opponent_idle */ ? 115 : animationId === 56 /* king_opponent_attack */ ? 50 : animationId === 70 /* dwarf_opponent_idle */ ? 80 : animationId === 36 /* hammer_opponent_attack */ ? 100 / (enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) : animationId === 37 /* hammer_opponent_special_attack */ ? 100 : animationId === 38 /* hammer_opponent_special_attack2 */ ? 100 : animationId === 78 /* dragon_fly_left */ ? 150 : animationId === 77 /* dragon_fly_right */ ? 150 : animationId === 15 /* learning_god_idle */ ? 90 : animationId === 16 /* learning_god_open_course */ ? 100 : animationId === 14 /* learning_god_walk_left */ ? 100 : animationId === 21 /* mountain_god_run */ ? 70 : animationId === 17 /* mountain_god_attack */ ? 100 : animationId === 50 /* golem_master_idle */ ? 120 : animationId === 49 /* golem_master_transformation */ ? 120 : animationId === 90 /* mountain_pillar_activated */ ? 100 : animationId === 22 /* mountain_god_idle */ ? 140 : animationId === 18 /* mountain_god_hurt */ ? 100 : animationId === 19 /* mountain_god_hurt_from_special_attack */ ? 60 : animationId === 20 /* mountain_god_teleportation */ ? 60 : animationId === 51 /* pnj1_transformation */ ? 200 : animationId === 52 /* pnj1_transformation2 */ ? 250 : animationId === 53 /* pnj2_idle */ ? 130 : animationId === 75 /* pike_man_idle */ ? 100 : animationId === 76 /* pike_man_open_gate */ ? 100 : animationId === 83 /* hero_transformation_pre_run */ ? 100 : animationId === 84 /* hero_transformation_run */ ? 40 : animationId === 86 /* hero_transformation_attack */ ? 50 : animationId === 85 /* hero_transformation_hurt */ ? 30 : animationId === 24 /* male_orc_idle */ ? 80 : animationId === 25 /* female_orc_idle */ ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
+      const minimumTimeInMsBetweenFrames = animationId === 3 /* hero_run */ && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === 7 /* hero_walk_left */ ? 150 : animationId === 89 /* lightning */ ? 125 : animationId === 6 /* hero_walk_right */ ? 150 : animationId === 10 /* hero_idle */ ? 225 : animationId === 13 /* hero_teleportation */ ? 120 : animationId === 9 /* hero_death */ ? 70 : animationId === 12 /* hero_special_attack */ ? 30 : animationId === 11 /* hero_second_idle */ ? 400 : animationId === 39 /* hammer_opponent_death */ ? 100 : animationId === 46 /* golem_opponent_death */ ? 80 : animationId === 62 /* witch_opponent_death */ ? 100 : animationId === 63 /* witch_opponent_death_from_special_attack */ ? 40 : animationId === 40 /* hammer_opponent_death_from_special_attack */ ? 40 : animationId === 47 /* golem_opponent_death_from_special_attack */ ? 40 : animationId === 34 /* hammer_opponent_idle */ ? 130 : animationId === 42 /* hammer_opponent_taunt */ ? 100 : animationId === 65 /* orc_opponent_idle */ ? 80 : animationId === 43 /* golem_opponent_idle */ ? 110 : animationId === 45 /* golem_opponent_attack */ ? 120 : animationId === 44 /* golem_opponent_run */ ? 130 : animationId === 60 /* witch_opponent_run */ ? 150 : animationId === 35 /* hammer_opponent_run */ ? 50 : animationId === 59 /* witch_opponent_idle */ ? 90 : animationId === 61 /* witch_opponent_attack */ ? 120 : animationId === 54 /* king_opponent_idle */ ? 115 : animationId === 56 /* king_opponent_attack */ ? 50 : animationId === 70 /* dwarf_opponent_idle */ ? 80 : animationId === 36 /* hammer_opponent_attack */ ? 100 / (enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) : animationId === 37 /* hammer_opponent_special_attack */ ? 100 : animationId === 38 /* hammer_opponent_special_attack2 */ ? 100 : animationId === 78 /* dragon_fly_left */ ? 150 : animationId === 77 /* dragon_fly_right */ ? 150 : animationId === 15 /* learning_god_idle */ ? 90 : animationId === 16 /* learning_god_open_course */ ? 100 : animationId === 14 /* learning_god_walk_left */ ? 100 : animationId === 21 /* mountain_god_run */ ? 70 : animationId === 17 /* mountain_god_attack */ ? 100 : animationId === 50 /* golem_master_idle */ ? 120 : animationId === 49 /* golem_master_transformation */ ? 120 : animationId === 90 /* mountain_pillar_activated */ ? 100 : animationId === 22 /* mountain_god_idle */ ? 140 : animationId === 18 /* mountain_god_hurt */ ? 100 : animationId === 19 /* mountain_god_hurt_from_special_attack */ ? 60 : animationId === 20 /* mountain_god_teleportation */ ? 60 : animationId === 51 /* pnj1_transformation */ ? 200 : animationId === 52 /* pnj1_transformation2 */ ? 250 : animationId === 53 /* pnj2_idle */ ? 130 : animationId === 75 /* pike_man_idle */ ? 100 : animationId === 76 /* pike_man_open_gate */ ? 100 : animationId === 83 /* hero_transformation_pre_run */ ? 100 : animationId === 84 /* hero_transformation_run */ ? 40 : animationId === 86 /* hero_transformation_attack */ ? 50 : animationId === 85 /* hero_transformation_hurt */ ? 30 : animationId === 24 /* male_orc_idle */ ? 80 : animationId === 25 /* female_orc_idle */ ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS / bonusSpeed;
       if (diff < minimumTimeInMsBetweenFrames) {
         return requestAnimationFrame(
           () => launchCharacterAnimation(
@@ -5099,8 +5088,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var currentHeroDirection = 0 /* LEFT_TO_RIGHT */;
   var heroMoving = false;
-  var currentChallengeLevel = 1;
-  var currentAnswerIndex = 0;
   var enemyOnScreen = false;
   var moveEnemy = (enemy, throttleNum = 0, previousTimeStamp) => {
     if (!enemyOnScreen) {
@@ -5115,11 +5102,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     throttleNum = 0;
     const enemyContainer = enemy.character.element.parentElement;
     enemyContainer.style.left = `${Math.round(
-      enemyContainer.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5)
+      enemyContainer.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed
     )}px`;
     if (enemyCurrentlyOnScreen !== 0 /* RED_DWARF */) {
       enemyViewPoint.style.left = `${Math.round(
-        enemyViewPoint.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5)
+        enemyViewPoint.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed
       )}px`;
     }
     requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
@@ -5191,11 +5178,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var getGradeFromScore = () => {
     const totalNumberOfQuestions = 45;
     const scoreDividedByTotalNumberOfQuestions = score / totalNumberOfQuestions;
-    if (scoreDividedByTotalNumberOfQuestions < 0.25) {
-      return "D";
-    } else if (scoreDividedByTotalNumberOfQuestions < 0.5) {
-      return "C";
-    } else if (scoreDividedByTotalNumberOfQuestions < 0.75) {
+    if (scoreDividedByTotalNumberOfQuestions < 0.75) {
       return "B";
     } else {
       return "A";
@@ -7095,6 +7078,15 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (event.key === "d") {
       launchHero();
+    }
+    if (event.key === "u") {
+      if (bonusSpeedIncreaseIndex >= 2) {
+        bonusSpeedIncreaseIndex = 1;
+        bonusSpeed /= 1.5;
+      } else {
+        bonusSpeedIncreaseIndex++;
+        bonusSpeed *= 1.5;
+      }
     }
     if (event.key === "f") {
       store.dispatch(setElementsCreationBlocked(false));

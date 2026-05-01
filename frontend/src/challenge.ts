@@ -36,7 +36,7 @@ const WORLDS = {
 
    cave: {
     name: 'cave',
-    mapLayers : [1.1,1.4]
+    mapLayers : [1.2,1.45]
   },
 
   cave_2: {
@@ -45,12 +45,22 @@ const WORLDS = {
   },
   orcs_realm: {
     name: 'orcs_realm',
-    mapLayers : [1.1,1.4]
+    mapLayers : [1.5,1.8]
   }
 }
 
+let bonusSpeed = 1;
+
+let bonusSpeedIncreaseIndex = 1;
+
 
 let attackIndex = 0;
+
+
+let currentChallengeLevel = 1;
+// Initialisation à l'index 0 (le premier élément de la liste)
+let currentAnswerIndex = 0;
+
 
 let currentWorld = WORLDS.orcs_realm;
 
@@ -85,6 +95,7 @@ const swordSlashImg = document.getElementById(
   "sword_slash"
 )! as HTMLImageElement;
 
+
 const scoreContainer = document.getElementById("score")!;
 const scoreValue = document.getElementById("score_value")!;
 const topScoreContainer = document.getElementById("top_score_value")!;
@@ -99,9 +110,12 @@ const specialMoveIndicator = document.getElementById("special_move_indicator")!;
 const specialMoveTimer = document.getElementById("special_move_timer");
 const extendedFormContainer = document.getElementById("extended_form_container")!;
 
+const currentChapterContainer = document.getElementById("current_chapter")!;
+
+
 const lightningImg = document.getElementById('lightning_img') as HTMLImageElement;
 
-const ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 60;
+const ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS = 40;
 const ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS = 66;
 const CAMERA_SUPER_SPEED_MULTIPLICATOR = 4;
 
@@ -1021,6 +1035,7 @@ const shuffleChallengeQuestions = () => {
 
     const challenge = store.getState().persistedMap.elements[0] as ChallengeElement;
 
+
   const copy = JSON.parse(JSON.stringify(challenge));
 
   for (const blockKey in copy.questionBlocks) {
@@ -1035,18 +1050,15 @@ const shuffleChallengeQuestions = () => {
 }
 
 let currentChallengeElement = shuffleChallengeQuestions();
+currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
 
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
   // 1. On vérifie si on a dépassé le dernier niveau (ici 9)
   if (currentChallengeLevel > 9) {
     return "done";
   }
-
-  const currentElement = store.getState().persistedMap.elements[0] as ChallengeElement;
   
   const answers = currentChallengeElement.questionBlocks;
-
-  const currentChapterContainer = document.getElementById("current_chapter")!;
 
   currentChapterContainer.innerHTML = answers[currentChallengeLevel].name;
 
@@ -2057,7 +2069,7 @@ const moveCamera = (
       
     ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
         (mapSet.velocity)  * (transformed ? 1.5 : 1) *
-        (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4    
+        (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4   * bonusSpeed; 
   
     /*
 
@@ -2279,7 +2291,7 @@ const launchCharacterAnimation = (
   ) {
     const diff = newExecutionTimeStamp - lastExecutionTimeStamp;
 
-    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 110 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 130 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 40 : animationId === ANIMATION_ID.hero_transformation_attack ? 50 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS;
+    const minimumTimeInMsBetweenFrames = animationId === ANIMATION_ID.hero_run && superSpeedOn ? ANIMATION_HERO_RUN_SUPER_SPEED_DURATION_BETWEEN_FRAMES_IN_MS : animationId === ANIMATION_ID.hero_walk_left ? 150 : animationId === ANIMATION_ID.lightning ? 125 : animationId === ANIMATION_ID.hero_walk_right ? 150 : animationId === ANIMATION_ID.hero_idle ? 225 : animationId === ANIMATION_ID.hero_teleportation ? 120 : animationId === ANIMATION_ID.hero_death ? 70 : animationId ===  ANIMATION_ID.hero_special_attack ? 30 :  animationId === ANIMATION_ID.hero_second_idle ? 400 : animationId === ANIMATION_ID.hammer_opponent_death ? 100 : animationId === ANIMATION_ID.golem_opponent_death ? 80 : animationId === ANIMATION_ID.witch_opponent_death ? 100 : animationId === ANIMATION_ID.witch_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.golem_opponent_death_from_special_attack ? 40 : animationId === ANIMATION_ID.hammer_opponent_idle ?  130 : animationId === ANIMATION_ID.hammer_opponent_taunt ? 100 : animationId === ANIMATION_ID.orc_opponent_idle ? 80 : animationId === ANIMATION_ID.golem_opponent_idle ? 110 : animationId === ANIMATION_ID.golem_opponent_attack ? 120 : animationId === ANIMATION_ID.golem_opponent_run ? 130 : animationId === ANIMATION_ID.witch_opponent_run ? 150 : animationId === ANIMATION_ID.hammer_opponent_run ? 50 : animationId === ANIMATION_ID.witch_opponent_idle ? 90 : animationId === ANIMATION_ID.witch_opponent_attack ? 120 : animationId === ANIMATION_ID.king_opponent_idle ? 115 :  animationId === ANIMATION_ID.king_opponent_attack ? 50 : animationId === ANIMATION_ID.dwarf_opponent_idle ? 80 : animationId === ANIMATION_ID.hammer_opponent_attack ? 100/(enemyOnScreenAttackIndex === 2 ? CAMERA_SUPER_SPEED_MULTIPLICATOR: 1) : animationId === ANIMATION_ID.hammer_opponent_special_attack ? 100 : animationId === ANIMATION_ID.hammer_opponent_special_attack2 ? 100 : animationId === ANIMATION_ID.dragon_fly_left ? 150 : animationId === ANIMATION_ID.dragon_fly_right ? 150 : animationId === ANIMATION_ID.learning_god_idle ? 90 : animationId === ANIMATION_ID.learning_god_open_course ? 100 : animationId === ANIMATION_ID.learning_god_walk_left ? 100 : animationId === ANIMATION_ID.mountain_god_run ? 70 : animationId === ANIMATION_ID.mountain_god_attack ? 100 : animationId === ANIMATION_ID.golem_master_idle ? 120 : animationId === ANIMATION_ID.golem_master_transformation ? 120 : animationId === ANIMATION_ID.mountain_pillar_activated ? 100 : animationId === ANIMATION_ID.mountain_god_idle ? 140 : animationId === ANIMATION_ID.mountain_god_hurt ? 100 : animationId === ANIMATION_ID.mountain_god_hurt_from_special_attack ? 60 : animationId === ANIMATION_ID.mountain_god_teleportation ? 60 : animationId === ANIMATION_ID.pnj1_transformation ? 200 : animationId === ANIMATION_ID.pnj1_transformation2 ? 250 : animationId === ANIMATION_ID.pnj2_idle ? 130 : animationId === ANIMATION_ID.pike_man_idle ? 100 : animationId === ANIMATION_ID.pike_man_open_gate ? 100 : animationId === ANIMATION_ID.hero_transformation_pre_run ? 100 : animationId === ANIMATION_ID.hero_transformation_run ? 40 : animationId === ANIMATION_ID.hero_transformation_attack ? 50 : animationId === ANIMATION_ID.hero_transformation_hurt ? 30 : animationId === ANIMATION_ID.male_orc_idle ? 80 : animationId === ANIMATION_ID.female_orc_idle ? 80 : ANIMATION_HERO_RUN_DURATION_BETWEEN_FRAMES_IN_MS/bonusSpeed;
 
     if (diff < minimumTimeInMsBetweenFrames) {
 
@@ -2799,10 +2811,6 @@ const moveElement = (element: ElementInterface, animation: ANIMATION_ID, velocit
    requestAnimationFrame( () => moveElement(element, animation, velocityPerMs, direction));
 }
 
-let currentChallengeLevel = 1;
-// Initialisation à l'index 0 (le premier élément de la liste)
-let currentAnswerIndex = 0;
-
 let enemyOnScreen = false;
 
 const moveEnemy = (
@@ -2827,13 +2835,13 @@ const moveEnemy = (
 
   enemyContainer.style.left = `${Math.round(
     enemyContainer.getBoundingClientRect().left -
-      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5)
+      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed
   )}px`;
 
   if (enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.RED_DWARF) {
     enemyViewPoint.style.left = `${Math.round(
       enemyViewPoint.getBoundingClientRect().left -
-      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5)
+      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed
   )}px`;
   }
 
@@ -2985,11 +2993,7 @@ const getGradeFromScore = () => {
 
   const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
 
-  if(scoreDividedByTotalNumberOfQuestions < 0.25){
-     return 'D';
-  } else if (scoreDividedByTotalNumberOfQuestions < 0.5){
-    return 'C';
-  } else if (scoreDividedByTotalNumberOfQuestions < 0.75){
+  if(scoreDividedByTotalNumberOfQuestions < 0.75){
     return 'B'
   } else {
    return 'A'; 
@@ -5654,6 +5658,19 @@ document.addEventListener("keydown", (event) => {
 
   if (event.key === "d") {
     launchHero();
+  }
+
+  if(event.key === "u"){
+
+    if(bonusSpeedIncreaseIndex >= 2 ){
+    bonusSpeedIncreaseIndex = 1;
+    bonusSpeed /= 1.5;
+
+    } else {
+    bonusSpeedIncreaseIndex++;
+    bonusSpeed *= 1.5;
+    }
+
   }
 
   if (event.key === "f"){
