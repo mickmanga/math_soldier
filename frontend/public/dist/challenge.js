@@ -3726,9 +3726,14 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
   var mountainGodHurt = true;
   var currentMapBlockHeightAndWidthComparedToScreen = 1;
+  var nextEnemyDistanceFromTheRightOfTheScreenInVw = 1e3;
+  var getEnemyDistanceFromRightInPixels = (distanceInVw) => {
+    return distanceInVw / 100 * window.innerWidth;
+  };
   var updateDistanceWithNextEnemyIndicator = () => {
-    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_indicator");
-    nextEnemyDistanceIndicator.innerHTML = `next_enemy_apparition_indicator : ${Math.round(nextEnemyDistanceFromTheRightOfTheScreenInPixels)}`;
+    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div");
+    const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
+    nextEnemyDistanceIndicator.style.width = nextEnemyDistanceFromTheRightOfTheScreenInPixels / startingEnemyDistance * 100 + "%";
   };
   var flameThrowerAudio = document.getElementById("flame_thrower");
   var windAudio = document.getElementById("wind_audio");
@@ -4025,7 +4030,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     lightUpAnswerDataContainer();
     answerDataValue.innerHTML = enemy.answer.value;
     enemyOnScreen = true;
-    const nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
     const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
       nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw / 100 * window.innerWidth;
       nextEnemyState = 1 /* OFF_SCREEN */;
@@ -4683,7 +4687,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       const map = mapSet.maps[i];
       const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
       if (nextEnemyState === 1 /* OFF_SCREEN */) {
-        nextEnemyDistanceFromTheRightOfTheScreenInPixels -= addedPixelsPerFrame;
+        nextEnemyDistanceFromTheRightOfTheScreenInPixels += diff * addedPixelsPerFrame;
         updateDistanceWithNextEnemyIndicator();
       }
       map.style.left = `${map.getBoundingClientRect().left + diff * addedPixelsPerFrame}px`;

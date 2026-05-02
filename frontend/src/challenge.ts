@@ -94,11 +94,21 @@ let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
 
+let nextEnemyDistanceFromTheRightOfTheScreenInVw = 1000;
+
+
+const getEnemyDistanceFromRightInPixels = (distanceInVw: number) => {
+  return distanceInVw/100 * window.innerWidth;
+}
+
+
 
 const updateDistanceWithNextEnemyIndicator = () => {
-    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_indicator")!;
+    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div")!;
 
-    nextEnemyDistanceIndicator.innerHTML = `next_enemy_apparition_indicator : ${Math.round(nextEnemyDistanceFromTheRightOfTheScreenInPixels)}`;
+    const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
+
+    nextEnemyDistanceIndicator.style.width = (( nextEnemyDistanceFromTheRightOfTheScreenInPixels/startingEnemyDistance) * 100)  + '%';
 
 }
 
@@ -1215,7 +1225,6 @@ const buildAndLaunchEnemy = (answer: ChallengeAnswerData) => {
 
   enemyOnScreen = true;
 
-  const nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
 
   
   const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
@@ -2106,7 +2115,7 @@ const moveCamera = (
     const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
 
     if(nextEnemyState === NEXT_ENEMY_STATES.OFF_SCREEN){
-      nextEnemyDistanceFromTheRightOfTheScreenInPixels -= addedPixelsPerFrame;
+      nextEnemyDistanceFromTheRightOfTheScreenInPixels += diff * addedPixelsPerFrame;
 
       updateDistanceWithNextEnemyIndicator();
 

@@ -77,15 +77,6 @@ audio {
   display: none;
 }
 
-#current_chapter {
-  position: absolute;
-  z-index: 2000;
-  height: 10%;
-  width: 40vw;
-  top: 87.5vh;
-  left: 22vw;
-  font-size: xx-large;
-}
 
 .hero_container_hard {
   --hero-img-height: 30vh;  
@@ -664,17 +655,61 @@ cinematic 2
   opacity: 0;
 }
 
+#current_chapter{
+  font-size: medium;
+}
+
+#next_enemy_apparition_indicator {
+  display: none;
+}
+
+#next_enemy_apparition_real_indicator{
+  background: rgb(90, 89, 89);
+  height: 10px !important;
+  width: 80%;
+  display: flex;
+  align-items: center !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+
+
+}
+
+ #next_enemy_apparition_real_indicator_left_logo{
+  width: 5%;
+  background: rgb(187, 183, 183);
+ }
+#next_enemy_apparition_real_indicator_middle_div{
+  width: 50%;
+    transition: width 1s linear;
+  background: rgb(49, 162, 182);
+}
+#next_enemy_apparition_real_indicator_right_logo{
+  width: 5%;
+  background: red;
+}
+
 #answer_data_container div {
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   font-size: xx-large;
   transition: opacity 0.45s ease, visibility 0.45s ease; /* Animate opacity over 1 second */
 }
 
-#answer_data_value {
+#answer_data_center_container {
   width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
 }
+
+#answer_data_value {
+  width: 100%;
+}
+
+
 
 #answer_data_container_left_logo_container {
   width: 20%;
