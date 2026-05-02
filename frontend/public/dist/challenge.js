@@ -3713,18 +3713,23 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var bonusSpeed = 1;
   var bonusSpeedIncreaseIndex = 1;
+  var nextEnemyState = null;
   var attackIndex = 0;
   var currentChallengeLevel = 1;
   var currentAnswerIndex = 0;
   var currentWorld = WORLDS.orcs_realm;
   var lastMapSetIndex = 1;
-  var remainingTimeBeforeNextOpponentApparitionInMs = 5e3;
+  var nextEnemyDistanceFromTheRightOfTheScreenInPixels = 5e3;
   var currentCinematicMode = 0 /* NONE */;
   var currentFormIndex = 0;
   var gateOpened = false;
   var enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
   var mountainGodHurt = true;
   var currentMapBlockHeightAndWidthComparedToScreen = 1;
+  var updateDistanceWithNextEnemyIndicator = () => {
+    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_indicator");
+    nextEnemyDistanceIndicator.innerHTML = `next_enemy_apparition_indicator : ${Math.round(nextEnemyDistanceFromTheRightOfTheScreenInPixels)}`;
+  };
   var flameThrowerAudio = document.getElementById("flame_thrower");
   var windAudio = document.getElementById("wind_audio");
   var MAP_SETS = [];
@@ -4020,20 +4025,24 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     lightUpAnswerDataContainer();
     answerDataValue.innerHTML = enemy.answer.value;
     enemyOnScreen = true;
-    const initRemaingTimeBeforeNextOpponentApparition = () => {
-      remainingTimeBeforeNextOpponentApparitionInMs = 5e3;
+    const nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
+    const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
+      nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw / 100 * window.innerWidth;
+      nextEnemyState = 1 /* OFF_SCREEN */;
     };
-    const launchOpponentApparitionTimeout = () => {
-      const TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS = 100;
-      remainingTimeBeforeNextOpponentApparitionInMs -= TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS;
-      if (remainingTimeBeforeNextOpponentApparitionInMs <= 0) {
-        launchOpponent(enemy);
-      } else {
-        setTimeout(launchOpponentApparitionTimeout, TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS);
-      }
+    const launchEnemyFromTheRightOfTheScreen = () => {
+      const checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen = () => {
+        if (nextEnemyDistanceFromTheRightOfTheScreenInPixels <= 0) {
+          nextEnemyState = 2 /* ON_SCREEN */;
+          addOpponentOnScreenAndLaunchIt(enemy);
+        } else {
+          requestAnimationFrame(checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen);
+        }
+      };
+      checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen();
     };
-    initRemaingTimeBeforeNextOpponentApparition();
-    launchOpponentApparitionTimeout();
+    initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
+    launchEnemyFromTheRightOfTheScreen();
   };
   var triggerOpponentsApparition = () => {
     const newAnswer = findNextAnswer();
@@ -4659,6 +4668,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     return block;
   };
+  var getMapElementAddedPixelsAfterMovement = (direction, velocity) => {
+    return (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * velocity * (transformed ? 1.5 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4 * bonusSpeed;
+  };
   var moveCamera = (direction, previousFrameTimestamp, mapSetIndex) => {
     const cameraAnimation = direction === 0 /* LEFT_TO_RIGHT */ ? 79 /* camera_left_to_right */ : 80 /* camera_right_to_left */;
     if (ANIMATION_RUNNING_VALUES[cameraAnimation] === 0 || ANIMATION_RUNNING_VALUES[cameraAnimation] > 1) {
@@ -4669,7 +4681,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const mapSet = MAP_SETS[mapSetIndex];
     for (let i = 0; i < mapSet.maps.length; i++) {
       const map = mapSet.maps[i];
-      const addedPixelsPerFrame = (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * mapSet.velocity * (transformed ? 1.5 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4 * bonusSpeed;
+      const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
+      if (nextEnemyState === 1 /* OFF_SCREEN */) {
+        nextEnemyDistanceFromTheRightOfTheScreenInPixels -= addedPixelsPerFrame;
+        updateDistanceWithNextEnemyIndicator();
+      }
       map.style.left = `${map.getBoundingClientRect().left + diff * addedPixelsPerFrame}px`;
     }
     requestAnimationFrame(() => moveCamera(direction, currentFrameTimeStamp, mapSetIndex));
@@ -4989,7 +5005,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     return attackIndex2;
   };
-  var launchOpponent = (enemy) => {
+  var addOpponentOnScreenAndLaunchIt = (enemy) => {
     APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
     enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? getMountainGodAttackIndex() : 0;
     if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
@@ -7104,7 +7120,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     if (event.key === " ") {
       executeSuperSpeedToggle();
-      remainingTimeBeforeNextOpponentApparitionInMs -= 1e3;
+      nextEnemyDistanceFromTheRightOfTheScreenInPixels -= 1e3;
     }
     if (event.key === "p") {
       window.location.reload();

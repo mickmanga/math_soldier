@@ -54,6 +54,18 @@ let bonusSpeed = 1;
 let bonusSpeedIncreaseIndex = 1;
 
 
+let nextEnemyPositionInVw = 200;
+
+
+let nextEnemyState: null | NEXT_ENEMY_STATES = null;
+
+enum NEXT_ENEMY_STATES {
+  NO_ENEMY,
+  OFF_SCREEN,
+  ON_SCREEN
+}
+
+
 let attackIndex = 0;
 
 
@@ -66,7 +78,9 @@ let currentWorld = WORLDS.orcs_realm;
 
 let lastMapSetIndex = 1;
 
-let remainingTimeBeforeNextOpponentApparitionInMs = 5000;
+let nextEnemyDistanceFromTheRightOfTheScreenInPixels = 5000;
+
+
 
 let currentCinematicMode: CINEMATIC_MODES = CINEMATIC_MODES.NONE;
 let currentFormIndex = 0;
@@ -79,6 +93,14 @@ let gateOpened = false;
 let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
+
+
+const updateDistanceWithNextEnemyIndicator = () => {
+    const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_indicator")!;
+
+    nextEnemyDistanceIndicator.innerHTML = `next_enemy_apparition_indicator : ${Math.round(nextEnemyDistanceFromTheRightOfTheScreenInPixels)}`;
+
+}
 
 const flameThrowerAudio = document.getElementById("flame_thrower") as HTMLAudioElement;
 
@@ -1193,26 +1215,35 @@ const buildAndLaunchEnemy = (answer: ChallengeAnswerData) => {
 
   enemyOnScreen = true;
 
-  const initRemaingTimeBeforeNextOpponentApparition = () => {
-      remainingTimeBeforeNextOpponentApparitionInMs = 5000;
+  const nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
+
+  
+  const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
+    nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw/100 * window.innerWidth;
+    nextEnemyState = NEXT_ENEMY_STATES.OFF_SCREEN;
   }
 
-  const launchOpponentApparitionTimeout = () => {
+  const launchEnemyFromTheRightOfTheScreen = () => {
 
-    const TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS = 100;
+    const checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen = () => { 
+       if(nextEnemyDistanceFromTheRightOfTheScreenInPixels <= 0){
 
-    remainingTimeBeforeNextOpponentApparitionInMs -= TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS;
+        nextEnemyState = NEXT_ENEMY_STATES.ON_SCREEN;
 
-    if(remainingTimeBeforeNextOpponentApparitionInMs <= 0){
-        launchOpponent(enemy);
-    } else {
-      setTimeout(launchOpponentApparitionTimeout, TIME_BETWEEN_ENEMY_APPARITION_TIMEOUTS_IN_MS);
+        addOpponentOnScreenAndLaunchIt(enemy);
+
+        } else {
+          requestAnimationFrame(checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen);
+        }
     }
+          
+    checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen();
+
   }
+      
 
-    initRemaingTimeBeforeNextOpponentApparition();
-    launchOpponentApparitionTimeout();
-
+   initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
+   launchEnemyFromTheRightOfTheScreen();
 };
 
 const triggerOpponentsApparition = () => {
@@ -2043,6 +2074,12 @@ const updateElementsPositions = () => {
 }
 
 
+const getMapElementAddedPixelsAfterMovement = (direction: Direction, velocity: number) => {
+
+  return ( ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
+        velocity  * (transformed ? 1.5 : 1) *
+        (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4   * bonusSpeed);
+}
 
 const moveCamera = (
   direction: Direction,
@@ -2065,11 +2102,15 @@ const moveCamera = (
   for (let i = 0; i < mapSet.maps.length; i++) {
     const map = mapSet.maps[i];
 
-    const addedPixelsPerFrame = 
-      
-    ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
-        (mapSet.velocity)  * (transformed ? 1.5 : 1) *
-        (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 4   * bonusSpeed; 
+    
+    const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
+
+    if(nextEnemyState === NEXT_ENEMY_STATES.OFF_SCREEN){
+      nextEnemyDistanceFromTheRightOfTheScreenInPixels -= addedPixelsPerFrame;
+
+      updateDistanceWithNextEnemyIndicator();
+
+    }
   
     /*
 
@@ -2571,7 +2612,7 @@ const getMountainGodAttackIndex = () => {
    
 }
 
-const launchOpponent = (enemy: EnemyInterface) => {
+const addOpponentOnScreenAndLaunchIt = (enemy: EnemyInterface) => {
   APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
 
   enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF ? getMountainGodAttackIndex() : 0;
@@ -5693,7 +5734,7 @@ document.addEventListener("keydown", (event) => {
 
   if(event.key === " "){
     executeSuperSpeedToggle();
-    remainingTimeBeforeNextOpponentApparitionInMs -= 1000;
+    nextEnemyDistanceFromTheRightOfTheScreenInPixels -= 1000;
   }
 
   /*
