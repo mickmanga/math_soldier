@@ -2746,29 +2746,20 @@ const addOpponentOnScreenAndLaunchIt = (enemy: EnemyInterface) => {
 
       setTimeout(
         () => {
-          if(enemyOnScreenAttackIndex < 2){
+            launchAnimation(enemy.character, AnimationType.idle);
 
-         const animation = getMountainGodApparitionAnimation(enemy.character);
-         animation();
-   
-           ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
-           moveEnemy(enemy, 0, Date.now());
+            ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
+            moveEnemy(enemy, 0, Date.now());  
 
-          } else {
-            
-            launchAnimation(enemy.character, AnimationType.specialAttack2, false);
-            setTimeout(
+              setTimeout(
               () => {
-                handleHeroAndEnemyContact(enemy)
-              }, 330
+                launchAnimation(enemy.character, AnimationType.run);
+              }, 350
             )
 
-                ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
-                moveEnemy(enemy, 0, Date.now());
-           
-          }
         }, 360
-      )
+      );
+      
 
   } else {
     enemyViewPoint.style.left = "70vw";
@@ -2779,7 +2770,7 @@ const addOpponentOnScreenAndLaunchIt = (enemy: EnemyInterface) => {
        moveEnemy(enemy, 0, Date.now());
     
     }
-    launchAnimation(enemy.character, AnimationType.idle);
+    launchAnimation(enemy.character, AnimationType.run);
   }
 };
 
@@ -2999,12 +2990,6 @@ const moveEnemy = (
       2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed
   )}px`;
 
-  if (enemyCurrentlyOnScreen !== ENEMIES_ON_SCREEN.RED_DWARF) {
-    enemyViewPoint.style.left = `${Math.round(
-      enemyViewPoint.getBoundingClientRect().left -
-      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed
-  )}px`;
-  }
 
   requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
 
@@ -5960,18 +5945,6 @@ const stopRun = (definitiveStop = false) => {
   lastStopInMs = currentTime;
 
   stopSuperSpeed();
-
-
-  if (enemiesComingTimeout) {
-    clearTimeout(enemiesComingTimeout);
-    enemiesComingTimeout = null;
-  }
-
-  ennemiesOnScreen.forEach(
-    (enemy) => {
-      ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!.id] = 0;
-    }
-  )
 
   interruptAnimation(ANIMATION_ID.camera_left_to_right);
   interruptAnimation(ANIMATION_ID.camera_right_to_left);

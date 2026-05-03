@@ -5095,16 +5095,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     GAME_TIMEOUTS[timeoutId] = [timeout];
   };
   var enemyOnScreenAttackIndex = 0;
-  var mountainGodApparitionAnimationIndex = 0;
-  var getMountainGodApparitionAnimation = (character) => {
-    const mountainGodApparitions = [() => launchAnimation(character, 24 /* taunt */, false), () => launchAnimation(character, 17 /* idle */), () => launchAnimation(character, 24 /* taunt */, false), () => launchAnimation(character, 17 /* idle */), () => launchAnimation(character, 24 /* taunt */)];
-    const mountainGodApparitionAnimation = mountainGodApparitions[mountainGodApparitionAnimationIndex];
-    mountainGodApparitionAnimationIndex++;
-    if (mountainGodApparitionAnimationIndex > mountainGodApparitions.length - 1) {
-      mountainGodApparitionAnimationIndex = 0;
-    }
-    return mountainGodApparitionAnimation;
-  };
   var mountainGodAttackIndexesIndex = 0;
   var getMountainGodAttackIndex = () => {
     const mountainGodAttackIndexes = [0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1];
@@ -5123,22 +5113,15 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       launchAnimation(enemy.character, 23 /* teleportation */, false);
       setTimeout(
         () => {
-          if (enemyOnScreenAttackIndex < 2) {
-            const animation = getMountainGodApparitionAnimation(enemy.character);
-            animation();
-            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-            moveEnemy(enemy, 0, Date.now());
-          } else {
-            launchAnimation(enemy.character, 4 /* specialAttack2 */, false);
-            setTimeout(
-              () => {
-                handleHeroAndEnemyContact(enemy);
-              },
-              330
-            );
-            ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-            moveEnemy(enemy, 0, Date.now());
-          }
+          launchAnimation(enemy.character, 17 /* idle */);
+          ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
+          moveEnemy(enemy, 0, Date.now());
+          setTimeout(
+            () => {
+              launchAnimation(enemy.character, 8 /* run */);
+            },
+            350
+          );
         },
         360
       );
@@ -5149,7 +5132,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
         ANIMATION_RUNNING_VALUES[48 /* golem_opponent_move */]++;
         moveEnemy(enemy, 0, Date.now());
       }
-      launchAnimation(enemy.character, 17 /* idle */);
+      launchAnimation(enemy.character, 8 /* run */);
     }
   };
   var createMountainGod = (cinematic = false) => {
@@ -5230,11 +5213,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyContainer.style.left = `${Math.round(
       enemyContainer.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed
     )}px`;
-    if (enemyCurrentlyOnScreen !== 0 /* RED_DWARF */) {
-      enemyViewPoint.style.left = `${Math.round(
-        enemyViewPoint.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed
-      )}px`;
-    }
     requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
   };
   var transformIfRequired = () => {
@@ -7278,15 +7256,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     runAudio.pause();
     lastStopInMs = currentTime;
     stopSuperSpeed();
-    if (enemiesComingTimeout) {
-      clearTimeout(enemiesComingTimeout);
-      enemiesComingTimeout = null;
-    }
-    ennemiesOnScreen.forEach(
-      (enemy) => {
-        ANIMATION_RUNNING_VALUES[getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */).id] = 0;
-      }
-    );
     interruptAnimation(79 /* camera_left_to_right */);
     interruptAnimation(80 /* camera_right_to_left */);
     heroImage.src = ASSETS_PATH_BASE + "/characters/hero/idle/1.png";
