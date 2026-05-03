@@ -102,6 +102,116 @@ const getEnemyDistanceFromRightInPixels = (distanceInVw: number) => {
 }
 
 
+const createChallengeProgressBar = () => {
+
+  const canvas = document.getElementById('rc') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+  const N = 5, GAP_DEG = 5, SEG_DEG = (360 - N * GAP_DEG) / N;
+  const LABELS = ['Palier 1','Palier 2','Palier 3','Palier 4','Palier 5'];
+  const AZURE = '#378ADD', BG = '#042C53', GOLD = '#BA7517';
+
+  let size: number = 0;
+  let CX: number = 0;
+  let CY: number = 0;
+  let R: number = 0;
+  let W: number = 0;
+  let currentPct: number = 75;
+  let animRaf: number | null = null;
+  let pulseDir: number = -1;
+  let pulseInterval: ReturnType<typeof setInterval> | null = null;
+
+  const degToRad = (d: number): number => d * Math.PI / 180;
+
+  const resize = (): void => {
+    const c = document.getElementById('challenge_progress_bar_container') as HTMLElement;
+    size = Math.min(c.clientWidth, c.clientHeight);
+    canvas.width = canvas.height = size;
+    CX = CY = size / 2;
+    R = size * 0.4;
+    W = size * 0.075;
+    draw(currentPct);
+  };
+
+  const draw = (pct: number): void => {
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(CX, CY);
+    ctx.rotate(degToRad(-90));
+
+    for (let i = 0; i < N; i++) {
+      const s = degToRad(i * (SEG_DEG + GAP_DEG));
+      const e = degToRad(i * (SEG_DEG + GAP_DEG) + SEG_DEG);
+      const segMin = i * 20, segMax = (i + 1) * 20;
+      const fill: number = pct >= segMax ? 1 : pct > segMin ? (pct - segMin) / 20 : 0;
+
+      ctx.beginPath(); ctx.arc(0, 0, R, s, e);
+      ctx.strokeStyle = BG; ctx.lineWidth = W; ctx.stroke();
+
+      if (fill > 0) {
+        ctx.beginPath(); ctx.arc(0, 0, R, s, s + (e - s) * fill);
+        ctx.strokeStyle = AZURE; ctx.lineWidth = W; ctx.stroke();
+      }
+    }
+
+    for (let i = 0; i <= N; i++) {
+      const dr = degToRad(i * (SEG_DEG + GAP_DEG) - GAP_DEG / 2);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(dr) * (R - W/2 - 1), Math.sin(dr) * (R - W/2 - 1));
+      ctx.lineTo(Math.cos(dr) * (R + W/2 + 1), Math.sin(dr) * (R + W/2 + 1));
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    ctx.restore();
+
+    const idx = Math.min(4, Math.floor(pct / 20));
+    const pv = document.getElementById('pv') as HTMLElement;
+    const ps = document.getElementById('ps') as HTMLElement;
+    pv.innerHTML = Math.round(pct) + '<span style="font-size:' + (size * 0.08) + 'px">%</span>';
+    pv.style.fontSize = (size * 0.15) + 'px';
+    ps.textContent = LABELS[idx];
+    ps.style.fontSize = (size * 0.09) + 'px';
+  };
+
+  const setProgress = (v: number): void => {
+    currentPct = Math.max(0, Math.min(100, v));
+    draw(currentPct);
+  };
+
+  const animateProgress = (target: number): void => {
+    if (animRaf) cancelAnimationFrame(animRaf);
+    const step = (): void => {
+      const d = target - currentPct;
+      if (Math.abs(d) < 0.3) { currentPct = target; draw(currentPct); return; }
+      currentPct += d * 0.08;
+      draw(currentPct);
+      animRaf = requestAnimationFrame(step);
+    };
+    animRaf = requestAnimationFrame(step);
+  };
+
+  const togglePulse = (): void => {
+    if (pulseInterval) { clearInterval(pulseInterval); pulseInterval = null; return; }
+    pulseInterval = setInterval(() => {
+      currentPct += pulseDir * 0.8;
+      if (currentPct >= 98) pulseDir = -1;
+      if (currentPct <= 2) pulseDir = 1;
+      draw(currentPct);
+    }, 20);
+  };
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  return { setProgress, animateProgress, togglePulse };
+};
+
+
+const { setProgress, animateProgress, togglePulse } = createChallengeProgressBar();
+
+const initChallengeProgressBar = () => {
+   setProgress(0);
+}
+
 
 const updateDistanceWithNextEnemyIndicator = () => {
     const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div")!;
@@ -188,7 +298,8 @@ const handleHeroAndEnemyContact = (enemy: Enemy) => {
   }
 
   if (!superSpeedOn || enemy.answer.true) {
-    hurtHero();
+    //hurtHero();
+    killHero();
   } else if (superSpeedOn && !enemy.answer.true) {
     rewardHero();
     transformIfRequired();
@@ -2529,7 +2640,7 @@ const launchAttack = (special = false) => {
     }
     enemy.hurt = true;
     if (!enemy.answer.true) {
-      killWrongEnemy(enemy, special);
+      attackWrongEnemy(enemy, special);
     } else {
       killRightEnemyAndUpdateScore(enemy, special);
     }
@@ -2909,6 +3020,7 @@ const transformIfRequired = () => {
   }
 };
 
+
 const killRightEnemyAndUpdateScore = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
   killEnemy(enemy, fromSpecialAttack);
 
@@ -3011,6 +3123,15 @@ const launchHeroSpecialTimeout = (timerValue: number) => {
    
 }
 
+const updateHeroProgress = () => {
+
+  const totalNumberOfQuestions = 45;
+
+  const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
+
+  setProgress(scoreDividedByTotalNumberOfQuestions * 100);
+}
+
 const rewardHero = () => {
   const bonus_ratio = transformed ? TRANSFORMED_BONUS_RATIO : 1;
 
@@ -3027,6 +3148,7 @@ const rewardHero = () => {
 
   score += bonus_ratio * (transformed ? 2 : REWARD_UNIT);
   updateScoreDisplay();
+  updateHeroProgress();
 
   displayReward("Congrats! You destroyed a good answer!");
 
@@ -3059,7 +3181,7 @@ const updateScoreDisplay = () => {
   }
 };
 
-const killWrongEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
+const attackWrongEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
   scoreMalusContainer.style.display = "flex";
 
  // store.dispatch(setFoundAtIndex({index: store.getState().challenge.currentAnswerIndex - 1, found: false}))
@@ -3073,7 +3195,13 @@ const killWrongEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
   specialMoveIndicator.style.display = "none";
   updateTransformationProgressBarDisplay();
 
-  killEnemy(enemy, fromSpecialAttack);
+  //killEnemy(enemy, fromSpecialAttack);
+
+  setTimeout(
+    () => {
+      killHero();
+    }, 200
+  )
 
   displayMalus("MALUS! Wrong enemy killed!");
 };
@@ -6280,7 +6408,7 @@ const animateLightning = () => {
 
    const MAX_LOOP = 0;
 
-   if(ANIMATION_RUNNING_VALUES[ANIMATION_ID.hero_run] !== 0){
+   if(ANIMATION_RUNNING_VALUES[ANIMATION_ID.hero_run] !== 0 || !heroIsAlive){
     return;
    }
 
@@ -6335,7 +6463,9 @@ const animateLightning = () => {
 
  }
 
+
 window.onload = () => {
+  initChallengeProgressBar();
   setGameVolumes();
   initElementsIndexes();
   createMapSets();

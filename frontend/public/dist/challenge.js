@@ -3730,6 +3730,112 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var getEnemyDistanceFromRightInPixels = (distanceInVw) => {
     return distanceInVw / 100 * window.innerWidth;
   };
+  var createChallengeProgressBar = () => {
+    const canvas = document.getElementById("rc");
+    const ctx = canvas.getContext("2d");
+    const N = 5, GAP_DEG = 5, SEG_DEG = (360 - N * GAP_DEG) / N;
+    const LABELS = ["Palier 1", "Palier 2", "Palier 3", "Palier 4", "Palier 5"];
+    const AZURE = "#378ADD", BG = "#042C53", GOLD = "#BA7517";
+    let size = 0;
+    let CX = 0;
+    let CY = 0;
+    let R = 0;
+    let W = 0;
+    let currentPct = 75;
+    let animRaf = null;
+    let pulseDir = -1;
+    let pulseInterval = null;
+    const degToRad = (d) => d * Math.PI / 180;
+    const resize = () => {
+      const c = document.getElementById("challenge_progress_bar_container");
+      size = Math.min(c.clientWidth, c.clientHeight);
+      canvas.width = canvas.height = size;
+      CX = CY = size / 2;
+      R = size * 0.4;
+      W = size * 0.075;
+      draw(currentPct);
+    };
+    const draw = (pct) => {
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(degToRad(-90));
+      for (let i = 0; i < N; i++) {
+        const s = degToRad(i * (SEG_DEG + GAP_DEG));
+        const e = degToRad(i * (SEG_DEG + GAP_DEG) + SEG_DEG);
+        const segMin = i * 20, segMax = (i + 1) * 20;
+        const fill = pct >= segMax ? 1 : pct > segMin ? (pct - segMin) / 20 : 0;
+        ctx.beginPath();
+        ctx.arc(0, 0, R, s, e);
+        ctx.strokeStyle = BG;
+        ctx.lineWidth = W;
+        ctx.stroke();
+        if (fill > 0) {
+          ctx.beginPath();
+          ctx.arc(0, 0, R, s, s + (e - s) * fill);
+          ctx.strokeStyle = AZURE;
+          ctx.lineWidth = W;
+          ctx.stroke();
+        }
+      }
+      for (let i = 0; i <= N; i++) {
+        const dr = degToRad(i * (SEG_DEG + GAP_DEG) - GAP_DEG / 2);
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(dr) * (R - W / 2 - 1), Math.sin(dr) * (R - W / 2 - 1));
+        ctx.lineTo(Math.cos(dr) * (R + W / 2 + 1), Math.sin(dr) * (R + W / 2 + 1));
+        ctx.strokeStyle = GOLD;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.restore();
+      const idx = Math.min(4, Math.floor(pct / 20));
+      const pv = document.getElementById("pv");
+      const ps = document.getElementById("ps");
+      pv.innerHTML = Math.round(pct) + '<span style="font-size:' + size * 0.08 + 'px">%</span>';
+      pv.style.fontSize = size * 0.15 + "px";
+      ps.textContent = LABELS[idx];
+      ps.style.fontSize = size * 0.09 + "px";
+    };
+    const setProgress2 = (v) => {
+      currentPct = Math.max(0, Math.min(100, v));
+      draw(currentPct);
+    };
+    const animateProgress2 = (target) => {
+      if (animRaf) cancelAnimationFrame(animRaf);
+      const step = () => {
+        const d = target - currentPct;
+        if (Math.abs(d) < 0.3) {
+          currentPct = target;
+          draw(currentPct);
+          return;
+        }
+        currentPct += d * 0.08;
+        draw(currentPct);
+        animRaf = requestAnimationFrame(step);
+      };
+      animRaf = requestAnimationFrame(step);
+    };
+    const togglePulse2 = () => {
+      if (pulseInterval) {
+        clearInterval(pulseInterval);
+        pulseInterval = null;
+        return;
+      }
+      pulseInterval = setInterval(() => {
+        currentPct += pulseDir * 0.8;
+        if (currentPct >= 98) pulseDir = -1;
+        if (currentPct <= 2) pulseDir = 1;
+        draw(currentPct);
+      }, 20);
+    };
+    window.addEventListener("resize", resize);
+    resize();
+    return { setProgress: setProgress2, animateProgress: animateProgress2, togglePulse: togglePulse2 };
+  };
+  var { setProgress, animateProgress, togglePulse } = createChallengeProgressBar();
+  var initChallengeProgressBar = () => {
+    setProgress(0);
+  };
   var updateDistanceWithNextEnemyIndicator = () => {
     const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div");
     const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
@@ -3775,7 +3881,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       return;
     }
     if (!superSpeedOn || enemy.answer.true) {
-      hurtHero();
+      killHero();
     } else if (superSpeedOn && !enemy.answer.true) {
       rewardHero();
       transformIfRequired();
@@ -4957,7 +5063,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       }
       enemy.hurt = true;
       if (!enemy.answer.true) {
-        killWrongEnemy(enemy, special);
+        attackWrongEnemy(enemy, special);
       } else {
         killRightEnemyAndUpdateScore(enemy, special);
       }
@@ -5177,6 +5283,11 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       1e3
     );
   };
+  var updateHeroProgress = () => {
+    const totalNumberOfQuestions = 45;
+    const scoreDividedByTotalNumberOfQuestions = score / totalNumberOfQuestions;
+    setProgress(scoreDividedByTotalNumberOfQuestions * 100);
+  };
   var rewardHero = () => {
     const bonus_ratio = transformed ? TRANSFORMED_BONUS_RATIO : 1;
     if (!transformed) {
@@ -5188,6 +5299,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     score += bonus_ratio * (transformed ? 2 : REWARD_UNIT);
     updateScoreDisplay();
+    updateHeroProgress();
     displayReward("Congrats! You destroyed a good answer!");
     if (transformed) {
       displayTransformationKillReward(
@@ -5211,14 +5323,19 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       topScoreValue.innerHTML = getGradeFromScore();
     }
   };
-  var killWrongEnemy = (enemy, fromSpecialAttack) => {
+  var attackWrongEnemy = (enemy, fromSpecialAttack) => {
     scoreMalusContainer.style.display = "flex";
     lifePoints.value--;
     checkForHerosDeath();
     rewardStreak = 0;
     specialMoveIndicator.style.display = "none";
     updateTransformationProgressBarDisplay();
-    killEnemy(enemy, fromSpecialAttack);
+    setTimeout(
+      () => {
+        killHero();
+      },
+      200
+    );
     displayMalus("MALUS! Wrong enemy killed!");
   };
   var displayMalus = (content) => {
@@ -5416,18 +5533,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     updateFormElement();
   };
   window.validateQuestion = validateQuestion;
-  var hurtHero = () => {
-    if (!heroIsAlive) {
-      return;
-    }
-    runAudio.volume = 0;
-    rewardStreak = 0;
-    updateTransformationProgressBarDisplay();
-    lifePoints.value--;
-    checkForHerosDeath();
-    hurtAudio.currentTime = 0;
-    displayMalus("Malus! You were hurt!");
-  };
   var checkForHerosDeath = () => {
     if (lifePoints.value === 0) {
       killHero();
@@ -7463,7 +7568,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchIdleLoop = (loopIndex = 0) => {
     const MAX_LOOP = 0;
-    if (ANIMATION_RUNNING_VALUES[3 /* hero_run */] !== 0) {
+    if (ANIMATION_RUNNING_VALUES[3 /* hero_run */] !== 0 || !heroIsAlive) {
       return;
     }
     if (loopIndex > MAX_LOOP) {
@@ -7500,6 +7605,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     transitionAudio.volume = 0.15;
   };
   window.onload = () => {
+    initChallengeProgressBar();
     setGameVolumes();
     initElementsIndexes();
     createMapSets();
