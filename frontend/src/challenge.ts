@@ -31,7 +31,7 @@ const WORLDS = {
   },
   forest: {
     name: 'forest',
-    mapLayers : [1.2,1.6,1.8]
+    mapLayers : [1,1.3,1.5]
   },
 
    cave: {
@@ -74,7 +74,7 @@ let currentChallengeLevel = 1;
 let currentAnswerIndex = 0;
 
 
-let currentWorld = WORLDS.orcs_realm;
+let currentWorld = WORLDS.forest;
 
 let lastMapSetIndex = 1;
 
@@ -1343,27 +1343,12 @@ const buildAndLaunchEnemy = (answer: ChallengeAnswerData) => {
     nextEnemyState = NEXT_ENEMY_STATES.OFF_SCREEN;
   }
 
-  const launchEnemyFromTheRightOfTheScreen = () => {
-
-    const checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen = () => { 
-       if(nextEnemyDistanceFromTheRightOfTheScreenInPixels <= 0){
-
-        nextEnemyState = NEXT_ENEMY_STATES.ON_SCREEN;
-
-        addOpponentOnScreenAndLaunchIt(enemy);
-
-        } else {
-          requestAnimationFrame(checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen);
-        }
-    }
-          
-    checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen();
-
-  }
-      
-
    initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
-   launchEnemyFromTheRightOfTheScreen();
+
+   const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
+    ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
+
+   moveEnemy(enemy, 0, Date.now());
 };
 
 const triggerOpponentsApparition = () => {
@@ -2194,7 +2179,7 @@ const updateElementsPositions = () => {
 }
 
 
-const getMapElementAddedPixelsAfterMovement = (direction: Direction, velocity: number) => {
+const getFrontMapElementAddedPixelsAfterCameraMovement = (direction: Direction, velocity: number) => {
 
   return ( ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
         velocity  * (transformed ? 1.5 : 1) *
@@ -2223,36 +2208,11 @@ const moveCamera = (
     const map = mapSet.maps[i];
 
     
-    const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
+    const addedPixelsPerFrame = getFrontMapElementAddedPixelsAfterCameraMovement(direction, mapSet.velocity);
 
-    if(nextEnemyState === NEXT_ENEMY_STATES.OFF_SCREEN){
+    if(nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0){
       nextEnemyDistanceFromTheRightOfTheScreenInPixels += diff * addedPixelsPerFrame;
-
-      updateDistanceWithNextEnemyIndicator();
-
     }
-  
-    /*
-
-    let addedPixels = - (mapSetIndex/ 100) * (heroRunning ? 1.33 : 1) * multiplicator;
-
-    */
-
-    /*
-
-    intro
-
-    
-    const addedPixels =  Math.floor(
-      ((direction === Direction.LEFT_TO_RIGHT ? -1 : 1) *
-        cameraSpeed *
-        multiplicator *
-        diff *
-        ((mapSet.velocity * (mapSetIndex === 4 && heroRunning ? 1.33 : 1)) / (heroRunning ? 400 : 500)) *
-        (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8)) / 8
-    );
-
-    */
 
     map.style.left = `${
       map.getBoundingClientRect().left + diff * addedPixelsPerFrame
@@ -2970,30 +2930,44 @@ const moveEnemy = (
   throttleNum = 0,
   previousTimeStamp: number
 ): any => {
-  if(!enemyOnScreen){
+
+  const currentTimeStamp = Date.now();
+  const diff = currentTimeStamp - previousTimeStamp;
+  throttleNum = 0;
+
+  const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed;
+
+  if(nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0){
+     nextEnemyDistanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
+     updateDistanceWithNextEnemyIndicator();
+      
+  } else {
+     
+    if(!enemyOnScreen){
     return;
   }
+
+
   const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
 
   if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
     return; 
   }
 
-  const currentTimeStamp = Date.now();
-  const diff = currentTimeStamp - previousTimeStamp;
-
-  throttleNum = 0;
   const enemyContainer = enemy.character.element.parentElement!;
 
-  enemyContainer.style.left = `${Math.round(
-    enemyContainer.getBoundingClientRect().left -
-      2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed
+  const updatedEnemyContainerLeft = `${Math.round(
+    enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
   )}px`;
 
+   enemyContainer.style.left = updatedEnemyContainerLeft;
+
+  }
 
   requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
 
 };
+
 
 const transformIfRequired = () => {
   if (rewardStreak >= TRANSFORMATION_THRESHOLD && !transformed) {
@@ -5991,15 +5965,7 @@ const resumeRun = () => {
   runAudio.play();
 
   launchHeroRun();
-  ennemiesOnScreen.forEach((enemy) => {
-    const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
-    ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
-    moveEnemy(enemy, 0, Date.now());
-  });
 
-  if (!ennemiesOnScreen.length) {
-   // triggerOpponentsApparition();
-  }
 };
 
 const checkForOpponentsClearance = () => {
@@ -6673,77 +6639,6 @@ const displaySoundEffectImage = () => {
 
 }
 
-const launchHeroLightningSpeedAnimation = () => {
-  superSpeedOn = true;
-  animateLightning();
-  heroImage.style.display = 'none';
-  specialMoveIndicator.style.display = "none";
-
-  launchInvisibilityToggle(true);
-  ANIMATION_RUNNING_VALUES[ANIMATION_ID.lightning] = 0;
-  lightningImg.style.opacity = "0";
-
-  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF && enemyOnScreenAttackIndex === 2){
-    ennemiesOnScreen.forEach(
-      enemy => moveEnemy(enemy, 0, Date.now())
-    )
-  }
-  
-  setTimeout(() =>{
-    superSpeedOn = false;
-    lightningImg.style.opacity = "1";
-    lightningImg.style.left = "10%";
-
-    launchAnimationAndDeclareItLaunched(
-      lightningImg,
-      0,
-      "png",
-      `assets/challenge/items/purple_lightning`,
-      1,
-      8,
-      1,
-      true,
-      ANIMATION_ID.lightning
-    );
-    heroImage.style.display = 'flex';
-
-    setTimeout(
-      () => {
-        ANIMATION_RUNNING_VALUES[ANIMATION_ID.lightning] = 0;
-        lightningImg.style.opacity = "0";
-
-        setTimeout(
-          () => {
-            lightningImg.style.opacity = "1";
-            lightningImg.style.left = "0";
-
-
-            launchAnimationAndDeclareItLaunched(
-              lightningImg,
-              0,
-              "png",
-              `assets/challenge/items/lightning`,
-              1,
-              17,
-              1,
-              true,
-              ANIMATION_ID.lightning
-            );
-
-          }, 800
-        )
-
-      }, 800
-    )
-
-
-  }, INVISIBILITY_DURATION_IN_MILLISECONDS/CAMERA_SUPER_SPEED_MULTIPLICATOR);
-
-}
-
-const repositionHero = () => {
-
-}
 
 const repositionMapBlocks = () => {
  let previousMapBlock = null;

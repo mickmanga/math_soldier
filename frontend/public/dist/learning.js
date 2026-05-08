@@ -3696,7 +3696,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     },
     forest: {
       name: "forest",
-      mapLayers: [1.2, 1.6, 1.8]
+      mapLayers: [1, 1.3, 1.5]
     },
     cave: {
       name: "cave",
@@ -3717,7 +3717,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var attackIndex = 0;
   var currentChallengeLevel = 1;
   var currentAnswerIndex = 0;
-  var currentWorld = WORLDS.orcs_realm;
+  var currentWorld = WORLDS.forest;
   var lastMapSetIndex = 1;
   var nextEnemyDistanceFromTheRightOfTheScreenInPixels = 5e3;
   var currentCinematicMode = 0 /* NONE */;
@@ -4140,19 +4140,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw / 100 * window.innerWidth;
       nextEnemyState = 1 /* OFF_SCREEN */;
     };
-    const launchEnemyFromTheRightOfTheScreen = () => {
-      const checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen = () => {
-        if (nextEnemyDistanceFromTheRightOfTheScreenInPixels <= 0) {
-          nextEnemyState = 2 /* ON_SCREEN */;
-          addOpponentOnScreenAndLaunchIt(enemy);
-        } else {
-          requestAnimationFrame(checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen);
-        }
-      };
-      checkForEnemyPositionFromTheRightAndLaunchItWhenInScreen();
-    };
     initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
-    launchEnemyFromTheRightOfTheScreen();
+    const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
+    ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
+    moveEnemy(enemy, 0, Date.now());
   };
   var triggerOpponentsApparition = () => {
     const newAnswer = findNextAnswer();
@@ -4684,7 +4675,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     }
     return block;
   };
-  var getMapElementAddedPixelsAfterMovement = (direction, velocity) => {
+  var getFrontMapElementAddedPixelsAfterCameraMovement = (direction, velocity) => {
     return (direction === 0 /* LEFT_TO_RIGHT */ ? -1 : 1) * velocity * (transformed ? 1.5 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 0.8) / 4 * bonusSpeed;
   };
   var moveCamera = (direction, previousFrameTimestamp, mapSetIndex) => {
@@ -4697,10 +4688,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     const mapSet = MAP_SETS[mapSetIndex];
     for (let i = 0; i < mapSet.maps.length; i++) {
       const map = mapSet.maps[i];
-      const addedPixelsPerFrame = getMapElementAddedPixelsAfterMovement(direction, mapSet.velocity);
-      if (nextEnemyState === 1 /* OFF_SCREEN */) {
+      const addedPixelsPerFrame = getFrontMapElementAddedPixelsAfterCameraMovement(direction, mapSet.velocity);
+      if (nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0) {
         nextEnemyDistanceFromTheRightOfTheScreenInPixels += diff * addedPixelsPerFrame;
-        updateDistanceWithNextEnemyIndicator();
       }
       map.style.left = `${map.getBoundingClientRect().left + diff * addedPixelsPerFrame}px`;
     }
@@ -5001,46 +4991,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     GAME_TIMEOUTS[timeoutId] = [timeout];
   };
   var enemyOnScreenAttackIndex = 0;
-  var mountainGodAttackIndexesIndex = 0;
-  var getMountainGodAttackIndex = () => {
-    const mountainGodAttackIndexes = [0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1];
-    const attackIndex2 = mountainGodAttackIndexes[mountainGodAttackIndexesIndex];
-    mountainGodAttackIndexesIndex++;
-    if (mountainGodAttackIndexesIndex > mountainGodAttackIndexes.length - 1) {
-      mountainGodAttackIndexesIndex = 0;
-    }
-    return attackIndex2;
-  };
-  var addOpponentOnScreenAndLaunchIt = (enemy) => {
-    APP_ELEMENTS_ANIMATION_QUEUE.enemy.current_animation = null;
-    enemyOnScreenAttackIndex = enemyCurrentlyOnScreen === 0 /* RED_DWARF */ ? getMountainGodAttackIndex() : 0;
-    if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */) {
-      enemy.character.element.parentElement.classList.remove("red_dwarf_container_before_apparition");
-      launchAnimation(enemy.character, 23 /* teleportation */, false);
-      setTimeout(
-        () => {
-          launchAnimation(enemy.character, 17 /* idle */);
-          ANIMATION_RUNNING_VALUES[41 /* hammer_opponent_move */]++;
-          moveEnemy(enemy, 0, Date.now());
-          setTimeout(
-            () => {
-              launchAnimation(enemy.character, 8 /* run */);
-            },
-            350
-          );
-        },
-        360
-      );
-    } else {
-      enemyViewPoint.style.left = "70vw";
-      if (!runStopped) {
-        interruptAnimation(48 /* golem_opponent_move */);
-        ANIMATION_RUNNING_VALUES[48 /* golem_opponent_move */]++;
-        moveEnemy(enemy, 0, Date.now());
-      }
-      launchAnimation(enemy.character, 8 /* run */);
-    }
-  };
   var createMountainGod = (cinematic = false) => {
     const redDwarfContainer = document.createElement("div");
     const redDwarfImg = document.createElement("img");
@@ -5105,20 +5055,27 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var heroMoving = false;
   var enemyOnScreen = false;
   var moveEnemy = (enemy, throttleNum = 0, previousTimeStamp) => {
-    if (!enemyOnScreen) {
-      return;
-    }
-    const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
-    if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
-      return;
-    }
     const currentTimeStamp = Date.now();
     const diff = currentTimeStamp - previousTimeStamp;
     throttleNum = 0;
-    const enemyContainer = enemy.character.element.parentElement;
-    enemyContainer.style.left = `${Math.round(
-      enemyContainer.getBoundingClientRect().left - 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed
-    )}px`;
+    const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed;
+    if (nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0) {
+      nextEnemyDistanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
+      updateDistanceWithNextEnemyIndicator();
+    } else {
+      if (!enemyOnScreen) {
+        return;
+      }
+      const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
+      if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
+        return;
+      }
+      const enemyContainer = enemy.character.element.parentElement;
+      const updatedEnemyContainerLeft = `${Math.round(
+        enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
+      )}px`;
+      enemyContainer.style.left = updatedEnemyContainerLeft;
+    }
     requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
   };
   var transformIfRequired = () => {
@@ -7159,13 +7116,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     stopAndResetIdleTimer();
     runAudio.play();
     launchHeroRun();
-    ennemiesOnScreen.forEach((enemy) => {
-      const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
-      ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
-      moveEnemy(enemy, 0, Date.now());
-    });
-    if (!ennemiesOnScreen.length) {
-    }
   };
   var checkForOpponentsClearance = () => {
     ennemiesOnScreen.forEach((enemyOnScreen2) => {
