@@ -56,9 +56,6 @@ let bonusSpeedIncreaseIndex = 1;
 
 let nextEnemyPositionInVw = 200;
 
-
-let nextEnemyState: null | NEXT_ENEMY_STATES = null;
-
 enum NEXT_ENEMY_STATES {
   NO_ENEMY,
   OFF_SCREEN,
@@ -94,7 +91,7 @@ let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
 
-let nextEnemyDistanceFromTheRightOfTheScreenInVw = 1000;
+let nextEnemyDistanceFromTheRightOfTheScreenInVw = 300;
 
 
 const getEnemyDistanceFromRightInPixels = (distanceInVw: number) => {
@@ -213,12 +210,12 @@ const initChallengeProgressBar = () => {
 }
 
 
-const updateDistanceWithNextEnemyIndicator = () => {
+const updateDistanceWithNextEnemyIndicator = (nextEnemyDistanceFromTheRightOfTheScreen: number) => {
     const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div")!;
 
     const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
 
-    nextEnemyDistanceIndicator.style.width = (( nextEnemyDistanceFromTheRightOfTheScreenInPixels/startingEnemyDistance) * 100)  + '%';
+    nextEnemyDistanceIndicator.style.width = (( nextEnemyDistanceFromTheRightOfTheScreen/startingEnemyDistance) * 100)  + '%';
 
 }
 
@@ -1336,19 +1333,20 @@ const buildAndLaunchEnemy = (answer: ChallengeAnswerData) => {
 
   enemyOnScreen = true;
 
+  teleportingEnemyApparitionIndex = 0;
+
 
   
-  const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
-    nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw/100 * window.innerWidth;
-    nextEnemyState = NEXT_ENEMY_STATES.OFF_SCREEN;
+  const getInitialEnemyDistanceFromTheRightOfTheScreen = () => {
+    return nextEnemyDistanceFromTheRightOfTheScreenInVw/100 * window.innerWidth;
   }
 
-   initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
+   getInitialEnemyDistanceFromTheRightOfTheScreen();
 
    const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
     ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
 
-   moveEnemy(enemy, 0, Date.now());
+   launchAndMoveEnemy(enemy, 0, Date.now(), getInitialEnemyDistanceFromTheRightOfTheScreen());
 };
 
 const triggerOpponentsApparition = () => {
@@ -2709,7 +2707,7 @@ const addOpponentOnScreenAndLaunchIt = (enemy: EnemyInterface) => {
             launchAnimation(enemy.character, AnimationType.idle);
 
             ANIMATION_RUNNING_VALUES[ANIMATION_ID.hammer_opponent_move]++;
-            moveEnemy(enemy, 0, Date.now());  
+            launchAndMoveEnemy(enemy, 0, Date.now());  
 
               setTimeout(
               () => {
@@ -2727,7 +2725,7 @@ const addOpponentOnScreenAndLaunchIt = (enemy: EnemyInterface) => {
       interruptAnimation(ANIMATION_ID.golem_opponent_move);
       ANIMATION_RUNNING_VALUES[ANIMATION_ID.golem_opponent_move]++;
 
-       moveEnemy(enemy, 0, Date.now());
+       launchAndMoveEnemy(enemy, 0, Date.now());
     
     }
     launchAnimation(enemy.character, AnimationType.run);
@@ -2925,10 +2923,14 @@ const moveElement = (element: ElementInterface, animation: ANIMATION_ID, velocit
 
 let enemyOnScreen = false;
 
-const moveEnemy = (
+let teleportingEnemyApparitionIndex = 0;
+
+const launchAndMoveEnemy = (
   enemy: Enemy,
   throttleNum = 0,
-  previousTimeStamp: number
+  previousTimeStamp: number,
+  distanceFromTheRightOfTheScreenInPixels: number
+
 ): any => {
 
   const currentTimeStamp = Date.now();
@@ -2937,34 +2939,67 @@ const moveEnemy = (
 
   const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed;
 
-  if(nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0){
-     nextEnemyDistanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
-     updateDistanceWithNextEnemyIndicator();
-      
+  if(distanceFromTheRightOfTheScreenInPixels > 0){
+
+     distanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
+     updateDistanceWithNextEnemyIndicator(distanceFromTheRightOfTheScreenInPixels);
+
   } else {
-     
     if(!enemyOnScreen){
     return;
   }
 
+    const moveEnemy = () => {
 
-  const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
 
-  if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
+   const enemyContainer = enemy.character.element.parentElement!;
+
+    const updatedEnemyContainerLeft = `${Math.round(
+     enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
+    )}px`;
+
+     enemyContainer.style.left = updatedEnemyContainerLeft;
+
+    }
+
+  
+  const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
+
+  if (ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id] !== 1 || !enemy.character.element) {
     return; 
   }
 
-  const enemyContainer = enemy.character.element.parentElement!;
+  if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF && teleportingEnemyApparitionIndex === 0){
 
-  const updatedEnemyContainerLeft = `${Math.round(
-    enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
-  )}px`;
+      teleportingEnemyApparitionIndex++;
 
-   enemyContainer.style.left = updatedEnemyContainerLeft;
+      const makeEnemyAppear = () => {
+
+      enemy.character.element.parentElement!.classList.remove("red_dwarf_container_before_apparition");
+
+      launchAnimation(enemy.character, AnimationType.teleportation, false);
+
+      }
+
+      makeEnemyAppear();
+
+      setTimeout(
+        () => {
+            launchAnimation(enemy.character, AnimationType.run);
+            enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png";
+            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp);
+        }, 540
+      )
+
+      return;
+
+    } else {
+       moveEnemy();
+    }
 
   }
 
-  requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
+  requestAnimationFrame(() => launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp, distanceFromTheRightOfTheScreenInPixels));
 
 };
 

@@ -3713,7 +3713,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var bonusSpeed = 1;
   var bonusSpeedIncreaseIndex = 1;
-  var nextEnemyState = null;
   var attackIndex = 0;
   var currentChallengeLevel = 1;
   var currentAnswerIndex = 0;
@@ -3726,7 +3725,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
   var mountainGodHurt = true;
   var currentMapBlockHeightAndWidthComparedToScreen = 1;
-  var nextEnemyDistanceFromTheRightOfTheScreenInVw = 1e3;
+  var nextEnemyDistanceFromTheRightOfTheScreenInVw = 300;
   var getEnemyDistanceFromRightInPixels = (distanceInVw) => {
     return distanceInVw / 100 * window.innerWidth;
   };
@@ -3836,10 +3835,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var initChallengeProgressBar = () => {
     setProgress(0);
   };
-  var updateDistanceWithNextEnemyIndicator = () => {
+  var updateDistanceWithNextEnemyIndicator = (nextEnemyDistanceFromTheRightOfTheScreen) => {
     const nextEnemyDistanceIndicator = document.getElementById("next_enemy_apparition_real_indicator_middle_div");
     const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
-    nextEnemyDistanceIndicator.style.width = nextEnemyDistanceFromTheRightOfTheScreenInPixels / startingEnemyDistance * 100 + "%";
+    nextEnemyDistanceIndicator.style.width = nextEnemyDistanceFromTheRightOfTheScreen / startingEnemyDistance * 100 + "%";
   };
   var flameThrowerAudio = document.getElementById("flame_thrower");
   var windAudio = document.getElementById("wind_audio");
@@ -4136,14 +4135,14 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     lightUpAnswerDataContainer();
     answerDataValue.innerHTML = enemy.answer.value;
     enemyOnScreen = true;
-    const initNextEnemyDistanceFromTheRightOfTheScreenInPixels = () => {
-      nextEnemyDistanceFromTheRightOfTheScreenInPixels = nextEnemyDistanceFromTheRightOfTheScreenInVw / 100 * window.innerWidth;
-      nextEnemyState = 1 /* OFF_SCREEN */;
+    teleportingEnemyApparitionIndex = 0;
+    const getInitialEnemyDistanceFromTheRightOfTheScreen = () => {
+      return nextEnemyDistanceFromTheRightOfTheScreenInVw / 100 * window.innerWidth;
     };
-    initNextEnemyDistanceFromTheRightOfTheScreenInPixels();
+    getInitialEnemyDistanceFromTheRightOfTheScreen();
     const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
     ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id]++;
-    moveEnemy(enemy, 0, Date.now());
+    launchAndMoveEnemy(enemy, 0, Date.now(), getInitialEnemyDistanceFromTheRightOfTheScreen());
   };
   var triggerOpponentsApparition = () => {
     const newAnswer = findNextAnswer();
@@ -5054,29 +5053,51 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var currentHeroDirection = 0 /* LEFT_TO_RIGHT */;
   var heroMoving = false;
   var enemyOnScreen = false;
-  var moveEnemy = (enemy, throttleNum = 0, previousTimeStamp) => {
+  var teleportingEnemyApparitionIndex = 0;
+  var launchAndMoveEnemy = (enemy, throttleNum = 0, previousTimeStamp, distanceFromTheRightOfTheScreenInPixels) => {
     const currentTimeStamp = Date.now();
     const diff = currentTimeStamp - previousTimeStamp;
     throttleNum = 0;
     const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed;
-    if (nextEnemyDistanceFromTheRightOfTheScreenInPixels > 0) {
-      nextEnemyDistanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
-      updateDistanceWithNextEnemyIndicator();
+    if (distanceFromTheRightOfTheScreenInPixels > 0) {
+      distanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
+      updateDistanceWithNextEnemyIndicator(distanceFromTheRightOfTheScreenInPixels);
     } else {
       if (!enemyOnScreen) {
         return;
       }
-      const enemyAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
-      if (ANIMATION_RUNNING_VALUES[enemyAnimation.id] !== 1 || !enemy.character.element) {
+      const moveEnemy = () => {
+        const enemyContainer = enemy.character.element.parentElement;
+        const updatedEnemyContainerLeft = `${Math.round(
+          enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
+        )}px`;
+        enemyContainer.style.left = updatedEnemyContainerLeft;
+      };
+      const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, 19 /* movement */);
+      if (ANIMATION_RUNNING_VALUES[enemyMovementAnimation.id] !== 1 || !enemy.character.element) {
         return;
       }
-      const enemyContainer = enemy.character.element.parentElement;
-      const updatedEnemyContainerLeft = `${Math.round(
-        enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
-      )}px`;
-      enemyContainer.style.left = updatedEnemyContainerLeft;
+      if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */ && teleportingEnemyApparitionIndex === 0) {
+        teleportingEnemyApparitionIndex++;
+        const makeEnemyAppear = () => {
+          enemy.character.element.parentElement.classList.remove("red_dwarf_container_before_apparition");
+          launchAnimation(enemy.character, 23 /* teleportation */, false);
+        };
+        makeEnemyAppear();
+        setTimeout(
+          () => {
+            launchAnimation(enemy.character, 8 /* run */);
+            enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png";
+            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp);
+          },
+          540
+        );
+        return;
+      } else {
+        moveEnemy();
+      }
     }
-    requestAnimationFrame(() => moveEnemy(enemy, throttleNum, currentTimeStamp));
+    requestAnimationFrame(() => launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp, distanceFromTheRightOfTheScreenInPixels));
   };
   var transformIfRequired = () => {
     if (rewardStreak >= TRANSFORMATION_THRESHOLD && !transformed) {
