@@ -2954,6 +2954,10 @@ const launchAndMoveEnemy = (
 
    const enemyContainer = enemy.character.element.parentElement!;
 
+   if(!enemyContainer){
+    return;
+   }
+
     const updatedEnemyContainerLeft = `${Math.round(
      enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
     )}px`;
@@ -2987,7 +2991,7 @@ const launchAndMoveEnemy = (
         () => {
             launchAnimation(enemy.character, AnimationType.run);
             enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png";
-            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp);
+            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp, distanceFromTheRightOfTheScreenInPixels);
         }, 540
       )
 

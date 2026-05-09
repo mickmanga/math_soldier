@@ -5068,6 +5068,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       }
       const moveEnemy = () => {
         const enemyContainer = enemy.character.element.parentElement;
+        if (!enemyContainer) {
+          return;
+        }
         const updatedEnemyContainerLeft = `${Math.round(
           enemyContainer.getBoundingClientRect().left - enemyAddedPixelsPerFrameDuringMovement
         )}px`;
@@ -5088,7 +5091,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           () => {
             launchAnimation(enemy.character, 8 /* run */);
             enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/dwarf/idle/1.png";
-            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp);
+            launchAndMoveEnemy(enemy, throttleNum, currentTimeStamp, distanceFromTheRightOfTheScreenInPixels);
           },
           540
         );
