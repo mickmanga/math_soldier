@@ -1274,8 +1274,7 @@ const buildEnemy = (answer: ChallengeAnswerData) => {
  enemyLaunchedAttack = false;
 
  const enemyCreationCallbacks = [
-  createAndInjectRedDwarfImgInDomAndGetCharacter,
-  createGreenOrcCharacter
+  createGreenOrcCharacter,
  ];
 
  const enemyCharacter = enemyCreationCallbacks[lastEnemyIndex]();
@@ -2290,6 +2289,7 @@ export const launchAnimationAndDeclareItLaunched = (
   endOfAnimationCallback?: () => void
 ) => {
   if (ANIMATION_RUNNING_VALUES[animationId] >= 1) {
+      alert(animationId)
     return;
   }
 
@@ -2925,6 +2925,21 @@ let enemyOnScreen = false;
 
 let teleportingEnemyApparitionIndex = 0;
 
+const isEnemyOnScreen = (enemy: Enemy) => {
+
+  let enemyOnScreen = false;
+
+  ennemiesOnScreen.forEach(
+    onScreenEnemy => {
+      if(onScreenEnemy === enemy) {
+      enemyOnScreen = true
+      }
+    } 
+  );
+
+  return enemyOnScreen;
+}
+
 const launchAndMoveEnemy = (
   enemy: Enemy,
   throttleNum = 0,
@@ -2937,6 +2952,10 @@ const launchAndMoveEnemy = (
   const diff = currentTimeStamp - previousTimeStamp;
   throttleNum = 0;
 
+  if(!isEnemyOnScreen(enemy)){
+    return;
+  }
+
   const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed;
 
   if(distanceFromTheRightOfTheScreenInPixels > 0){
@@ -2945,11 +2964,9 @@ const launchAndMoveEnemy = (
      updateDistanceWithNextEnemyIndicator(distanceFromTheRightOfTheScreenInPixels);
 
   } else {
-    if(!enemyOnScreen){
-    return;
-  }
 
-    const moveEnemy = () => {
+
+  const moveEnemy = () => {
 
 
    const enemyContainer = enemy.character.element.parentElement!;
@@ -2964,7 +2981,7 @@ const launchAndMoveEnemy = (
 
      enemyContainer.style.left = updatedEnemyContainerLeft;
 
-    }
+  }
 
   
   const enemyMovementAnimation = getCharacterAnimationAccordingToType(enemy.character, AnimationType.movement)!;
@@ -2974,13 +2991,18 @@ const launchAndMoveEnemy = (
   }
 
   if(enemyCurrentlyOnScreen === ENEMIES_ON_SCREEN.RED_DWARF && teleportingEnemyApparitionIndex === 0){
+    
 
       teleportingEnemyApparitionIndex++;
 
       const makeEnemyAppear = () => {
 
-      enemy.character.element.parentElement!.classList.remove("red_dwarf_container_before_apparition");
+        if(!enemy.character.element.parentElement!){
+         return;
+        }
 
+      enemy.character.element.parentElement!.classList.remove("red_dwarf_container_before_apparition");
+      
       launchAnimation(enemy.character, AnimationType.teleportation, false);
 
       }
@@ -3336,7 +3358,14 @@ const killEnemy = (enemy: EnemyInterface, fromSpecialAttack: boolean) => {
       );
 
     } else {
-      launchAnimation(enemy.character,AnimationType.death, false);
+       enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/orc/death/flash/1.png";
+      
+       setTimeout(
+         () => {
+             launchAnimation(enemy.character, AnimationType.teleportation,false);
+         },200
+       );
+    
     }
 
   };
@@ -3512,7 +3541,7 @@ const killHero = () => {
 
 let enemyLaunchedAttack = false;
 
-let movementInteruptedForCinematicTransition = false; 
+let movementInteruptedForCinematicTransition = false;
 
 const detectCollision = () => {
   ennemiesOnScreen.forEach((enemyOnScreen) => {
@@ -3535,7 +3564,7 @@ const detectCollision = () => {
             if(enemyOnScreen.hurt){
               return;
             }
-            launchAnimation(enemyOnScreen.character, AnimationType.idle);
+           // launchAnimation(enemyOnScreen.character, AnimationType.idle);
           }, 1920
         )
       }
@@ -5180,6 +5209,22 @@ const greenOrcAnimations = [
            }
          ]
         },
+         {
+          animationType: AnimationType.teleportation,
+          animationsStatesBlocks: [
+            {
+              states: [CharacterDefaultStates.default],
+              animation: 
+              {
+                id: ANIMATION_ID.mountain_god_teleportation,
+                sprite:  {
+                  path: "assets/challenge/items/teleportation_lightning",
+                  length: 9
+              }
+              }
+             }
+           ]
+        },
 ];
 
 
@@ -5488,7 +5533,7 @@ const createGreenOrcCharacter = (): DefaultCharacter => {
   newOpponentContainer.classList.add("green_orc_container");
 
   const newEnnemyImg = document.createElement("img") as HTMLImageElement;
-  newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new/1.png";  
+  newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/orc/idle/1.png";  
   newOpponentContainer.append(newEnnemyImg);
 
   document.getElementsByTagName("body")[0].append(newOpponentContainer);

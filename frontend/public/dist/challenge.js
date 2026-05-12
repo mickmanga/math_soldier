@@ -4093,7 +4093,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var buildEnemy = (answer) => {
     enemyLaunchedAttack = false;
     const enemyCreationCallbacks = [
-      createAndInjectRedDwarfImgInDomAndGetCharacter,
       createGreenOrcCharacter
     ];
     const enemyCharacter = enemyCreationCallbacks[lastEnemyIndex]();
@@ -4846,6 +4845,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchAnimationAndDeclareItLaunched = (gameElement, throttleNum, extension, spriteBase, spriteIndex, max, min, loop, animationId, endOfAnimationCallback) => {
     if (ANIMATION_RUNNING_VALUES[animationId] >= 1) {
+      alert(animationId);
       return;
     }
     ANIMATION_RUNNING_VALUES[animationId]++;
@@ -5148,18 +5148,29 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var heroMoving = false;
   var enemyOnScreen = false;
   var teleportingEnemyApparitionIndex = 0;
+  var isEnemyOnScreen = (enemy) => {
+    let enemyOnScreen2 = false;
+    ennemiesOnScreen.forEach(
+      (onScreenEnemy) => {
+        if (onScreenEnemy === enemy) {
+          enemyOnScreen2 = true;
+        }
+      }
+    );
+    return enemyOnScreen2;
+  };
   var launchAndMoveEnemy = (enemy, throttleNum = 0, previousTimeStamp, distanceFromTheRightOfTheScreenInPixels) => {
     const currentTimeStamp = Date.now();
     const diff = currentTimeStamp - previousTimeStamp;
     throttleNum = 0;
+    if (!isEnemyOnScreen(enemy)) {
+      return;
+    }
     const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4 : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff / 5) * bonusSpeed;
     if (distanceFromTheRightOfTheScreenInPixels > 0) {
       distanceFromTheRightOfTheScreenInPixels -= enemyAddedPixelsPerFrameDuringMovement;
       updateDistanceWithNextEnemyIndicator(distanceFromTheRightOfTheScreenInPixels);
     } else {
-      if (!enemyOnScreen) {
-        return;
-      }
       const moveEnemy = () => {
         const enemyContainer = enemy.character.element.parentElement;
         if (!enemyContainer) {
@@ -5177,6 +5188,9 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
       if (enemyCurrentlyOnScreen === 0 /* RED_DWARF */ && teleportingEnemyApparitionIndex === 0) {
         teleportingEnemyApparitionIndex++;
         const makeEnemyAppear = () => {
+          if (!enemy.character.element.parentElement) {
+            return;
+          }
           enemy.character.element.parentElement.classList.remove("red_dwarf_container_before_apparition");
           launchAnimation(enemy.character, 23 /* teleportation */, false);
         };
@@ -5402,7 +5416,13 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           47 /* golem_opponent_death_from_special_attack */
         );
       } else {
-        launchAnimation(enemy.character, 15 /* death */, false);
+        enemy.character.element.src = ASSETS_PATH_BASE + "/characters/enemies/orc/death/flash/1.png";
+        setTimeout(
+          () => {
+            launchAnimation(enemy.character, 23 /* teleportation */, false);
+          },
+          200
+        );
       }
     };
     launchExplosion();
@@ -5521,7 +5541,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               if (enemyOnScreen2.hurt) {
                 return;
               }
-              launchAnimation(enemyOnScreen2.character, 17 /* idle */);
             },
             1920
           );
@@ -6762,6 +6781,21 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
           }
         }
       ]
+    },
+    {
+      animationType: 23 /* teleportation */,
+      animationsStatesBlocks: [
+        {
+          states: [0 /* default */],
+          animation: {
+            id: 20 /* mountain_god_teleportation */,
+            sprite: {
+              path: "assets/challenge/items/teleportation_lightning",
+              length: 9
+            }
+          }
+        }
+      ]
     }
   ];
   var kingAnimations = [
@@ -6833,21 +6867,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     enemyViewPoint.style.left = "70vw";
     enemyViewPoint.style.display = "flex";
     updateEnemyViewPointDisplay();
-  };
-  var createAndInjectRedDwarfImgInDomAndGetCharacter = () => {
-    enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
-    const newOpponentContainer = document.createElement("div");
-    newOpponentContainer.classList.add("hard_enemy_container");
-    newOpponentContainer.classList.add("red_dwarf_container");
-    newOpponentContainer.classList.add("red_dwarf_container_before_apparition");
-    const newEnnemyImg = document.createElement("img");
-    newEnnemyImg.src = ASSETS_PATH_BASE + "/items/teleportation_lightning/8.png";
-    newOpponentContainer.append(newEnnemyImg);
-    document.getElementsByTagName("body")[0].append(newOpponentContainer);
-    return getRedDwarfCharacter(newEnnemyImg);
-  };
-  var getRedDwarfCharacter = (img) => {
-    return new DefaultCharacter(img, 0 /* idle */, redDwarfAnimations);
   };
   var createChallenge = () => {
     createPikeCharacterAndPrepareAnimations();
@@ -6942,7 +6961,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     newOpponentContainer.classList.add("hard_enemy_container");
     newOpponentContainer.classList.add("green_orc_container");
     const newEnnemyImg = document.createElement("img");
-    newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/golem/idle/new/1.png";
+    newEnnemyImg.src = ASSETS_PATH_BASE + "/characters/enemies/orc/idle/1.png";
     newOpponentContainer.append(newEnnemyImg);
     document.getElementsByTagName("body")[0].append(newOpponentContainer);
     resetViewPoint();
