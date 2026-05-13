@@ -2367,6 +2367,209 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     elements: [
       {
         type: 0 /* challenge */,
+        id: "challenge-addition-entiers-01",
+        name: "D\xE9fi Addition de nombres entiers",
+        topScore: "0",
+        questionBlocks: {
+          1: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 2 > Niveau 1 /4 : Vocabulaire de l'addition",
+            questions: [
+              { value: "Le r\xE9sultat d'une addition s'appelle une somme.", true: true, explanation: "Dans a + b = c, c est appel\xE9 la somme. C'est le terme standard pour d\xE9signer le r\xE9sultat d'une addition." },
+              { value: "Dans 5 + 2, les nombres 5 et 2 s'appellent des facteurs.", true: false, explanation: "5 et 2 sont des termes (ou addends en anglais), pas des facteurs. Les facteurs appartiennent \xE0 la multiplication." },
+              { value: "Le signe + se lit \xAB plus \xBB.", true: true, explanation: "Le symbole + est le signe de l'addition et se lit \xAB plus \xBB : 5 + 2 se lit \xAB cinq plus deux \xBB." },
+              { value: "\xAB La somme de 13 et 18 \xBB est une fa\xE7on de dire 13 + 18.", true: true, explanation: "\xAB La somme de a et b \xBB est la traduction en mots de l'expression math\xE9matique a + b." },
+              { value: "\xAB 250 de plus que 599 \xBB se traduit par 599 \u2212 250.", true: false, explanation: "\xAB a de plus que b \xBB signifie qu'on ajoute : 250 + 599. Ce n'est pas une soustraction." }
+            ]
+          },
+          2: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 2 > Niveau 2 /4 : Propri\xE9t\xE9 de commutativit\xE9",
+            questions: [
+              { value: "L'addition est commutative : a + b = b + a.", true: true, explanation: "La commutativit\xE9 signifie que l'ordre des termes ne change pas la somme : 5 + 3 = 3 + 5 = 8." },
+              { value: "La commutativit\xE9 s'applique aussi \xE0 la soustraction.", true: false, explanation: "La soustraction n'est pas commutative : 5 \u2212 3 \u2260 3 \u2212 5. Seule l'addition (et la multiplication) est commutative." },
+              { value: "8 + 3 = 3 + 8 est un exemple de commutativit\xE9.", true: true, explanation: "Oui, inverser l'ordre des termes sans changer la somme illustre exactement la propri\xE9t\xE9 de commutativit\xE9." }
+            ]
+          },
+          3: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 2 > Niveau 3 /4 : Propri\xE9t\xE9 d'identit\xE9 additive",
+            questions: [
+              { value: "Ajouter 0 \xE0 un nombre ne change pas ce nombre.", true: true, explanation: "C'est la propri\xE9t\xE9 d'identit\xE9 additive : a + 0 = a pour tout entier a." },
+              { value: "0 + 13 = 13 et 13 + 0 = 13 sont tous les deux vrais.", true: true, explanation: "La commutativit\xE9 garantit que les deux sens donnent le m\xEAme r\xE9sultat. L'identit\xE9 additive fonctionne dans les deux sens." },
+              { value: "L'\xE9l\xE9ment identit\xE9 de l'addition est 1.", true: false, explanation: "L'\xE9l\xE9ment neutre de l'addition est 0, pas 1. C'est 1 qui est l'\xE9l\xE9ment neutre de la multiplication." }
+            ]
+          },
+          4: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 2 > Niveau 4 /4 : Traduction phrases \u2192 notation",
+            questions: [
+              { value: "\xAB Augment\xE9 de \xBB indique une addition.", true: true, explanation: "\xAB 68 augment\xE9 de 25 \xBB se traduit par 68 + 25. C'est une des formulations courantes pour d\xE9signer l'addition." },
+              { value: "\xAB Le total de \xBB indique une addition.", true: true, explanation: "\xAB Le total de 628 et 77 \xBB se traduit par 628 + 77. \xAB Total \xBB est synonyme de somme." },
+              { value: "\xAB Ajout\xE9 \xE0 \xBB indique une soustraction.", true: false, explanation: "\xAB 1 482 ajout\xE9 \xE0 915 \xBB se traduit par 1 482 + 915. \xAB Ajout\xE9 \xE0 \xBB est une formulation de l'addition." },
+              { value: "\xAB La somme de \xBB et \xAB le total de \xBB signifient la m\xEAme op\xE9ration.", true: true, explanation: "Ces deux expressions d\xE9signent toutes les deux une addition. Elles sont interchangeables." }
+            ]
+          },
+          5: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 2 > Bonus : Sens de l'addition",
+            questions: [
+              { value: "L'addition permet de combiner deux quantit\xE9s en une seule.", true: true, explanation: "C'est le sens fondamental de l'addition : r\xE9unir des quantit\xE9s s\xE9par\xE9es pour obtenir un total." },
+              { value: "On peut additionner des nombres dans n'importe quel ordre sans changer le r\xE9sultat.", true: true, explanation: "C'est la propri\xE9t\xE9 de commutativit\xE9 : a + b = b + a, l'ordre n'affecte pas la somme." },
+              { value: "La somme de deux entiers naturels est toujours un entier naturel.", true: true, explanation: "L'ensemble des entiers naturels est stable par addition : additionner deux entiers naturels donne toujours un entier naturel." }
+            ]
+          }
+        },
+        answeredQuestions: {
+          1: { name: "Vocabulaire de l'addition", questions: [] },
+          2: { name: "Propri\xE9t\xE9 de commutativit\xE9", questions: [] },
+          3: { name: "Propri\xE9t\xE9 d'identit\xE9 additive", questions: [] },
+          4: { name: "Traduction phrases \u2192 notation", questions: [] },
+          5: { name: "Sens de l'addition", questions: [] }
+        }
+      },
+      {
+        type: 1 /* form */,
+        id: 1 /* golem2 */.toString(),
+        questionIndex: 0,
+        formBlocks: [
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Quel est l'\xE9l\xE9ment neutre de l'addition ?",
+            answer: "0",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Dans 579 601, quel chiffre est \xE0 la position des milliers ?",
+            answer: "9",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Dans 398 127, quel chiffre est \xE0 la position des centaines ?",
+            answer: "1",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Arrondis 386 \xE0 la dizaine pr\xE8s.",
+            answer: "390",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Arrondis 2 931 \xE0 la dizaine pr\xE8s.",
+            answer: "2930",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Arrondis 13 748 \xE0 la centaine pr\xE8s.",
+            answer: "13700",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Arrondis 163 584 au millier pr\xE8s.",
+            answer: "164000",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "\xC9cris en chiffres : \xAB cinq mille neuf cent deux \xBB.",
+            answer: "5902",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "\xC9cris en chiffres : \xAB soixante-quatre mille cent quinze \xBB.",
+            answer: "64115",
+            validated: false
+          },
+          {
+            questionBlockType: 0 /* REGULAR_QUESTION */,
+            question: "Arrondis 2 718 782 au million pr\xE8s.",
+            answer: "3000000",
+            validated: false
+          }
+        ]
+      },
+      null,
+      null,
+      null,
+      null,
+      {
+        type: 0 /* challenge */,
+        id: "challenge-nombres-entiers-01",
+        name: "D\xE9fi Nombres entiers",
+        topScore: "0",
+        questionBlocks: {
+          1: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Niveau 1 /4 : Nombres de comptage et entiers naturels",
+            questions: [
+              { value: "0 est un entier naturel.", true: true, explanation: "Les entiers naturels incluent 0, 1, 2, 3\u2026 Le 0 fait bien partie de cet ensemble." },
+              { value: "0 est un nombre de comptage.", true: false, explanation: "Les nombres de comptage commencent \xE0 1 : 1, 2, 3\u2026 Le 0 en est exclu." },
+              { value: "1/3 est un entier naturel.", true: false, explanation: "1/3 est une fraction, pas un entier. Les entiers naturels sont 0, 1, 2, 3\u2026 sans fractions ni d\xE9cimaux." }
+            ]
+          },
+          2: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Niveau 2 /4 : Identifier entiers naturels dans une liste",
+            questions: [
+              { value: "Dans la liste {0, 4/9, 5, 8, 1, 125}, les nombres de comptage sont 5, 8, 1 et 125.", true: true, explanation: "Le 0 est exclu des nombres de comptage. 4/9 est une fraction. Les quatre entiers strictement positifs sont bien les nombres de comptage." },
+              { value: "Dans la liste {0, 1/10, 3, 20.5, 300}, les entiers naturels sont 0, 3 et 300.", true: true, explanation: "1/10 est une fraction et 20.5 est un d\xE9cimal. Seuls 0, 3 et 300 sont des entiers naturels." },
+              { value: "Dans la liste {0, 3.9, 50, 221}, tous les \xE9l\xE9ments sont des entiers naturels.", true: false, explanation: "3.9 est un nombre d\xE9cimal, pas un entier. Les entiers naturels de cette liste sont uniquement 0, 50 et 221." }
+            ]
+          },
+          3: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Niveau 3 /4 : Valeur de position",
+            questions: [
+              { value: "Dans 579 601, le chiffre 9 est \xE0 la position des milliers.", true: true, explanation: "En lisant de droite \xE0 gauche : 1 (unit\xE9s), 0 (dizaines), 6 (centaines), 9 (milliers). Le 9 est bien \xE0 la position des milliers." },
+              { value: "Dans 398 127, le chiffre 1 est \xE0 la position des dizaines.", true: false, explanation: "En d\xE9composant 398 127 : 3 (cent-milliers), 9 (dix-milliers), 8 (milliers), 1 (centaines), 2 (dizaines), 7 (unit\xE9s). Le 1 est aux centaines, pas aux dizaines." },
+              { value: "Dans 56 304 379, le chiffre 4 est \xE0 la position des milliers.", true: true, explanation: "En d\xE9composant de droite \xE0 gauche : 9 (unit\xE9s), 7 (dizaines), 3 (centaines), 4 (milliers). Le 4 est bien \xE0 la position des milliers." }
+            ]
+          },
+          4: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Niveau 4 /4 : Lire et \xE9crire les grands nombres",
+            questions: [
+              { value: "1 078 s'\xE9crit \xAB mille soixante-dix-huit \xBB.", true: true, explanation: "1 078 = 1 millier + 0 centaine + 7 dizaines + 8 unit\xE9s = mille soixante-dix-huit." },
+              { value: "364 510 s'\xE9crit \xAB trois cent soixante-quatre mille cinq cents \xBB.", true: false, explanation: "364 510 = trois cent soixante-quatre mille cinq cent dix. Il ne faut pas oublier le \xAB dix \xBB final." },
+              { value: "\xAB trente-cinq mille neuf cent soixante-quinze \xBB s'\xE9crit 35 975.", true: true, explanation: "35 milliers + 9 centaines + 7 dizaines + 5 unit\xE9s = 35 975." },
+              { value: "\xAB soixante-quatre mille cent quinze \xBB s'\xE9crit 64 115.", true: true, explanation: "64 milliers + 1 centaine + 1 dizaine + 5 unit\xE9s = 64 115." }
+            ]
+          },
+          5: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Bonus 1 : Arrondir \xE0 la dizaine pr\xE8s",
+            questions: [
+              { value: "386 arrondi \xE0 la dizaine pr\xE8s donne 390.", true: true, explanation: "Le chiffre des unit\xE9s est 6 \u2265 5, donc on arrondit \xE0 la dizaine sup\xE9rieure : 390." },
+              { value: "2 931 arrondi \xE0 la dizaine pr\xE8s donne 2 940.", true: false, explanation: "Le chiffre des unit\xE9s est 1 < 5, donc on arrondit \xE0 la dizaine inf\xE9rieure : 2 930, pas 2 940." },
+              { value: "5 647 arrondi \xE0 la dizaine pr\xE8s donne 5 650.", true: true, explanation: "Le chiffre des unit\xE9s est 7 \u2265 5, donc on arrondit \xE0 la dizaine sup\xE9rieure : 5 650." }
+            ]
+          },
+          6: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Bonus 2 : Arrondir \xE0 la centaine et au millier pr\xE8s",
+            questions: [
+              { value: "13 748 arrondi \xE0 la centaine pr\xE8s donne 13 700.", true: true, explanation: "Le chiffre des dizaines est 4 < 5, donc on arrondit \xE0 la centaine inf\xE9rieure : 13 700." },
+              { value: "163 584 arrondi au millier pr\xE8s donne 163 000.", true: false, explanation: "Le chiffre des centaines est 5 \u2265 5, donc on arrondit au millier sup\xE9rieur : 164 000, pas 163 000." },
+              { value: "2 795 arrondi au millier pr\xE8s donne 3 000.", true: true, explanation: "Le chiffre des centaines est 7 \u2265 5, donc on arrondit au millier sup\xE9rieur : 3 000." }
+            ]
+          },
+          7: {
+            name: "Pr\xE9requis > Nombres entiers > Challenge 1 > Bonus 3 : Maths du quotidien",
+            questions: [
+              { value: "Un ch\xE8que de 24 493 \u20AC s'\xE9crit \xAB vingt-quatre mille quatre cent quatre-vingt-treize euros \xBB.", true: true, explanation: "24 493 = 24 milliers + 4 centaines + 9 dizaines + 3 unit\xE9s = vingt-quatre mille quatre cent quatre-vingt-treize." },
+              { value: "La population de Chicago (2 718 782) arrondie au million pr\xE8s donne 3 000 000.", true: true, explanation: "Le chiffre des cent-milliers est 7 \u2265 5, donc on arrondit au million sup\xE9rieur : 3 000 000." },
+              { value: "La population de la Chine (1 355 693 544) arrondie aux cent millions donne 1 400 000 000.", true: true, explanation: "Le chiffre des dix-millions est 5 \u2265 5, donc on arrondit au cent-million sup\xE9rieur : 1 400 000 000." }
+            ]
+          }
+        },
+        answeredQuestions: {
+          1: { name: "Nombres de comptage et entiers naturels", questions: [] },
+          2: { name: "Identifier entiers naturels dans une liste", questions: [] },
+          3: { name: "Valeur de position", questions: [] },
+          4: { name: "Lire et \xE9crire les grands nombres", questions: [] },
+          5: { name: "Arrondir \xE0 la dizaine pr\xE8s", questions: [] },
+          6: { name: "Arrondir \xE0 la centaine et au millier pr\xE8s", questions: [] },
+          7: { name: "Maths du quotidien", questions: [] }
+        }
+      },
+      {
+        type: 0 /* challenge */,
         id: "challenge-identite-inverse-01",
         name: "D\xE9fi Identit\xE9 et Inversion",
         topScore: "0",
@@ -3725,7 +3928,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   var enemyCurrentlyOnScreen = 0 /* RED_DWARF */;
   var mountainGodHurt = true;
   var currentMapBlockHeightAndWidthComparedToScreen = 1;
-  var nextEnemyDistanceFromTheRightOfTheScreenInVw = 300;
+  var nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
   var getEnemyDistanceFromRightInPixels = (distanceInVw) => {
     return distanceInVw / 100 * window.innerWidth;
   };
@@ -4054,20 +4257,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     extendedFormContainer.style.display = "none";
   };
   window.closeForm = closeForm;
-  var shuffleChallengeQuestions = () => {
-    const challenge = store.getState().persistedMap.elements[0];
-    const copy = JSON.parse(JSON.stringify(challenge));
-    for (const blockKey in copy.questionBlocks) {
-      const questions = copy.questionBlocks[blockKey].questions;
-      for (let i = questions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [questions[i], questions[j]] = [questions[j], questions[i]];
-      }
-    }
-    return copy;
-  };
-  var currentChallengeElement = shuffleChallengeQuestions();
-  currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
+  var currentChallengeElement = null;
   var findNextAnswer = () => {
     if (currentChallengeLevel > 9) {
       return "done";
@@ -4845,7 +5035,6 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
   };
   var launchAnimationAndDeclareItLaunched = (gameElement, throttleNum, extension, spriteBase, spriteIndex, max, min, loop, animationId, endOfAnimationCallback) => {
     if (ANIMATION_RUNNING_VALUES[animationId] >= 1) {
-      alert(animationId);
       return;
     }
     ANIMATION_RUNNING_VALUES[animationId]++;
@@ -5257,7 +5446,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     );
   };
   var updateHeroProgress = () => {
-    const totalNumberOfQuestions = 45;
+    const totalNumberOfQuestions = 22;
     const scoreDividedByTotalNumberOfQuestions = score / totalNumberOfQuestions;
     setProgress(scoreDividedByTotalNumberOfQuestions * 100);
   };
@@ -5541,6 +5730,7 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
               if (enemyOnScreen2.hurt) {
                 return;
               }
+              launchAnimation(enemyOnScreen2.character, 17 /* idle */);
             },
             1920
           );
@@ -7185,10 +7375,10 @@ Take a look at the reducer(s) handling this action type: ${action.type}.
     if (event.key === "u") {
       if (bonusSpeedIncreaseIndex >= 2) {
         bonusSpeedIncreaseIndex = 1;
-        bonusSpeed /= 1.5;
+        bonusSpeed /= 2;
       } else {
         bonusSpeedIncreaseIndex++;
-        bonusSpeed *= 1.5;
+        bonusSpeed *= 2;
       }
     }
     if (event.key === "f") {

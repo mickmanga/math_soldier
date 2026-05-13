@@ -91,7 +91,7 @@ let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
 
-let nextEnemyDistanceFromTheRightOfTheScreenInVw = 300;
+let nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
 
 
 const getEnemyDistanceFromRightInPixels = (distanceInVw: number) => {
@@ -1189,8 +1189,8 @@ const shuffleChallengeQuestions = () => {
   return copy;
 }
 
-let currentChallengeElement = shuffleChallengeQuestions();
-currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
+let currentChallengeElement = null; //shuffleChallengeQuestions();
+//currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
 
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
   // 1. On vérifie si on a dépassé le dernier niveau (ici 9)
@@ -2289,7 +2289,6 @@ export const launchAnimationAndDeclareItLaunched = (
   endOfAnimationCallback?: () => void
 ) => {
   if (ANIMATION_RUNNING_VALUES[animationId] >= 1) {
-      alert(animationId)
     return;
   }
 
@@ -3145,7 +3144,7 @@ const launchHeroSpecialTimeout = (timerValue: number) => {
 
 const updateHeroProgress = () => {
 
-  const totalNumberOfQuestions = 45;
+  const totalNumberOfQuestions = 22;
 
   const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
 
@@ -3564,7 +3563,7 @@ const detectCollision = () => {
             if(enemyOnScreen.hurt){
               return;
             }
-           // launchAnimation(enemyOnScreen.character, AnimationType.idle);
+            launchAnimation(enemyOnScreen.character, AnimationType.idle);
           }, 1920
         )
       }
@@ -5885,11 +5884,11 @@ document.addEventListener("keydown", (event) => {
 
     if(bonusSpeedIncreaseIndex >= 2 ){
     bonusSpeedIncreaseIndex = 1;
-    bonusSpeed /= 1.5;
+    bonusSpeed /= 2;
 
     } else {
     bonusSpeedIncreaseIndex++;
-    bonusSpeed *= 1.5;
+    bonusSpeed *= 2;
     }
 
   }

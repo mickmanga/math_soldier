@@ -19,6 +19,211 @@ export enum GOLEM_IDS {
 
 const initialState: MapState = {
   elements: [ 
+{
+  type: ELEMENT_TYPE.challenge,
+  id: "challenge-addition-entiers-01",
+  name: "Défi Addition de nombres entiers",
+  topScore: "0",
+  questionBlocks: {
+    1: {
+      name: "Prérequis > Nombres entiers > Challenge 2 > Niveau 1 /4 : Vocabulaire de l'addition",
+      questions: [
+        { value: "Le résultat d'une addition s'appelle une somme.", true: true, explanation: "Dans a + b = c, c est appelé la somme. C'est le terme standard pour désigner le résultat d'une addition." },
+        { value: "Dans 5 + 2, les nombres 5 et 2 s'appellent des facteurs.", true: false, explanation: "5 et 2 sont des termes (ou addends en anglais), pas des facteurs. Les facteurs appartiennent à la multiplication." },
+        { value: "Le signe + se lit « plus ».", true: true, explanation: "Le symbole + est le signe de l'addition et se lit « plus » : 5 + 2 se lit « cinq plus deux »." },
+        { value: "« La somme de 13 et 18 » est une façon de dire 13 + 18.", true: true, explanation: "« La somme de a et b » est la traduction en mots de l'expression mathématique a + b." },
+        { value: "« 250 de plus que 599 » se traduit par 599 − 250.", true: false, explanation: "« a de plus que b » signifie qu'on ajoute : 250 + 599. Ce n'est pas une soustraction." }
+      ]
+    },
+    2: {
+      name: "Prérequis > Nombres entiers > Challenge 2 > Niveau 2 /4 : Propriété de commutativité",
+      questions: [
+        { value: "L'addition est commutative : a + b = b + a.", true: true, explanation: "La commutativité signifie que l'ordre des termes ne change pas la somme : 5 + 3 = 3 + 5 = 8." },
+        { value: "La commutativité s'applique aussi à la soustraction.", true: false, explanation: "La soustraction n'est pas commutative : 5 − 3 ≠ 3 − 5. Seule l'addition (et la multiplication) est commutative." },
+        { value: "8 + 3 = 3 + 8 est un exemple de commutativité.", true: true, explanation: "Oui, inverser l'ordre des termes sans changer la somme illustre exactement la propriété de commutativité." }
+      ]
+    },
+    3: {
+      name: "Prérequis > Nombres entiers > Challenge 2 > Niveau 3 /4 : Propriété d'identité additive",
+      questions: [
+        { value: "Ajouter 0 à un nombre ne change pas ce nombre.", true: true, explanation: "C'est la propriété d'identité additive : a + 0 = a pour tout entier a." },
+        { value: "0 + 13 = 13 et 13 + 0 = 13 sont tous les deux vrais.", true: true, explanation: "La commutativité garantit que les deux sens donnent le même résultat. L'identité additive fonctionne dans les deux sens." },
+        { value: "L'élément identité de l'addition est 1.", true: false, explanation: "L'élément neutre de l'addition est 0, pas 1. C'est 1 qui est l'élément neutre de la multiplication." }
+      ]
+    },
+    4: {
+      name: "Prérequis > Nombres entiers > Challenge 2 > Niveau 4 /4 : Traduction phrases → notation",
+      questions: [
+        { value: "« Augmenté de » indique une addition.", true: true, explanation: "« 68 augmenté de 25 » se traduit par 68 + 25. C'est une des formulations courantes pour désigner l'addition." },
+        { value: "« Le total de » indique une addition.", true: true, explanation: "« Le total de 628 et 77 » se traduit par 628 + 77. « Total » est synonyme de somme." },
+        { value: "« Ajouté à » indique une soustraction.", true: false, explanation: "« 1 482 ajouté à 915 » se traduit par 1 482 + 915. « Ajouté à » est une formulation de l'addition." },
+        { value: "« La somme de » et « le total de » signifient la même opération.", true: true, explanation: "Ces deux expressions désignent toutes les deux une addition. Elles sont interchangeables." }
+      ]
+    },
+    5: {
+      name: "Prérequis > Nombres entiers > Challenge 2 > Bonus : Sens de l'addition",
+      questions: [
+        { value: "L'addition permet de combiner deux quantités en une seule.", true: true, explanation: "C'est le sens fondamental de l'addition : réunir des quantités séparées pour obtenir un total." },
+        { value: "On peut additionner des nombres dans n'importe quel ordre sans changer le résultat.", true: true, explanation: "C'est la propriété de commutativité : a + b = b + a, l'ordre n'affecte pas la somme." },
+        { value: "La somme de deux entiers naturels est toujours un entier naturel.", true: true, explanation: "L'ensemble des entiers naturels est stable par addition : additionner deux entiers naturels donne toujours un entier naturel." }
+      ]
+    }
+  },
+  answeredQuestions: {
+    1: { name: "Vocabulaire de l'addition", questions: [] },
+    2: { name: "Propriété de commutativité", questions: [] },
+    3: { name: "Propriété d'identité additive", questions: [] },
+    4: { name: "Traduction phrases → notation", questions: [] },
+    5: { name: "Sens de l'addition", questions: [] }
+  }
+},
+{
+  type: ELEMENT_TYPE.form,
+  id: GOLEM_IDS.golem2.toString(),
+  questionIndex: 0,
+  formBlocks: [
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Quel est l'élément neutre de l'addition ?",
+      answer: "0",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Dans 579 601, quel chiffre est à la position des milliers ?",
+      answer: "9",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Dans 398 127, quel chiffre est à la position des centaines ?",
+      answer: "1",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Arrondis 386 à la dizaine près.",
+      answer: "390",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Arrondis 2 931 à la dizaine près.",
+      answer: "2930",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Arrondis 13 748 à la centaine près.",
+      answer: "13700",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Arrondis 163 584 au millier près.",
+      answer: "164000",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Écris en chiffres : « cinq mille neuf cent deux ».",
+      answer: "5902",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Écris en chiffres : « soixante-quatre mille cent quinze ».",
+      answer: "64115",
+      validated: false
+    },
+    {
+      questionBlockType: questionBlockType.REGULAR_QUESTION,
+      question: "Arrondis 2 718 782 au million près.",
+      answer: "3000000",
+      validated: false
+    }
+  ]
+},
+    null,
+    null,
+    null,
+    null,
+    {
+  type: ELEMENT_TYPE.challenge,
+  id: "challenge-nombres-entiers-01",
+  name: "Défi Nombres entiers",
+  topScore: "0",
+  questionBlocks: {
+    1: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Niveau 1 /4 : Nombres de comptage et entiers naturels",
+      questions: [
+        { value: "0 est un entier naturel.", true: true, explanation: "Les entiers naturels incluent 0, 1, 2, 3… Le 0 fait bien partie de cet ensemble." },
+        { value: "0 est un nombre de comptage.", true: false, explanation: "Les nombres de comptage commencent à 1 : 1, 2, 3… Le 0 en est exclu." },
+        { value: "1/3 est un entier naturel.", true: false, explanation: "1/3 est une fraction, pas un entier. Les entiers naturels sont 0, 1, 2, 3… sans fractions ni décimaux." }
+      ]
+    },
+    2: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Niveau 2 /4 : Identifier entiers naturels dans une liste",
+      questions: [
+        { value: "Dans la liste {0, 4/9, 5, 8, 1, 125}, les nombres de comptage sont 5, 8, 1 et 125.", true: true, explanation: "Le 0 est exclu des nombres de comptage. 4/9 est une fraction. Les quatre entiers strictement positifs sont bien les nombres de comptage." },
+        { value: "Dans la liste {0, 1/10, 3, 20.5, 300}, les entiers naturels sont 0, 3 et 300.", true: true, explanation: "1/10 est une fraction et 20.5 est un décimal. Seuls 0, 3 et 300 sont des entiers naturels." },
+        { value: "Dans la liste {0, 3.9, 50, 221}, tous les éléments sont des entiers naturels.", true: false, explanation: "3.9 est un nombre décimal, pas un entier. Les entiers naturels de cette liste sont uniquement 0, 50 et 221." }
+      ]
+    },
+    3: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Niveau 3 /4 : Valeur de position",
+      questions: [
+        { value: "Dans 579 601, le chiffre 9 est à la position des milliers.", true: true, explanation: "En lisant de droite à gauche : 1 (unités), 0 (dizaines), 6 (centaines), 9 (milliers). Le 9 est bien à la position des milliers." },
+        { value: "Dans 398 127, le chiffre 1 est à la position des dizaines.", true: false, explanation: "En décomposant 398 127 : 3 (cent-milliers), 9 (dix-milliers), 8 (milliers), 1 (centaines), 2 (dizaines), 7 (unités). Le 1 est aux centaines, pas aux dizaines." },
+        { value: "Dans 56 304 379, le chiffre 4 est à la position des milliers.", true: true, explanation: "En décomposant de droite à gauche : 9 (unités), 7 (dizaines), 3 (centaines), 4 (milliers). Le 4 est bien à la position des milliers." }
+      ]
+    },
+    4: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Niveau 4 /4 : Lire et écrire les grands nombres",
+      questions: [
+        { value: "1 078 s'écrit « mille soixante-dix-huit ».", true: true, explanation: "1 078 = 1 millier + 0 centaine + 7 dizaines + 8 unités = mille soixante-dix-huit." },
+        { value: "364 510 s'écrit « trois cent soixante-quatre mille cinq cents ».", true: false, explanation: "364 510 = trois cent soixante-quatre mille cinq cent dix. Il ne faut pas oublier le « dix » final." },
+        { value: "« trente-cinq mille neuf cent soixante-quinze » s'écrit 35 975.", true: true, explanation: "35 milliers + 9 centaines + 7 dizaines + 5 unités = 35 975." },
+        { value: "« soixante-quatre mille cent quinze » s'écrit 64 115.", true: true, explanation: "64 milliers + 1 centaine + 1 dizaine + 5 unités = 64 115." }
+      ]
+    },
+    5: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Bonus 1 : Arrondir à la dizaine près",
+      questions: [
+        { value: "386 arrondi à la dizaine près donne 390.", true: true, explanation: "Le chiffre des unités est 6 ≥ 5, donc on arrondit à la dizaine supérieure : 390." },
+        { value: "2 931 arrondi à la dizaine près donne 2 940.", true: false, explanation: "Le chiffre des unités est 1 < 5, donc on arrondit à la dizaine inférieure : 2 930, pas 2 940." },
+        { value: "5 647 arrondi à la dizaine près donne 5 650.", true: true, explanation: "Le chiffre des unités est 7 ≥ 5, donc on arrondit à la dizaine supérieure : 5 650." }
+      ]
+    },
+    6: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Bonus 2 : Arrondir à la centaine et au millier près",
+      questions: [
+        { value: "13 748 arrondi à la centaine près donne 13 700.", true: true, explanation: "Le chiffre des dizaines est 4 < 5, donc on arrondit à la centaine inférieure : 13 700." },
+        { value: "163 584 arrondi au millier près donne 163 000.", true: false, explanation: "Le chiffre des centaines est 5 ≥ 5, donc on arrondit au millier supérieur : 164 000, pas 163 000." },
+        { value: "2 795 arrondi au millier près donne 3 000.", true: true, explanation: "Le chiffre des centaines est 7 ≥ 5, donc on arrondit au millier supérieur : 3 000." }
+      ]
+    },
+    7: {
+      name: "Prérequis > Nombres entiers > Challenge 1 > Bonus 3 : Maths du quotidien",
+      questions: [
+        { value: "Un chèque de 24 493 € s'écrit « vingt-quatre mille quatre cent quatre-vingt-treize euros ».", true: true, explanation: "24 493 = 24 milliers + 4 centaines + 9 dizaines + 3 unités = vingt-quatre mille quatre cent quatre-vingt-treize." },
+        { value: "La population de Chicago (2 718 782) arrondie au million près donne 3 000 000.", true: true, explanation: "Le chiffre des cent-milliers est 7 ≥ 5, donc on arrondit au million supérieur : 3 000 000." },
+        { value: "La population de la Chine (1 355 693 544) arrondie aux cent millions donne 1 400 000 000.", true: true, explanation: "Le chiffre des dix-millions est 5 ≥ 5, donc on arrondit au cent-million supérieur : 1 400 000 000." }
+      ]
+    }
+  },
+  answeredQuestions: {
+    1: { name: "Nombres de comptage et entiers naturels", questions: [] },
+    2: { name: "Identifier entiers naturels dans une liste", questions: [] },
+    3: { name: "Valeur de position", questions: [] },
+    4: { name: "Lire et écrire les grands nombres", questions: [] },
+    5: { name: "Arrondir à la dizaine près", questions: [] },
+    6: { name: "Arrondir à la centaine et au millier près", questions: [] },
+    7: { name: "Maths du quotidien", questions: [] }
+  }
+}
+
+    ,
     {
   type: ELEMENT_TYPE.challenge,
   id: "challenge-identite-inverse-01",
