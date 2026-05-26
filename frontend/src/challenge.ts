@@ -91,13 +91,20 @@ let enemyCurrentlyOnScreen: ENEMIES_ON_SCREEN = ENEMIES_ON_SCREEN.RED_DWARF;
 let mountainGodHurt = true;
 let currentMapBlockHeightAndWidthComparedToScreen = 1;
 
-let nextEnemyDistanceFromTheRightOfTheScreenInVw = 200;
+let nextEnemyDistanceFromTheRightOfTheScreenInVw = 1000;
 
+
+let totalNumberOfFormQuestions = 42;
+
+ const updateRemainingFormQuestionsInfos = () => {
+  const remainingFormQuestionInfoContainer = document.getElementById("extended_form_container_ba")!
+  
+  remainingFormQuestionInfoContainer.innerHTML = `${currentFormIndex}/${totalNumberOfFormQuestions}`;
+ }
 
 const getEnemyDistanceFromRightInPixels = (distanceInVw: number) => {
   return distanceInVw/100 * window.innerWidth;
 }
-
 
 const createChallengeProgressBar = () => {
 
@@ -216,7 +223,6 @@ const updateDistanceWithNextEnemyIndicator = (nextEnemyDistanceFromTheRightOfThe
     const startingEnemyDistance = getEnemyDistanceFromRightInPixels(nextEnemyDistanceFromTheRightOfTheScreenInVw);
 
     nextEnemyDistanceIndicator.style.width = (( nextEnemyDistanceFromTheRightOfTheScreen/startingEnemyDistance) * 100)  + '%';
-
 }
 
 const flameThrowerAudio = document.getElementById("flame_thrower") as HTMLAudioElement;
@@ -1173,7 +1179,7 @@ let arithmeticAnswers = {
 
 const shuffleChallengeQuestions = () => {
 
-    const challenge = store.getState().persistedMap.elements[0] as ChallengeElement;
+    const challenge = store.getState().persistedMap.elements[challengeIndex ? challengeIndex : 0] as ChallengeElement;
 
 
   const copy = JSON.parse(JSON.stringify(challenge));
@@ -1189,8 +1195,27 @@ const shuffleChallengeQuestions = () => {
   return copy;
 }
 
-let currentChallengeElement = null; //shuffleChallengeQuestions();
-//currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
+
+
+
+/*
+
+let currentChallengeElement = null;
+
+*/
+
+
+
+let currentChallengeElement = shuffleChallengeQuestions();
+currentChapterContainer.innerHTML = currentChallengeElement.questionBlocks[currentChallengeLevel].name;
+
+
+/*
+
+*/
+
+
+
 
 const findNextAnswer = (): ChallengeAnswerData | "done" => {
   // 1. On vérifie si on a dépassé le dernier niveau (ici 9)
@@ -1198,7 +1223,7 @@ const findNextAnswer = (): ChallengeAnswerData | "done" => {
     return "done";
   }
   
-  const answers = currentChallengeElement.questionBlocks;
+  answers = currentChallengeElement.questionBlocks;
 
   currentChapterContainer.innerHTML = answers[currentChallengeLevel].name;
 
@@ -1387,13 +1412,15 @@ const launchEndOfChallenge = () => {
       endOfChallengeContainer.style.opacity = "0";
       store.dispatch(setCurrentlyFinishingChallenge(true));
       deadInterfaceContainer.style.display = "flex";
+      alert("C'était " + (answers![currentChallengeLevel].questions[currentAnswerIndex] ? "vrai" : "faux") + ", voici l'explication : " + answers![currentChallengeLevel].questions[currentAnswerIndex].value)
+
       if(heroIsAlive){ 
        setTimeout(
          stopRun,
-         3000
+         1500
        )
       }
-    }, 3000
+    }, 1500
   )
 
   runAudio.pause();
@@ -2955,7 +2982,7 @@ const launchAndMoveEnemy = (
     return;
   }
 
-  const enemyAddedPixelsPerFrameDuringMovement = 2 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed;
+  const enemyAddedPixelsPerFrameDuringMovement = 4 * (runningPointReached ? 1.4  : 1) * (superSpeedOn ? CAMERA_SUPER_SPEED_MULTIPLICATOR : 1) * (diff/5) * bonusSpeed;
 
   if(distanceFromTheRightOfTheScreenInPixels > 0){
 
@@ -3144,12 +3171,23 @@ const launchHeroSpecialTimeout = (timerValue: number) => {
 
 const updateHeroProgress = () => {
 
-  const totalNumberOfQuestions = 22;
+  const totalNumberOfQuestions = 28;
 
   const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
 
   setProgress(scoreDividedByTotalNumberOfQuestions * 100);
 }
+
+// Exemple d'URL : https://mon-site.com/?challengeIndex=42
+
+const urlParams = new URLSearchParams(window.location.search);
+const challengeIndexParam = urlParams.get('challengeIndex');
+
+// Conversion en type 'number' et gestion de l'absence du paramètre
+const challengeIndex: number | null = challengeIndexParam !== null 
+  ? parseInt(challengeIndexParam, 10) 
+  : null;
+
 
 const rewardHero = () => {
   const bonus_ratio = transformed ? TRANSFORMED_BONUS_RATIO : 1;
@@ -3180,7 +3218,7 @@ const rewardHero = () => {
 
 const getGradeFromScore = () => {
 
-  const totalNumberOfQuestions = 45;
+  const totalNumberOfQuestions = 82;
 
   const scoreDividedByTotalNumberOfQuestions = score/totalNumberOfQuestions;
 
@@ -3491,6 +3529,7 @@ const validateQuestion = (event: Event) => {
   ) {
     questionContainer.innerHTML = "Correct answer!";
     currentFormIndex++;
+    updateRemainingFormQuestionsInfos();
   } else {
     alert("Wrong answer!");
     return;
@@ -3498,6 +3537,8 @@ const validateQuestion = (event: Event) => {
 
   answerInput.value = "";
   updateFormElement();
+
+
 
 }
 
@@ -5520,6 +5561,9 @@ const createFormElement = (formElement: MapElement) => {
     formBackgroundContainer.append(golemContainer);
     lastGolemVal = lastGolemVal === 0 ? 1 : 0; 
 
+
+    updateRemainingFormQuestionsInfos();
+
     return formBackgroundContainer;
 }
 
@@ -5928,8 +5972,8 @@ document.addEventListener("keydown", (event) => {
   */
 
   if(event.key === "p"){
-    window.location.reload();
-  }
+    window.location.href = "http://localhost:3001/challenge" + (`?challengeIndex=${(challengeIndex ? challengeIndex >= 29 ? 0 : challengeIndex : 0)+1}`);
+   }
 
   if (event.key === "m") {
     
@@ -6509,7 +6553,7 @@ window.onload = () => {
  // launchAnimation(heroCharacter, AnimationType.idle, false);
  //launchDragon();
  // quitCinematic();
-};
+ };
 
 const launchHeroTeleporationAnimation = () => {
   launchAnimation(heroCharacter, AnimationType.teleportation);
