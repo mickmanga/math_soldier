@@ -1,5 +1,5 @@
 html {
-    background-color: #212121;
+    background-color: black;
 }
 
 
@@ -152,13 +152,14 @@ body {
 
 #learning_god_container {
   position: absolute;
-  right: -15vw;
+  left: 105vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 95vh;
+  height: 97vh;
   width: 10vw;
-  top: 6.75vh;
+  top: 5vh;
+  opacity: 0.68;
 }
 
 #learning_god_container img {
@@ -171,7 +172,7 @@ body {
     top: 2.5vh;
     left: 5vw;
     width: 90vw;
-    height: 90vh;
+    height: 75vh;
     display: flex;
     border: solid 1px;
     border-radius: 15px;

@@ -9,7 +9,14 @@ html, body {
   width: 100%;
   overflow: hidden;
   /*background: #257ec1;*/
-  background: black;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+.blockImage {
+  position: absolute;
 }
 
 /*
@@ -53,6 +60,7 @@ CINEMATIC 2
     height: 85vh;
     width: 85vw;
     bottom: 15vh;
+    opacity: 0.98;
  }
   
  .cinematicMapBlock1{

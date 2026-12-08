@@ -77,6 +77,7 @@ audio {
   display: none;
 }
 
+
 .hero_container_hard {
   --hero-img-height: 30vh;  
   --hero-img-height-to-width-ratio: 2;          
@@ -97,14 +98,14 @@ audio {
   bottom: 15.5vh;
   width: 31%;
   */
-  bottom: 15.5vh;
-  width: 31%;
+  bottom: 16vh;
+  width: 27.5%;
   left: 20vw;
   height: auto;
   z-index: 3011;
   display: flex;
   justify-content: flex-start;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /*
@@ -134,7 +135,7 @@ cinematic 2
 
 .enemy_container {
   position: fixed;
-  bottom: 17.5vh;
+  bottom: 16vh;
   left: 120vw;
   height: 17vh;
   z-index: 11;
@@ -155,25 +156,28 @@ cinematic 2
 
 .hard_enemy_container {
   position: absolute;
-  height: auto;
-  bottom: 3vh;
+  bottom: 16vh;
   z-index: 2000;
   display: flex;
   justify-content: flex-start;
   align-items: flex-end;
   /*red hammer */
   top: 32.5vh;
-  width: 96vw;
 }
 
 .enemy_container_jump_attack {
   left: -15vw !important;
 }
-.enemy_container_normal {
-  left: 40vw;
-}
-.red_golem_container {
+.red_dwarf_container {
   left: 90vw;
+}
+.red_dwarf_container_before_apparition {
+   opacity: 0;
+}
+
+
+.green_orc_container {
+  left: 120vw;
 }
 
 #explosion_img_small {
@@ -184,7 +188,7 @@ cinematic 2
   bottom: 0;
 }
 #explosion_img_big {
-  height: 270% !important;
+  height: 200% !important;
   width: auto !important;
   position: absolute;
   left: 0;
@@ -195,8 +199,8 @@ cinematic 2
 .golem_master_container {
   position: absolute;
   bottom:-2.5vh;
-  left: 0vw;
-  height: 50vh;
+  right: 0vw;
+  height: 40vh;
   width: 35vw;
   display: flex;
   justify-content: center;
@@ -206,14 +210,15 @@ cinematic 2
 
 .pike_man_container {
   position: absolute;
-  bottom: -2.5vh;
+  bottom: 10vh;
   right: 0vw;
   height: 50vh;
   width: 35vw;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
   z-index: 11000;
+
 }
 
 .mountain_obelisk_container {
@@ -227,8 +232,38 @@ cinematic 2
   align-items: center;
   z-index: 11000;
   opacity: 0.85;
-  opacity: 0;
 }
+
+.elves_village_container {
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: 120%;
+  bottom: -19%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  z-index: 11000;
+}
+
+#elves_habitation {
+  position: absolute;
+  bottom: 6vh;
+  left: 30%;
+  height: auto !important;
+  width: 100% !important;
+  opacity: 0.98;
+
+}
+
+#elve_1 {
+  position: absolute;
+  bottom: 15%;
+  left: 0;
+  height: 30% !important;
+  width: auto !important;
+}
+
 
 .mountain_obelisk_container_full {
   top: 26.25vh;
@@ -256,7 +291,7 @@ cinematic 2
   position: absolute;
   left: 20%;
   top: 10%;
-  height: 80%;
+  height: 45%;
   width: 60%;
   background: rgb(182, 182, 182);
   z-index: 10000;
@@ -394,6 +429,25 @@ cinematic 2
 }
 
 
+#qcm_answers_container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+.qcm_answer_container {
+  height: 17.5%;
+  width: 100%;
+  cursor: pointer;
+}
+.qcm_answer_container:hover {
+  color: orange;
+}
+
+
 #quitChallenge {
   position: absolute;
    top: 88.5%;
@@ -461,13 +515,14 @@ cinematic 2
 }
 
 #hero_container img {
-    height: auto;
-    width: 40%;
+    height: 200px;
+    width: 200px;
+    opacity: 0.99;
 }
 
 .hard_enemy_container img {
-  height: auto;
-  width: 100%;
+  height: 250px;
+  width: 250px;
 }
 
 .enemy_container img {
@@ -580,7 +635,7 @@ cinematic 2
 
 #answer_data_container {
   height: 12.5vh;
-  width: 70vw;
+  width: 50vw;
   border-radius: 45px;
   background: #8080806b;
   position: absolute;
@@ -600,17 +655,99 @@ cinematic 2
   opacity: 0;
 }
 
+
+#challenge_progressbar_container {
+  z-index: 1020;
+  height: 1020;
+  position: absolute;
+  height: 12vh;
+  aspect-ratio: 1/1;
+  right: 15vw;
+  top: 2vh;
+}
+
+/* challenge progress bar */
+
+
+ #challenge_progress_bar_container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  #lbl {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  #pv { display: block; font-weight: 500; line-height: 1; color: #85B7EB; }
+  #ps { display: block; letter-spacing: .12em; text-transform: uppercase; color: #378ADD; margin-top: 8px; }
+
+/* challenge progress bar */
+
+
+
+#current_chapter{
+  font-size: medium;
+}
+
+#next_enemy_apparition_indicator {
+  display: none;
+}
+
+#next_enemy_apparition_real_indicator{
+  background: rgb(90, 89, 89);
+  height: 10px !important;
+  width: 80%;
+  display: flex;
+  align-items: center !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+
+
+}
+
+ #next_enemy_apparition_real_indicator_left_logo{
+  width: 5%;
+  background: rgb(187, 183, 183);
+ }
+#next_enemy_apparition_real_indicator_middle_div{
+  width: 50%;
+    transition: width 1s linear;
+  background: rgb(49, 162, 182);
+}
+#next_enemy_apparition_real_indicator_right_logo{
+  width: 5%;
+  background: red;
+}
+
 #answer_data_container div {
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   font-size: xx-large;
   transition: opacity 0.45s ease, visibility 0.45s ease; /* Animate opacity over 1 second */
 }
 
-#answer_data_value {
+#answer_data_center_container {
   width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: flex-start;
 }
+
+#answer_data_value {
+  width: 100%;
+}
+
+
 
 #answer_data_container_left_logo_container {
   width: 20%;
@@ -729,13 +866,14 @@ cinematic 2
   background: red;
   bottom: 0;
   left:0;
-  height: 15%;
+  height: 16%;
   width: 100%;
   display: flex;
   /*
   background: linear-gradient(to bottom, #253968, #2b3561, rgb(31 59 107));
   */
-  background: #257ec1;
+ /* background: #257ec1; */
+ background: black;
 }
 
 @keyframes Blazing {
@@ -849,7 +987,7 @@ cinematic 2
 
 #characters_info_container {
   height: 15vh;
-  width: 30vw;
+  width: 40vw;
   display: flex;
   position: absolute;
   top: 5vh;
@@ -859,9 +997,12 @@ cinematic 2
 
 #logo_container {
   height: 100%;
-  width: 30%;
-  background: green;
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
 
 #progress_bars_containers {
   display: flex;
@@ -895,11 +1036,21 @@ cinematic 2
 
 #lifeBar {
   border-radius: 10px 10px 10px 10px;
-
 }
 
 #transformationBar {
   border-radius: 10px 0px 0px 10px;
+}
+
+#logo_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#logo_container img {
+ height: 60%;
+ width: auto;
 }
 
 
@@ -1074,34 +1225,11 @@ cinematic 2
   width: auto;
 }
 
-.mountain_god_container {
-  right: 35vw;
-  top: 26vh;
-  height: 72.5vh;
-  width: 19vw;
-  position: absolute;
-  z-index: 3000;
-}
-
-.mountain_god_container_fight {
-  position: absolute;
-  z-index: 2000;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  left: 90vw;
-  top: 47.5vh;
-  height: 44.25vh;
-}
 
 .previously_hurt_moutain_god {
   left: 30vw;
 }
 
-.mountain_god_container img, .mountain_god_container_fight img {
-  height: 100%;
-  width: auto;
-}
 
 #location_description {
   display: flex;
@@ -1182,6 +1310,42 @@ cinematic 2
   background-repeat: repeat-x; /* Repeats horizontally to avoid gaps */
   background-position: center;
   animation: scroll infinite linear;
+}
+
+#leftMobileButtonsContainer {
+  position: absolute;
+  z-index: 100000;
+  left: 5%;
+  bottom: 2vh;
+  width: 20%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(112, 112, 112, 0.171);
+  border-radius: 15px;
+  display: none;
+}
+
+#leftMobileButtonsContainer button, #rightMobileButtonsContainer button {
+  height: 55%;
+  width: 30%;
+}
+
+#rightMobileButtonsContainer {
+  position: absolute;
+  z-index: 100000;
+  right: 5%;
+  bottom: 2vh;
+  width: 20%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(112, 112, 112, 0.187);
+  border-radius: 15px;
+  display: none;
+
 }
 
 /* Layer images and scroll durations */

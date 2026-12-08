@@ -18,6 +18,7 @@
       <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap" rel="stylesheet">
     </head>
     <body>
+      
        <div id="lifePointsContainer">
         <div id="lifePointsContainer_a">
            <div class="lifePointContainer" id="lifePointContainer_1">
@@ -54,21 +55,39 @@
         <div class="main">
           <div class="circle"></div>
         </div> 
-          <div id="score_value">D</div>
+          <div id="score_value">0</div>
         </div>
         <div id="top_score_value">
           <div id="top_score_value_a">
              <img src="assets/challenge/items/up-arrow.png" alt="up-arrow"/>
           </div>
-           <div id="top_score_value_b">A</div>
+           <div id="top_score_value_b">B</div>
         </div>
         
         <div id="answer_data_container">
             <div id="answer_data_container_left_logo_container">
                 <img id="answer_data_container_left_logo" src="assets/challenge/items/gifs/weapon.gif" alt="">
             </div>
-            
-            <div id="answer_data_value"></div>
+            <div id="answer_data_center_container">
+                <div id="current_chapter"> </div>
+                <div id="answer_data_value"></div>
+                <div id="next_enemy_apparition_real_indicator">
+                  <div id="next_enemy_apparition_real_indicator_left_logo">></div>
+                  <div id="next_enemy_apparition_real_indicator_middle_div"></div>
+                  <div id="next_enemy_apparition_real_indicator_right_logo">O</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="challenge_progressbar_container"><div id="challenge_progress_bar_container">
+           <canvas id="rc"></canvas>
+            <div id="lbl">
+             <span id="pv"></span>
+             <span id="ps"></span>
+             </div>
+          </div>
         </div>
 
         <div id="dragon_container">
@@ -136,7 +155,13 @@
          </div>
 
          <div id="characters_info_container">
-          <div id="logo_container"></div>
+          <div id="logo_container">
+            <img src="assets/challenge/items/hero_logo.png" alt="">
+            <div style="color: white; font-size: 20px;">
+              Superflymodu </br>
+              Niveau de maitrise en arithmetique : <span style="color: green"> 17% </span> </br> (255eme position mondiale)
+            </div>
+          </div>
           <div id="progress_bars_containers">
       
     
@@ -175,9 +200,28 @@
                 </div>
               </div>
               <div id="extended_form_container_aab">
-                <div class="extended_form_container_aaba">
+
+                <div style="display: none;" id="formAnswerInput" class="extended_form_container_aaba">
                   <div class="extended_form_container_aabaa">p =</div>
-                  <input class="extended_form_container_aabab">
+                  <input id="answer_input" class="extended_form_container_aabab">
+                </div>
+                <div id="qcm_answers_container">
+
+                  <div class="qcm_answer_container">
+                    <div class="qcm_answer_value">Value1</div>
+                  </div>
+                 <div class="qcm_answer_container">
+                    <div class="qcm_answer_value">Value2</div>
+                  </div>  <div class="qcm_answer_container">
+                    <div class="qcm_answer_value">Value3</div>
+                  </div>  
+                  <div class="qcm_answer_container">
+                    <div class="qcm_answer_value">Value4</div>
+                  </div>
+                  <div class="qcm_answer_container">
+                    <div class="qcm_answer_value">Value5</div>
+                  </div>
+
                 </div>
               </div>
             </div>
@@ -185,22 +229,46 @@
           </div>
           <div id="extended_form_container_b">
             <div id="extended_form_container_ba">
-              <div class="extended_form_container_baa"></div>
-              <div class="extended_form_container_baa"></div>
-              <div class="extended_form_container_baa"></div>
-              <div class="extended_form_container_baa"></div>
             </div>
             <div id="extended_form_container_bb">
-              <div id="extended_form_container_bba">Check</div>
+              <div onclick="validateQuestion(event)" id="extended_form_container_bba">Check</div>
             </div>
             </div>
         </div>
 
+        <div id="leftMobileButtonsContainer">
+           <button onclick="window.launchHeroMovement = launchHeroMovement(event)">A</button>
+           <button onclick="goFullScreen(event)">B</button>
+        </div>
+
+        <div id="rightMobileButtonsContainer">
+          <button onclick="launchAttack(event)">O</button>
+       </div>
+
         <div id="bottomDiv"></div>
+
+      <audio id="city_exploration_audio_1" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
+        <source src="assets/audio/fire.mp3" type="audio/mpeg">
+      </audio>
+
+      <audio id="city_exploration_audio_2" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
+        <source src="assets/audio/fire.mp3" type="audio/mpeg">
+      </audio>
+
+      <audio id="city_exploration_audio_3" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
+        <source src="assets/audio/fire.mp3" type="audio/mpeg">
+      </audio>
 
       <audio id="fire_background_audio" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
         <source src="assets/audio/fire.mp3" type="audio/mpeg">
       </audio>
+
+      
+      <audio id="talnur_music" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
+        <source src="assets/audio/talnur_music.mp3" type="audio/mpeg">
+      </audio>
+
+      
       <audio id="flame_thrower" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls>
         <source src="assets/audio/flame_thrower.mp3" type="audio/mpeg">
       </audio>
@@ -232,7 +300,7 @@
 
       <audio id="dragon_audio" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop>
         <source src="assets/audio/dragon.mp3" type="audio/mpeg">
-      </div>
+      </audio>
       
     <audio id="wind_audio" style="position: absolute; left: 10vw; z-index: 2000;display: none;" width="320" height="240" controls loop autoplay>
        <source src="assets/audio/big_wind.mp3" type="audio/mpeg">
@@ -316,7 +384,7 @@
       </audio>
 
       <div id="myContainer"></div>
-
+    
       
     <div id="interface_container">
       <div id="interface_container_a"></div>
@@ -615,6 +683,7 @@
       <button onclick="tryAgain(event)">Continuer</button>
       <button onclick="tryAgain(event)">Recommencer</button>
     </div>
+
 
      <script src="dist/challenge.js"></script>
      <script src="dist/redux/index.js"></script>

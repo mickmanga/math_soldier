@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/environment.ts"],
+  "sourcesContent": ["alert(\"building the environment\");"],
+  "mappings": ";;;AAAA,QAAM,0BAA0B;",
+  "names": []
+}
